@@ -9,95 +9,80 @@
 --dir-bg:#d9efe9;--dir-bd:#0f7b6c;--col-bg:#f0eeea;--col-bd:#9a948a;--unk-bd:#c9a227;--badge:#b3401f;--foc:#e08a00}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#ecebe7;--muted:#a8a69f;--card:#262522;--line:#5a574f;
 --dir-bg:#12403a;--dir-bd:#4cc2ae;--col-bg:#2b2a27;--col-bd:#7a766d;--unk-bd:#e0bd4a;--badge:#f08a63;--foc:#ffb733}}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.35 system-ui,sans-serif}
-header{padding:16px 20px 4px}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--muted);margin:0}
-.legend{display:flex;flex-wrap:wrap;gap:14px;padding:8px 20px 12px;font-size:12px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:16px;height:12px;border-radius:3px;border:2px solid}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif;overflow-x:hidden}
+header{padding:14px 14px 4px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0;font-size:15px}
+.legend{padding:4px 14px 8px;font-size:15px;color:var(--muted)}
+.legend summary{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--fg);cursor:pointer}
+.lg{display:flex;flex-direction:column;gap:8px;padding:0 0 8px}
+.lg span{display:inline-flex;align-items:flex-start;gap:6px}
+.sw{width:16px;height:12px;border-radius:3px;border:2px solid;flex:none;margin-top:4px}
 .sw.d{background:var(--dir-bg);border-color:var(--dir-bd)}
 .sw.c{background:var(--col-bg);border-color:var(--col-bd);border-style:dashed}
 .sw.u{background:var(--card);border-color:var(--unk-bd);border-style:dotted}
-#wrap{overflow:auto;padding:10px 20px 30px;position:relative}
-#tree{position:relative;display:inline-block;min-width:100%}
+.tg{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer;color:var(--fg);font-weight:600}
+.tg input{width:22px;height:22px;margin:0}
+#dgm{display:flex;flex-direction:column;gap:8px;margin:8px 14px}
+#dcol{display:flex;flex-direction:column;gap:6px;height:74vh;min-width:0}
+#dbar{display:flex;gap:8px}
+#dbar button,#zc button{min-height:44px;min-width:44px;padding:0 12px;font:inherit;font-size:15px;font-weight:600;border-radius:10px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
+#dbar button{flex:1}
+#dstage{position:relative;flex:1;min-height:0}
+#wrap{height:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;overflow:auto;position:relative;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
+#wrap.drag{cursor:grabbing}
+#zc{display:flex;flex-direction:column;gap:8px;position:absolute;right:10px;bottom:10px;z-index:5}
+#zc button{font-size:22px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#zc #zfit{font-size:14px}
+#zc button:disabled{opacity:.45}
+#sizer{position:relative}
+#tree{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;user-select:none;-webkit-user-select:none}
 #lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-#dbar,#zc,.xb{display:none}
-#sizer{display:block}
-.node{display:flex;align-items:center;gap:34px;margin:6px 0}
+#lines path{vector-effect:non-scaling-stroke}
+.node{display:flex;align-items:center;gap:52px;margin:3px 0}
 .anc{display:flex;flex-direction:column}
+.node:not(.open)>.anc{display:none}
 .card{width:196px;box-sizing:border-box;padding:6px 8px;border-radius:8px;background:var(--dir-bg);border:2px solid var(--dir-bd);position:relative;flex:none}
 .card.col{background:var(--col-bg);border:1.5px dashed var(--col-bd)}
 .card.unk{background:var(--card);border:2px dotted var(--unk-bd);color:var(--muted)}
+.card:not(.unk){cursor:pointer}
+.card.focus{outline:5px solid var(--foc);outline-offset:2px;box-shadow:0 0 0 8px rgba(224,138,0,.35),0 4px 14px rgba(0,0,0,.35);z-index:2}
 .n{font-weight:600;font-size:13px;margin-right:16px}
+.n.hc{margin-right:46px}
 .d2{font-size:12px}
 .p{font-size:11.5px;color:var(--muted)}
 .job{font-size:11.5px;font-style:italic}
-.b{position:absolute;top:4px;right:4px;display:flex;gap:2px}
-.b a{background:var(--badge);color:#fff;border-radius:9px;min-width:16px;height:16px;font-size:10px;line-height:16px;text-align:center;text-decoration:none;font-weight:700;padding:0 3px;box-sizing:border-box}
+.bd{position:absolute;top:3px;right:4px;background:var(--badge);color:#fff;border:0;border-radius:11px;height:22px;padding:0 7px;font:inherit;font-size:11px;font-weight:700;line-height:22px;cursor:pointer}
+.bd::before{content:"";position:absolute;inset:-11px -6px}
 .src{position:absolute;bottom:3px;right:6px;font-size:9px;color:var(--muted)}
 .sibs{margin-top:5px;padding-top:4px;border-top:1px dashed var(--col-bd);font-size:11px}
 .sibs div{background:var(--col-bg);border:1px dashed var(--col-bd);border-radius:5px;padding:2px 5px;margin-top:3px}
 .hide-sibs .sibs{display:none}
-.tg{cursor:pointer;color:var(--fg);font-weight:600}
-.cur{max-width:880px;margin:0 20px 40px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.cur h2{margin:0 0 8px;font-size:18px}
-.cur ol{margin:0;padding-left:22px}
-.cur li{margin:6px 0}
-.note{margin:0 20px 8px;font-size:12px;color:var(--muted)}
-html{-webkit-text-size-adjust:100%}
-.legend details{display:contents}
-.legend .lg{display:contents}
-.legend summary{display:none}
+.xb{display:block;position:absolute;right:-36px;top:50%;margin-top:-22px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--fg)}
+.xb span{display:block;margin:8px 0 0 0;width:28px;height:28px;border-radius:14px;background:var(--dir-bg);border:2px solid var(--dir-bd);box-sizing:border-box;line-height:24px;font-size:20px;font-weight:700;text-align:center}
+#cpanel:not([hidden]){display:block;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:24px}
+#cpanel.in{animation:cpin .3s ease}
+#cpanel .cnt{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:16px;background:var(--badge);color:#fff;font-size:16px;font-weight:700}
+#cpanel h2{margin:0 0 10px;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+#cpanel ol,#sheet ol{margin:0;padding:0 0 0 26px}
+#cpanel li{margin:0 0 10px;padding:12px 14px;background:var(--dir-bg);border:2px solid var(--dir-bd);border-radius:10px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+#cpanel li::marker,#sheet li::marker{font-weight:700;color:var(--badge)}
 #sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50}
 #sheetbg[hidden]{display:none}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:75vh;overflow:auto;box-sizing:border-box;background:var(--card);color:var(--fg);border-top:3px solid var(--badge);border-radius:16px 16px 0 0;padding:12px 18px 24px;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;max-width:720px;margin:0 auto;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
 #sheet.open{transform:none;visibility:visible;transition:transform .25s ease}
-#sheet .sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px}
+#sheet .sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;margin-bottom:8px}
 #sheet button{min-height:44px;min-width:44px;padding:0 16px;font:inherit;font-size:16px;border-radius:8px;border:1.5px solid var(--line);background:var(--col-bg);color:var(--fg);cursor:pointer}
-#sheet p{margin:8px 0 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
-#cpanel{display:none}
-@media (max-width:760px){
- #dgm{display:flex;flex-direction:column;gap:6px;height:74vh;margin:8px 14px}
- #dbar{display:flex;gap:8px}
- #dbar button,#zc button{min-height:44px;min-width:44px;padding:0 12px;font:inherit;font-size:15px;font-weight:600;border-radius:10px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
- #dbar button{flex:1}
- #dstage{position:relative;flex:1;min-height:0}
- #wrap{height:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
- #zc{display:flex;flex-direction:column;gap:8px;position:absolute;right:10px;bottom:10px;z-index:5}
- #zc button{font-size:22px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.3)}
- #zc #zfit{font-size:14px}
- #zc button:disabled{opacity:.45}
- #sizer{position:relative}
- #tree{position:absolute;left:0;top:0;min-width:0;width:max-content;transform-origin:0 0}
- #lines path{vector-effect:non-scaling-stroke}
- .node{gap:52px;margin:3px 0}
- .card{width:176px}
- .node:not(.open)>.anc{display:none}
- .xb{display:block;position:absolute;right:-36px;top:50%;margin-top:-22px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--fg)}
- .xb span{display:block;margin:8px 0 0 0;width:28px;height:28px;border-radius:14px;background:var(--dir-bg);border:2px solid var(--dir-bd);box-sizing:border-box;line-height:24px;font-size:20px;font-weight:700;text-align:center}
- .card:not(.unk){cursor:pointer}
- .card.focus{outline:5px solid var(--foc);outline-offset:2px;box-shadow:0 0 0 8px rgba(224,138,0,.35),0 4px 14px rgba(0,0,0,.35);z-index:2}
- body{font-size:16px;line-height:1.4;overflow-x:hidden}
- header{padding:14px 14px 4px}
- h1{font-size:24px}
- .sub{font-size:15px}
- .legend{display:block;padding:4px 14px 8px;font-size:15px}
- .legend summary{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--fg);cursor:pointer}
- .legend details{display:block}
- .legend .lg{display:flex;flex-direction:column;gap:8px;padding:0 0 8px}
- .legend .lg span{align-items:flex-start}
- .legend .tg{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
- .legend .tg input{width:22px;height:22px;margin:0}
- .note{margin:8px 14px;font-size:15px;line-height:1.45}
- .cur{display:none}
- #cpanel:not([hidden]){display:block;margin:4px 14px 30px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
- #cpanel.in{animation:cpin .3s ease}
- #cpanel .cnt{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:16px;background:var(--badge);color:#fff;font-size:16px;font-weight:700}
- #cpanel h2{margin:0 0 10px;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
- #cpanel ol{margin:0;padding:0 0 0 26px}
- #cpanel li{margin:0 0 10px;padding:12px 14px;background:var(--dir-bg);border:2px solid var(--dir-bd);border-radius:10px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
- #cpanel li::marker{font-weight:700;color:var(--badge)}
+#sheet li{margin:0 0 10px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+@media (min-width:900px){
+ .legend summary{display:none}
+ .lg{flex-direction:row;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+ header,.legend{padding-left:20px;padding-right:20px}
+ #dgm{flex-direction:row;align-items:flex-start;gap:16px;margin:8px 20px}
+ #dcol{flex:1;height:max(480px,calc(100vh - 220px))}
+ #cpanel{flex:none;width:340px;box-sizing:border-box;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+ #cpanel[hidden]{display:block;visibility:hidden}
 }
 @keyframes cpin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -109,74 +94,58 @@ html{-webkit-text-size-adjust:100%}
 <p class="sub">Vacariça e Reconco (Mealhada). Da direita para a esquerda: pais, avós, bisavós… até à 7.ª geração.</p>
 </header>
 <div class="legend">
-<details id="leg" open><summary>Legenda</summary>
+<details id="leg"><summary>Legenda</summary>
 <div class="lg">
 <span><i class="sw d"></i>Ascendência direta (a verde)</span>
 <span><i class="sw c"></i>Irmãos e outros familiares</span>
 <span><i class="sw u"></i>Por descobrir</span>
 <span>🇧🇷 = emigrou para esse país (bandeira antes do nome)</span>
-<span>Círculo laranja = curiosidade (toca para ler)</span>
+<span>💡 = curiosidades dessa pessoa</span>
 <span>D = visto em documento · F = dito pela família · H = hipótese</span>
 </div>
 </details>
 <label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares</label>
 </div>
-<div id="dgm"><div id="dbar"><button type="button" id="zall">Abrir tudo</button><button type="button" id="znone">Fechar tudo</button></div><div id="dstage"><div id="wrap"><div id="sizer"><div id="tree"></div></div></div><div id="zc"><button type="button" id="zin" aria-label="Aumentar o zoom">+</button><button type="button" id="zout" aria-label="Diminuir o zoom">−</button><button type="button" id="zfit" aria-label="Ajustar à largura">Ajustar</button></div></div></div>
+<div id="dgm">
+<div id="dcol"><div id="dbar"><button type="button" id="zall">Abrir tudo</button><button type="button" id="znone">Fechar tudo</button></div><div id="dstage"><div id="wrap"><div id="sizer"><div id="tree"></div></div></div><div id="zc"><button type="button" id="zin" aria-label="Aumentar o zoom">+</button><button type="button" id="zout" aria-label="Diminuir o zoom">−</button><button type="button" id="zfit" aria-label="Ajustar à largura">Ajustar</button></div></div></div>
 <section id="cpanel" aria-live="polite" hidden></section>
+</div>
 
 <div id="sheetbg" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheett" aria-hidden="true">
 <div class="sh-h"><strong id="sheett"></strong><button type="button" id="sheetx">Fechar</button></div>
-<p id="sheetp"></p>
+<div id="sheetb"></div>
 </div>
-
-<section class="cur" id="curiosidades">
-<h2 id="curh">Curiosidades</h2>
-<ol>
-<li id="c1">O "Ferrão" do Severino não está no batismo dele. Mas no batismo de um irmão (1906) o pai aparece como "João d'Oliveira Ferrão". Era alcunha da família. A avó dele chamava-se Bernarda Cerveira, o mesmo apelido da mulher, Elisa Cerveira.</li>
-<li id="c2">O Luís e a Ana Lopes eram parentes e precisaram de dispensa da Igreja para casar. Ela tinha 17 anos e ele 21.</li>
-<li id="c3">O Vítor nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos.</li>
-<li id="c4">Os ofícios na família: alfaiate (João d'Oliveira), pedreiro (Bernardo Gomes Breda), negociante (Augusto Fernandes Júnior), lavrador e trabalhadores.</li>
-<li id="c5">Há antepassados vindos de fora da Vacariça: Castanheira de Pêra, Cucujães, Vila Nova de Monsarros (Anadia), Espinho (Mortágua) e Casal Comba.</li>
-<li id="c6">O Bernardo Gomes Breda e a Maria Lopes Pimenta também precisaram de dispensa para casar (parentes em 4.º grau, 1887). Casamentos entre parentes repetem-se nesta família.</li>
-<li id="c7">A Rosa Maria casou em 1872 em Casal Comba. Era jornaleira e não sabia assinar o nome.</li>
-<li id="c8">Dois irmãos do Severino (António e Marianna) casaram na Mealhada com 9 dias de diferença, em setembro de 1923. A Marianna casou com um Cerveira (José Duarte Cerveira), o mesmo apelido da mulher do Severino, a Elisa. A mulher do António chamava-se Ferreira da Costa. Pode haver parentesco entre estas famílias.</li>
-<li id="c9">O irmão José (1885) é registado como "segundo do nome": provavelmente já tinha havido outro José que morreu pequeno. Os pais, João e Anna, casaram entre 1880 e 1885.</li>
-<li id="c10">O irmão mais velho da Ana Martins, o José, nasceu 3 meses depois do casamento dos pais (08/05/1904). O batismo diz que não pagou selo por serem pobres. Os pais eram jornaleiros.</li>
-<li id="c11">Houve emigrantes na família. O Bernardo Gomes Breda pediu passaporte em 1894, aos 32 anos, com destino a São Paulo (Brasil). O irmão António Breda Júnior pediu em 1894, 1911 e 1918 (na última, aos 53 anos, com destino a Santos, Brasil). O sobrinho António Gomes Breda pediu em 1913 e 1928. O Faustino Cerveira (provável pai da Elisa) pediu em 1908, aos 32 anos, com destino a Santos (Brasil). Os pais dele no passaporte são José Cerveira e Thereza Pinheiro. Falta ver o destino do sobrinho António.</li>
-<li id="c12">A Maria Lopes Pimenta morreu a 22/01/1894, com 29 anos. A filha Ana Lopes tinha 5. O marido, Bernardo Gomes Breda, pediu passaporte nesse mesmo ano. Ele morreu em 1909, aos 49 anos, em Logrosol. O óbito dá como mulher uma "Joaquina Maria", por isso deve ter casado outra vez (a confirmar).</li>
-</ol>
-</section>
 
 <script>
 // d: documento, f: família, h: hipótese
 var P = (n,o)=>Object.assign({n:n},o||{});
 var T = P("Tu",{root:1,anc:[
  P("Ilídio Ferreira Lopes",{b:"1954",s:"F",anc:[
-  P("Vítor Lopes Vieira",{b:"24/08/1928",p:"Vacariça",s:"F",c:[3],sibs:["Irmão: Armando Vieira, n. 26/12/1907 Vacariça. Casou 24/05/1933 com Aurora de Jesus Vieira (D)"],anc:[
-   P("Luís Vieira das Neves",{b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",c:[2],sibs:["Irmão: Manuel, n. 12/06/1873 Vacariça, f. 07/07/1875 (D)","Irmã: Thereza, n. 12/08/1876 Vacariça (D)","Irmão: Serafim, n. 26/10/1878 Vacariça (D)","Irmã: Maria, n. 15/11/1881 Vacariça (D)"],anc:[
+  P("Vítor Lopes Vieira",{cur:["Nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos."],b:"24/08/1928",p:"Vacariça",s:"F",sibs:["Irmão: Armando Vieira, n. 26/12/1907 Vacariça. Casou 24/05/1933 com Aurora de Jesus Vieira (D)"],anc:[
+   P("Luís Vieira das Neves",{cur:["Casou com a Ana Lopes, que era sua parente. Foi preciso uma dispensa da Igreja. Ele tinha 21 anos."],b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",sibs:["Irmão: Manuel, n. 12/06/1873 Vacariça, f. 07/07/1875 (D)","Irmã: Thereza, n. 12/08/1876 Vacariça (D)","Irmão: Serafim, n. 26/10/1878 Vacariça (D)","Irmã: Maria, n. 15/11/1881 Vacariça (D)"],anc:[
     P("António Vieira das Neves",{b:"c. 1843",p:"Vacariça",j:"trabalhador / jornaleiro",s:"D",sibs:["Irmã: Maria Vieira de Jesus, n. c. 1831 Vacariça, f. 22/02/1911 Vacariça, viúva de António Carvalho (D)","Irmã: Thereza Vieira de Mello, n. c. 1840 Vacariça. Casou c. 1867 com José Bernardes, trabalhador da Granja. Filhas: Thereza (1874), Júlia (1877), Maria (1881) (D)"],anc:[
      P("Joaquim Vieira das Neves",{p:"Vacariça",s:"D"}),
      P("Ana Teresa de Jesus",{p:"Lameira de São Geraldo",s:"D"})]}),
-    P("Rosa Maria",{b:"21/10/1847",d:"09/01/1909",p:"Carqueijo (Casal Comba)",j:"jornaleira",s:"D",c:[5,7],anc:[
+    P("Rosa Maria",{cur:["Era jornaleira e não sabia assinar o nome. Nasceu em Carqueijo (Casal Comba) e casou em 1872 em Casal Comba."],b:"21/10/1847",d:"09/01/1909",p:"Carqueijo (Casal Comba)",j:"jornaleira",s:"D",anc:[
      P("Silvestre Gomes",{p:"Luso (?)",s:"D",anc:[
       P("Joaquim Gomes",{p:"Cerquedo (?), Carvalho",s:"D"}),
       P("Josefa Joaquina",{p:"Lograssol (?)",s:"D"})]}),
      P("Brígida Maria",{p:"Pedras Ásperas (Cadima)",s:"D",anc:[
       P("Manuel Luís Martelo (?)",{p:"Pedras Ásperas (Cadima)",s:"D"}),
       P("Margarida Maria",{p:"Pedras Ásperas (Cadima)",s:"D"})]})]})]}),
-   P("Ana Lopes Pimenta",{b:"30/11/1888",p:"Vacariça",s:"D",c:[2,6],anc:[
-    P("🇧🇷 Bernardo Gomes Breda",{b:"c. 1860",d:"04/08/1909 Logrosol",p:"Vacariça",j:"pedreiro",s:"D",c:[4,6,11],sibs:["Irmão: Francisco Breda, n. c. 1858, f. 20/12/1889 Vacariça (D)","Irmão: 🇧🇷 António Gomes Breda Júnior, pedreiro, casado com Thereza Alves de Mello. Filhos: António (n. 16/11/1891) e Maria (batizada 1899) (D)"],anc:[
+   P("Ana Lopes Pimenta",{cur:["Casou aos 17 anos com um parente, o Luís. Foi preciso uma dispensa da Igreja.", "A mãe morreu em janeiro de 1894, quando ela tinha 5 anos. O pai pediu passaporte para o Brasil nesse mesmo ano."],b:"30/11/1888",p:"Vacariça",s:"D",anc:[
+    P("🇧🇷 Bernardo Gomes Breda",{cur:["Era pedreiro.", "Casou em 1887 com a Maria Lopes Pimenta, que era parente em 4.º grau. Foi preciso dispensa da Igreja.", "Em 1894, o ano em que ficou viúvo, pediu passaporte aos 32 anos para São Paulo, no Brasil.", "Morreu em 1909, em Logrosol, aos 49 anos. O óbito dá como mulher uma Joaquina Maria, por isso deve ter casado outra vez (a confirmar)."],b:"c. 1860",d:"04/08/1909 Logrosol",p:"Vacariça",j:"pedreiro",s:"D",sibs:["Irmão: Francisco Breda, n. c. 1858, f. 20/12/1889 Vacariça (D)","Irmão: 🇧🇷 António Gomes Breda Júnior, pedreiro, casado com Thereza Alves de Mello. Filhos: António (n. 16/11/1891) e Maria (batizada 1899) (D)"],anc:[
      P("Sebastião Gomes Breda",{b:"c. 1830",d:"10/12/1908",p:"Vacariça",j:"pedreiro",s:"D",sibs:["Irmã: Anna Maria de Jesus, c. 28 anos em 1864. Casou 21/04/1864 com José Rodrigues Velloso, 50 anos, solteiro (D)","Irmão: António Gomes d'Oliveira, pedreiro, c. 29 anos. Casou c. 1870 com Maria de Jesus (D)"],anc:[P("Sebastião Gomes d'Oliveira",{p:"Vacariça",s:"D"}),P("Josepha Maria Vieira",{p:"Vacariça",s:"D"})]}),
      P("Maria de Moraes",{p:"Vacariça",s:"D",anc:[P("Bernardo Rodrigues",{p:"Vacariça",s:"D"}),P("Anna da Conceição",{p:"Vacariça",s:"D"})]})]}),
-    P("Maria Lopes Pimenta",{b:"c. 1865",d:"22/01/1894",p:"Vacariça",s:"D",c:[6,12],sibs:["Irmão: José Maria Pimenta, casado com Maria Vieira de Jesus. Filho: José Maria (n. c. julho 1901) (D)"],anc:[
+    P("Maria Lopes Pimenta",{cur:["Casou em 1887 com um parente em 4.º grau. Foi preciso dispensa da Igreja. Morreu a 22/01/1894, com 29 anos."],b:"c. 1865",d:"22/01/1894",p:"Vacariça",s:"D",sibs:["Irmão: José Maria Pimenta, casado com Maria Vieira de Jesus. Filho: José Maria (n. c. julho 1901) (D)"],anc:[
      P("Joaquim José Pimenta",{p:"Vacariça",s:"D"}),
      P("Maria Lopes",{p:"Vacariça",s:"D"})]})]})]}),
   P("Palmira Ferreira de Oliveira",{b:"06/09/1928",p:"Travasso",s:"F",anc:[
    P("João Ferreira",{d:"c. 1941",p:"Travasso (óbito)",s:"D",anc:[
     P("Por descobrir",{unk:1}),P("Por descobrir",{unk:1})]}),
-   P("Ana de Oliveira Martins",{b:"16/09/1906",p:"Travasso",s:"D",c:[10],sibs:["Irmão: José, n. 31/07/1904 Travasso (D)"],anc:[
-    P("Abílio Martins",{p:"Espinho (Mortágua)",j:"trabalhador",s:"D",c:[5],anc:[
+   P("Ana de Oliveira Martins",{cur:["O irmão mais velho dela, o José, nasceu 3 meses depois do casamento dos pais. O batismo diz que não pagou selo por serem pobres."],b:"16/09/1906",p:"Travasso",s:"D",sibs:["Irmão: José, n. 31/07/1904 Travasso (D)"],anc:[
+    P("Abílio Martins",{cur:["Veio de fora: era natural de Espinho (Mortágua). Trabalhador."],p:"Espinho (Mortágua)",j:"trabalhador",s:"D",anc:[
      P("António Martins",{s:"D"}),P("Maria Florência",{s:"D"})]}),
     P("Justina Maria d'Oliveira",{b:"18/04/1875",p:"Travasso",s:"D",anc:[
      P("António Lopes",{b:"c. 1846",p:"Travasso",j:"trabalhador",s:"D",anc:[
@@ -186,33 +155,33 @@ var T = P("Tu",{root:1,anc:[
  P("Olga Maria da Costa Fernandes Lopes",{b:"1960",p:"batizada na Vacariça",s:"F",anc:[
   P("Joaquim dos Santos Fernandes",{b:"14/01/1934",p:"Mealhada",s:"F",anc:[
    P("Álvaro Fernandes",{b:"29/04/1909",d:"24/02/1979",p:"Póvoa (Vacariça); f. Mealhada",s:"D",sibs:["Irmão: Constantino, n. 14/04/1906 Póvoa (D)","Irmão (a confirmar): João Augusto, batizado 1904 na Póvoa"],anc:[
-    P("Augusto Fernandes Júnior",{p:"Carregal Cimeiro (Castanheira de Pêra)",j:"negociante",s:"D",c:[4,5],sibs:["Irmão: João Fernandes Júnior, negociante de Castanheira de Pêra, casado com Emília de Jesus (Travasso). Filho: João, n. 05/02/1906 Travasso (D)"],anc:[
+    P("Augusto Fernandes Júnior",{cur:["Veio de fora: era natural de Carregal Cimeiro (Castanheira de Pêra). Era negociante."],p:"Carregal Cimeiro (Castanheira de Pêra)",j:"negociante",s:"D",sibs:["Irmão: João Fernandes Júnior, negociante de Castanheira de Pêra, casado com Emília de Jesus (Travasso). Filho: João, n. 05/02/1906 Travasso (D)"],anc:[
      P("Manuel Fernandes",{s:"D"}),P("Joaquina da Silva",{s:"D"})]}),
-    P("Maria Augusta Marques",{p:"Couto de Cucujães",j:"serviço doméstico",s:"D",c:[5],anc:[
+    P("Maria Augusta Marques",{cur:["Veio de fora: era natural de Couto de Cucujães. Trabalhou em serviço doméstico."],p:"Couto de Cucujães",j:"serviço doméstico",s:"D",anc:[
      P("João Marques",{s:"D"}),P("Custódia da Conceição",{s:"D"})]})]}),
    P("Preciosa Marques dos Santos",{s:"D",anc:[P("Por descobrir",{unk:1}),P("Por descobrir",{unk:1})]})]}),
   P("Maria Libânia da Costa Ferrão",{b:"31/07/1937 ou 1938",p:"Reconco",s:"F",anc:[
-   P("Severino d'Oliveira \"Ferrão\"",{b:"10/05/1891",d:"c. 1973",p:"Reconco; f. Mealhada",s:"D",c:[1,8,9],sibs:["Irmão: José (o 1.º), n. c. maio 1883 Grada (Monsarros), f. 02/11/1884 Reconco, com 18 meses (D)","Irmão: José (o 2.º), n. 27/04/1885 Reconco, f. 05/07/1955 Mealhada. Casou 18/07/1910 com Rosa de Jesus Fernandes (D)","Irmão: António, n. c. 03/08/1897 Reconco. Casou 17/09/1923 com Hermínia Ferreira da Costa (D)","Irmã: Marianna, n. c. 13/10/1900 Reconco, f. 21/03/1992 Mealhada. Casou 08/09/1923 com José Duarte Cerveira (D)","Irmã: Anna, n. 17/03/1887 Reconco. Morreu (data não lida) (D)","Irmã: Albertina, n. 24/07/1890 Reconco, f. março 1956 Mealhada. Casou 09/07/1919 com Francisco Batista, da Vacariça (D)","Irmão: João, n. 26/01/1906 Reconco, f. 26/05/1906 (D)"],anc:[
-    P("João d'Oliveira",{p:"Reconco",j:"alfaiate",s:"D",c:[4],sibs:["Irmão (provável): João dos Santos, cultivador, Reconco. Filhos: Emília (n. 30/12/1887) e Joaquim (n. 28/11/1889) (D)"],anc:[
-     P("José d'Oliveira",{p:"Vila Nova de Monsarros (Anadia)",s:"D"}),P("Bernarda Cerveira",{b:"c. 1827",d:"21/08/1882",p:"Reconco",j:"lavradora",s:"D",c:[1],anc:[P("António Cerveira",{s:"D"}),P("Rosária de Jesus",{s:"D"})]})]}),
-    P("Anna d'Oliveira",{p:"Grada (Vila Nova de Monsarros, Anadia)",s:"D",c:[5],sibs:["Meia-irmã (provável): Anna de Jesus, solteira, f. 30/12/1905 Reconco, 53 anos (H)","Meio-irmão (provável): Luís Ferreira Sonaio, agricultor, f. 22/03/1911 Póvoa, 52 anos (H)"],anc:[
+   P("Severino d'Oliveira \"Ferrão\"",{cur:["O \"Ferrão\" não está no batismo dele. Mas no batismo de um irmão (1906) o pai aparece como \"João d'Oliveira Ferrão\". Era alcunha da família.", "Dois irmãos dele, o António e a Marianna, casaram na Mealhada com 9 dias de diferença, em setembro de 1923.", "O irmão José (1885) é registado como \"segundo do nome\". O primeiro José morreu em 1884, com 18 meses."],b:"10/05/1891",d:"c. 1973",p:"Reconco; f. Mealhada",s:"D",sibs:["Irmão: José (o 1.º), n. c. maio 1883 Grada (Monsarros), f. 02/11/1884 Reconco, com 18 meses (D)","Irmão: José (o 2.º), n. 27/04/1885 Reconco, f. 05/07/1955 Mealhada. Casou 18/07/1910 com Rosa de Jesus Fernandes (D)","Irmão: António, n. c. 03/08/1897 Reconco. Casou 17/09/1923 com Hermínia Ferreira da Costa (D)","Irmã: Marianna, n. c. 13/10/1900 Reconco, f. 21/03/1992 Mealhada. Casou 08/09/1923 com José Duarte Cerveira (D)","Irmã: Anna, n. 17/03/1887 Reconco. Morreu (data não lida) (D)","Irmã: Albertina, n. 24/07/1890 Reconco, f. março 1956 Mealhada. Casou 09/07/1919 com Francisco Batista, da Vacariça (D)","Irmão: João, n. 26/01/1906 Reconco, f. 26/05/1906 (D)"],anc:[
+    P("João d'Oliveira",{cur:["Era alfaiate no Reconco.", "Em 1883 vivia em Grada (Monsarros), onde nasceu o primeiro filho.", "Um filho dele, o João, nasceu em janeiro de 1906 e morreu aos 5 meses."],p:"Reconco",j:"alfaiate",s:"D",sibs:["Irmão (provável): João dos Santos, cultivador, Reconco. Filhos: Emília (n. 30/12/1887) e Joaquim (n. 28/11/1889) (D)"],anc:[
+     P("José d'Oliveira",{p:"Vila Nova de Monsarros (Anadia)",s:"D"}),P("Bernarda Cerveira",{cur:["Morreu a 21/08/1882 no Reconco, com 55 anos. Era lavradora e deixou 7 filhos."],b:"c. 1827",d:"21/08/1882",p:"Reconco",j:"lavradora",s:"D",anc:[P("António Cerveira",{s:"D"}),P("Rosária de Jesus",{s:"D"})]})]}),
+    P("Anna d'Oliveira",{cur:["Veio de fora: era natural de Grada, em Vila Nova de Monsarros (Anadia). Casou com um alfaiate do Reconco."],p:"Grada (Vila Nova de Monsarros, Anadia)",s:"D",sibs:["Meia-irmã (provável): Anna de Jesus, solteira, f. 30/12/1905 Reconco, 53 anos (H)","Meio-irmão (provável): Luís Ferreira Sonaio, agricultor, f. 22/03/1911 Póvoa, 52 anos (H)"],anc:[
      P("António de Oliveira",{s:"D"}),P("Justina de Jesus",{p:"Grada (Monsarros)",s:"D"})]})]}),
-   P("Elisa Cerveira Costa",{b:"c. 1912",p:"Vacariça",s:"D",c:[1],anc:[
-    P("🇧🇷 Faustino Cerveira (provável)",{b:"25/04/1876",p:"Reconco / Vacariça",s:"H",c:[11],anc:[P("José Cerveira",{b:"c. 1830",d:"26/04/1880",p:"Vacariça",s:"D"}),P("Thereza Pinheiro",{s:"D"})]}),P("Rosalina Maria da Lameira",{p:"Lameira (?)",s:"D"})]})]})]})
+   P("Elisa Cerveira Costa",{cur:["Casou com um homem cuja avó também era Cerveira. Pode haver parentesco entre as duas famílias."],b:"c. 1912",p:"Vacariça",s:"D",anc:[
+    P("🇧🇷 Faustino Cerveira (provável)",{cur:["Pediu passaporte em 1908, aos 32 anos, para Santos, no Brasil. Os pais no passaporte são José Cerveira e Thereza Pinheiro. Ainda é só uma hipótese que seja o pai da Elisa."],b:"25/04/1876",p:"Reconco / Vacariça",s:"H",anc:[P("José Cerveira",{b:"c. 1830",d:"26/04/1880",p:"Vacariça",s:"D"}),P("Thereza Pinheiro",{s:"D"})]}),P("Rosalina Maria da Lameira",{p:"Lameira (?)",s:"D"})]})]})]})
 ]});
 
-function hasKids(o){return !!o.anc&&o.anc.some(function(x){return !x.unk})}
+function hasKids(o){return !!o.anc&&o.anc.length>0}
 function card(o){
  var c=document.createElement('div');
  c.className='card'+(o.unk?' unk':'');
- var h='<div class="n">'+o.n+'</div>';
+ var h='<div class="n'+(o.cur&&o.cur.length?' hc':'')+'">'+o.n+'</div>';
  if(!o.unk){
   var dt=(o.b?'n. '+o.b:'')+(o.b&&o.d?' · ':'')+(o.d?'f. '+o.d:'');
   if(dt)h+='<div class="d2">'+dt+'</div>';
   if(o.p)h+='<div class="p">'+o.p+'</div>';
   if(o.j)h+='<div class="job">'+o.j+'</div>';
   if(o.s)h+='<span class="src">'+o.s+'</span>';
-  if(o.c)h+='<div class="b">'+o.c.map(function(k){return '<a href="#c'+k+'" title="Curiosidade '+k+'">'+k+'</a>'}).join('')+'</div>';
+  if(o.cur&&o.cur.length)h+='<button type="button" class="bd" aria-label="Curiosidades: '+o.cur.length+'">💡 '+o.cur.length+'</button>';
   if(o.sibs&&o.sibs.length)h+='<div class="sibs">'+o.sibs.map(function(s){return '<div>'+s+'</div>'}).join('')+'</div>';
  }
  c.innerHTML=h;o.el=c;c._o=o;
@@ -238,10 +207,10 @@ function applyOpen(o){
 var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
 svg.id='lines';tree.insertBefore(svg,tree.firstChild);
 function draw(o,box,k){
- if(!o.anc||(narrow()&&!o.open))return;
+ if(!o.anc||!o.open)return;
  var a=o.el.getBoundingClientRect();
  var r=a.right;
- if(narrow()&&o.xb&&o.xb.offsetParent)r=o.xb.firstChild.getBoundingClientRect().right;
+ if(o.xb&&o.xb.offsetParent)r=o.xb.firstChild.getBoundingClientRect().right;
  var x1=(r-box.left)/k,y1=(a.top+a.height/2-box.top)/k;
  o.anc.forEach(function(x){
   var b=x.el.getBoundingClientRect();
@@ -252,10 +221,8 @@ function draw(o,box,k){
   svg.appendChild(p);draw(x,box,k);
  });
 }
-var wrapEl=document.getElementById('wrap');
-var mq=window.matchMedia('(max-width:760px)'),focusO=null;
-function narrow(){return mq.matches}
-var scale=1,fitted=false,sizer=document.getElementById('sizer');
+var wrapEl=document.getElementById('wrap'),focusO=null;
+var scale=1,sizer=document.getElementById('sizer');
 var lraf=0;
 function lines(){
  lines1();
@@ -264,15 +231,12 @@ function lines(){
 function lines1(){
  svg.innerHTML='';
  var w=tree.offsetWidth,h=tree.offsetHeight;
- if(narrow()){
-  tree.style.transform='scale('+scale+')';
-  sizer.style.width=Math.ceil(w*scale)+'px';sizer.style.height=Math.ceil(h*scale)+'px';
-  document.getElementById('zin').disabled=scale>=2-1e-6;document.getElementById('zout').disabled=scale<=0.4+1e-6;
- }else{tree.style.transform='';sizer.style.width='';sizer.style.height=''}
- var k=narrow()?scale:1;
+ tree.style.transform='scale('+scale+')';
+ sizer.style.width=Math.ceil(w*scale)+'px';sizer.style.height=Math.ceil(h*scale)+'px';
+ document.getElementById('zin').disabled=scale>=2-1e-6;document.getElementById('zout').disabled=scale<=0.4+1e-6;
  var box=tree.getBoundingClientRect();
  svg.setAttribute('width',w);svg.setAttribute('height',h);
- draw(T,box,k);
+ draw(T,box,scale);
 }
 function clampS(v){return Math.max(0.4,Math.min(2,v))}
 function fitScale(){var w=tree.offsetWidth;return w?clampS(Math.min(1,(wrapEl.clientWidth-24)/w)):1}
@@ -295,7 +259,7 @@ function ensureOpen(p){
  applyOpen(T);
 }
 function setAll(v){(function f(o){if(o.anc){o.open=v&&hasKids(o);o.anc.forEach(f)}})(T);T.open=true;applyOpen(T)}
-// ---- foco e curiosidades (telemóvel)
+// ---- foco e curiosidades da pessoa
 var cp=document.getElementById('cpanel');
 function E(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function short(o){
@@ -309,19 +273,15 @@ function pathTo(t,o,acc){
  for(var i=0;o.anc&&i<o.anc.length;i++){var r=pathTo(t,o.anc[i],acc);if(r)return r}
  return null;
 }
+function curList(f){var ol=E('ol');f.cur.forEach(function(t){ol.appendChild(E('li',null,t))});return ol}
 function showCur(f,anim){
  cp.classList.remove('in');
  cp.textContent='';
- if(!narrow()||!f||!f.c||!f.c.length){cp.hidden=true;return}
- var n=f.c.length;
+ if(!f||!f.cur||!f.cur.length){cp.hidden=true;return}
+ var n=f.cur.length;
  cp.appendChild(E('div','cnt','💡 '+n+(n===1?' curiosidade':' curiosidades')));
  cp.appendChild(E('h2',null,'Curiosidades sobre '+f.n));
- var ol=E('ol');
- f.c.forEach(function(k){
-  var src=document.getElementById('c'+k);if(!src)return;
-  var li=E('li',null,src.textContent);li.value=k;ol.appendChild(li);
- });
- cp.appendChild(ol);
+ cp.appendChild(curList(f));
  cp.hidden=false;
  if(anim){void cp.offsetWidth;cp.classList.add('in')}
 }
@@ -339,8 +299,8 @@ function centerFocus(){
  var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
  wrapEl.scrollTo({left:Math.max(0,l),top:Math.max(0,t),behavior:rm?'auto':'smooth'});
 }
+var wq=window.matchMedia('(min-width:900px)');
 tree.addEventListener('click',function(e){
- if(!narrow())return;
  var xb=e.target.closest('.xb');
  if(xb){
   var o=xb.parentNode._o;
@@ -357,18 +317,20 @@ tree.addEventListener('click',function(e){
  if(!f)return;
  var p=pathTo(f,T);if(!p)return;
  keepAt(f,function(){mark(f);ensureOpen(p)});
+ if(e.target.closest('.bd')&&!wq.matches)openSheet(f);
 });
 document.getElementById('zin').onclick=function(){zoomBy(1.25)};
 document.getElementById('zout').onclick=function(){zoomBy(0.8)};
 document.getElementById('zfit').onclick=function(){scale=fitScale();lines();wrapEl.scrollLeft=0;centerFocus()};
 document.getElementById('zall').onclick=function(){var f=focusO||T;keepAt(f,function(){setAll(true)})};
 document.getElementById('znone').onclick=function(){setAll(false);mark(T);lines();centerFocus()};
+// pinça (toque)
 (function(){
  var pt=null;
  function d(t){var a=t[0],b=t[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
  wrapEl.addEventListener('touchstart',function(e){if(e.touches.length===2)pt={d:d(e.touches)||1,s:scale};else pt=null},{passive:true});
  wrapEl.addEventListener('touchmove',function(e){
-  if(!pt||e.touches.length!==2||!narrow())return;
+  if(!pt||e.touches.length!==2)return;
   e.preventDefault();
   var r=wrapEl.getBoundingClientRect(),t=e.touches;
   setScale(pt.s*d(t)/pt.d,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);
@@ -376,13 +338,39 @@ document.getElementById('znone').onclick=function(){setAll(false);mark(T);lines(
  wrapEl.addEventListener('touchend',function(e){if(e.touches.length<2)pt=null},{passive:true});
  wrapEl.addEventListener('touchcancel',function(){pt=null},{passive:true});
 })();
-// ---- janela de curiosidade
+// Ctrl + roda do rato (e pinça no touchpad) = zoom
+wrapEl.addEventListener('wheel',function(e){
+ if(!e.ctrlKey)return;
+ e.preventDefault();
+ var r=wrapEl.getBoundingClientRect();
+ setScale(scale*Math.exp(-e.deltaY*0.002),e.clientX-r.left,e.clientY-r.top);
+},{passive:false});
+// arrastar com o rato = mover
+(function(){
+ var dr=null,moved=false;
+ wrapEl.addEventListener('pointerdown',function(e){
+  moved=false;
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  dr={x:e.clientX,y:e.clientY,l:wrapEl.scrollLeft,t:wrapEl.scrollTop};
+ });
+ window.addEventListener('pointermove',function(e){
+  if(!dr)return;
+  var dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+  if(!moved&&Math.hypot(dx,dy)>4){moved=true;wrapEl.classList.add('drag')}
+  if(moved){wrapEl.scrollLeft=dr.l-dx;wrapEl.scrollTop=dr.t-dy}
+ });
+ function end(){dr=null;wrapEl.classList.remove('drag')}
+ window.addEventListener('pointerup',end);
+ window.addEventListener('pointercancel',end);
+ wrapEl.addEventListener('click',function(e){if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
+})();
+// ---- janela (só em ecrãs estreitos)
 var sheet=document.getElementById('sheet'),sbg=document.getElementById('sheetbg'),lastFocus=null;
-function openSheet(k){
- var li=document.getElementById('c'+k);if(!li)return;
+function openSheet(o){
+ if(!o.cur||!o.cur.length)return;
  lastFocus=document.activeElement;
- document.getElementById('sheett').textContent='Curiosidade '+k;
- document.getElementById('sheetp').textContent=li.textContent;
+ document.getElementById('sheett').textContent='Curiosidades sobre '+o.n;
+ var b=document.getElementById('sheetb');b.textContent='';b.appendChild(curList(o));
  sbg.hidden=false;sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
  document.getElementById('sheetx').focus({preventScroll:true});
 }
@@ -390,24 +378,18 @@ function closeSheet(){
  sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');sbg.hidden=true;
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
-document.addEventListener('click',function(e){
- var a=e.target.closest&&e.target.closest('a[href^="#c"]');
- if(!a||!/^#c\d+$/.test(a.getAttribute('href')))return;
- e.preventDefault();openSheet(a.getAttribute('href').slice(2));
-});
 document.getElementById('sheetx').addEventListener('click',closeSheet);
 sbg.addEventListener('click',closeSheet);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
-// ---- legenda e modo
+// ---- legenda: sempre aberta em ecrã largo, dobrável no telemóvel
 var leg=document.getElementById('leg');
-function mode(){leg.open=!narrow();
- if(narrow()){if(!fitted){fitted=true;scale=fitScale()}lines();mark(focusO||T);centerFocus()}
- else{mark(null);lines()}}
-document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();if(narrow())centerFocus()});
-if(mq.addEventListener)mq.addEventListener('change',mode);else mq.addListener(mode);
+leg.open=wq.matches;
+function wide(){if(wq.matches)leg.open=true;lines()}
+if(wq.addEventListener)wq.addEventListener('change',wide);else wq.addListener(wide);
+document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();centerFocus()});
 applyOpen(T);
-window.addEventListener('load',lines);window.addEventListener('resize',lines);
-mode();
+scale=fitScale();lines();mark(T);centerFocus();
+window.addEventListener('load',function(){lines();centerFocus()});window.addEventListener('resize',lines);
 </script>
 </body>
 </html>
