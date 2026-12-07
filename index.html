@@ -6,9 +6,9 @@
 <title>Árvore genealógica – Vacariça e Reconco</title>
 <style>
 :root{--bg:#faf8f4;--fg:#222;--muted:#666;--card:#fff;--line:#b9b2a5;
---dir-bg:#d9efe9;--dir-bd:#0f7b6c;--col-bg:#f0eeea;--col-bd:#9a948a;--unk-bd:#c9a227;--badge:#b3401f}
+--dir-bg:#d9efe9;--dir-bd:#0f7b6c;--col-bg:#f0eeea;--col-bd:#9a948a;--unk-bd:#c9a227;--badge:#b3401f;--foc:#e08a00}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#ecebe7;--muted:#a8a69f;--card:#262522;--line:#5a574f;
---dir-bg:#12403a;--dir-bd:#4cc2ae;--col-bg:#2b2a27;--col-bd:#7a766d;--unk-bd:#e0bd4a;--badge:#f08a63}}
+--dir-bg:#12403a;--dir-bd:#4cc2ae;--col-bg:#2b2a27;--col-bd:#7a766d;--unk-bd:#e0bd4a;--badge:#f08a63;--foc:#ffb733}}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.35 system-ui,sans-serif}
 header{padding:16px 20px 4px}
 h1{font-size:22px;margin:0 0 4px}
@@ -48,6 +48,7 @@ html{-webkit-text-size-adjust:100%}
 .legend .lg{display:contents}
 .legend summary{display:none}
 #mob{display:none}
+#vbar{display:none}
 #sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50}
 #sheetbg[hidden]{display:none}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:75vh;overflow:auto;box-sizing:border-box;background:var(--card);color:var(--fg);border-top:3px solid var(--badge);border-radius:16px 16px 0 0;padding:12px 18px 24px;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;max-width:720px;margin:0 auto;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
@@ -80,6 +81,14 @@ html{-webkit-text-size-adjust:100%}
 @media (max-width:760px){
  #wrap{display:none}
  #mob{display:block;padding:4px 14px 20px}
+ #vbar{display:flex;position:sticky;top:0;z-index:20;gap:8px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+ #vbar button{flex:1;min-height:48px;font:inherit;font-size:17px;font-weight:600;border-radius:10px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
+ #vbar button[aria-selected=true]{background:var(--dir-bd);color:var(--bg)}
+ body.dview #mob{display:none}
+ body.dview #wrap{display:block;height:70vh;box-sizing:border-box;margin:8px 14px;padding:12px;border:1px solid var(--line);border-radius:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #wrap{scroll-margin-top:72px}
+ body.dview .card:not(.unk){cursor:pointer}
+ .card.focus{outline:5px solid var(--foc);outline-offset:2px;box-shadow:0 0 0 8px rgba(224,138,0,.35),0 4px 14px rgba(0,0,0,.35);z-index:2}
  body{font-size:16px;line-height:1.4;overflow-x:hidden}
  header{padding:14px 14px 4px}
  h1{font-size:24px}
@@ -116,6 +125,7 @@ html{-webkit-text-size-adjust:100%}
 </details>
 <label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares</label>
 </div>
+<div id="vbar" role="tablist" aria-label="Escolher vista"><button type="button" role="tab" id="tabp" aria-selected="true">Por pessoa</button><button type="button" role="tab" id="tabd" aria-selected="false">Diagrama</button></div>
 <div id="wrap"><div id="tree"></div></div>
 <div id="mob" aria-label="Vista por pessoa"></div>
 
@@ -235,10 +245,10 @@ function draw(o,box){
   svg.appendChild(p);draw(x,box);
  });
 }
-var mq=window.matchMedia('(max-width:760px)');
+var mq=window.matchMedia('(max-width:760px)'),dview=false,focusO=null;
 function narrow(){return mq.matches}
 function lines(){
- if(narrow())return;
+ if(narrow()&&!dview)return;
  svg.innerHTML='';
  var box=tree.getBoundingClientRect();
  svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
@@ -316,6 +326,45 @@ function renderMob(nav){
   if(mob.getBoundingClientRect().top<0)mob.scrollIntoView();
  }
 }
+// ---- vista diagrama (telemóvel)
+var wrapEl=document.getElementById('wrap');
+function pathTo(t,o,acc){
+ acc=(acc||[]).concat([o]);
+ if(o===t)return acc;
+ for(var i=0;o.anc&&i<o.anc.length;i++){var r=pathTo(t,o.anc[i],acc);if(r)return r}
+ return null;
+}
+function mark(o){
+ if(focusO&&focusO.el)focusO.el.classList.remove('focus');
+ focusO=o;if(o&&o.el)o.el.classList.add('focus');
+}
+function centerFocus(){
+ var f=path[path.length-1];mark(f);
+ var r=f.el.getBoundingClientRect(),w=wrapEl.getBoundingClientRect();
+ var l=wrapEl.scrollLeft+(r.left-w.left)-(w.width-r.width)/2;
+ var t=wrapEl.scrollTop+(r.top-w.top)-(r.height>w.height-24?12:(w.height-r.height)/2);
+ var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ wrapEl.scrollTo({left:Math.max(0,l),top:Math.max(0,t),behavior:rm?'auto':'smooth'});
+}
+function setView(d){
+ dview=!!d&&narrow();
+ document.body.classList.toggle('dview',dview);
+ document.getElementById('tabp').setAttribute('aria-selected',dview?'false':'true');
+ document.getElementById('tabd').setAttribute('aria-selected',dview?'true':'false');
+ if(dview){lines();wrapEl.scrollIntoView({block:'start'});centerFocus()}
+ else{renderMob(false);if(narrow()){var b=document.getElementById('vbar');if(b.getBoundingClientRect().top<0)b.scrollIntoView()}}
+}
+document.getElementById('tabp').onclick=function(){setView(false)};
+document.getElementById('tabd').onclick=function(){setView(true)};
+tree.addEventListener('click',function(e){
+ if(!narrow()||!dview)return;
+ if(e.target.closest('a')||e.target.closest('.sibs'))return;
+ var cd=e.target.closest('.card');if(!cd||cd.classList.contains('unk'))return;
+ var f=null;(function find(o){if(o.el===cd)f=o;else if(o.anc)o.anc.forEach(find)})(T);
+ if(!f)return;
+ var p=pathTo(f,T);if(!p)return;
+ path=p;sibOpen=false;mark(f);curFor(f);
+});
 // ---- janela de curiosidade
 var sheet=document.getElementById('sheet'),sbg=document.getElementById('sheetbg'),lastFocus=null;
 function openSheet(k){
@@ -340,8 +389,11 @@ sbg.addEventListener('click',closeSheet);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
 // ---- legenda e modo
 var leg=document.getElementById('leg');
-function mode(){leg.open=!narrow();if(narrow())renderMob(false);else{curFor(null);lines()}}
-document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();renderMob(false)});
+function mode(){leg.open=!narrow();
+ if(narrow()){renderMob(false);if(dview){lines();centerFocus()}}
+ else{dview=false;document.body.classList.remove('dview');mark(null);
+  document.getElementById('tabp').setAttribute('aria-selected','true');document.getElementById('tabd').setAttribute('aria-selected','false');curFor(null);lines()}}
+document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);renderMob(false);lines();if(dview)centerFocus()});
 if(mq.addEventListener)mq.addEventListener('change',mode);else mq.addListener(mode);
 window.addEventListener('load',lines);window.addEventListener('resize',lines);
 mode();
