@@ -127,7 +127,7 @@ html{-webkit-text-size-adjust:100%}
 </div>
 
 <section class="cur" id="curiosidades">
-<h2>Curiosidades</h2>
+<h2 id="curh">Curiosidades</h2>
 <ol>
 <li id="c1">O "Ferrão" do Severino não está no batismo dele. Mas no batismo de um irmão (1906) o pai aparece como "João d'Oliveira Ferrão". Era alcunha da família. A avó dele chamava-se Bernarda Cerveira, o mesmo apelido da mulher, Elisa Cerveira.</li>
 <li id="c2">O Luís e a Ana Lopes eram parentes e precisaram de dispensa da Igreja para casar. Ela tinha 17 anos e ele 21.</li>
@@ -257,8 +257,20 @@ function short(o){
 }
 function go(i){path.length=i+1;sibOpen=false;renderMob(true)}
 function push(o){path.push(o);sibOpen=false;renderMob(true)}
+function curFor(f){
+ var sec=document.getElementById('curiosidades'),h=document.getElementById('curh');
+ var lis=sec.querySelectorAll('li'),on=narrow()?(f&&f.c||[]):null;
+ h.textContent=on?'Curiosidades sobre esta pessoa':'Curiosidades';
+ Array.prototype.forEach.call(lis,function(li,i){
+  var k=+li.id.slice(1);
+  li.hidden=!!on&&on.indexOf(k)<0;
+  li.value=k;
+ });
+ sec.hidden=!!on&&!on.length;
+}
 function renderMob(nav){
  var f=path[path.length-1];
+ curFor(f);
  mob.textContent='';
  var cr=E('div','crumbs');cr.setAttribute('role','navigation');cr.setAttribute('aria-label','Caminho');
  path.forEach(function(o,i){
@@ -329,7 +341,7 @@ sbg.addEventListener('click',closeSheet);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
 // ---- legenda e modo
 var leg=document.getElementById('leg');
-function mode(){leg.open=!narrow();if(narrow())renderMob(false);else lines()}
+function mode(){leg.open=!narrow();if(narrow())renderMob(false);else{curFor(null);lines()}}
 document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();renderMob(false)});
 if(mq.addEventListener)mq.addEventListener('change',mode);else mq.addListener(mode);
 window.addEventListener('load',lines);window.addEventListener('resize',lines);
