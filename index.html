@@ -43,6 +43,58 @@ h1{font-size:22px;margin:0 0 4px}
 .cur ol{margin:0;padding-left:22px}
 .cur li{margin:6px 0}
 .note{margin:0 20px 8px;font-size:12px;color:var(--muted)}
+html{-webkit-text-size-adjust:100%}
+.legend details{display:contents}
+.legend .lg{display:contents}
+.legend summary{display:none}
+#mob{display:none}
+#sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50}
+#sheetbg[hidden]{display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:75vh;overflow:auto;box-sizing:border-box;background:var(--card);color:var(--fg);border-top:3px solid var(--badge);border-radius:16px 16px 0 0;padding:12px 18px 24px;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;max-width:720px;margin:0 auto;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
+#sheet.open{transform:none;visibility:visible;transition:transform .25s ease}
+#sheet .sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px}
+#sheet button{min-height:44px;min-width:44px;padding:0 16px;font:inherit;font-size:16px;border-radius:8px;border:1.5px solid var(--line);background:var(--col-bg);color:var(--fg);cursor:pointer}
+#sheet p{margin:8px 0 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.mc{background:var(--dir-bg);border:2px solid var(--dir-bd);border-radius:12px;padding:14px;margin:10px 0;outline:none}
+.mc h2{font-size:21px;margin:0 0 6px;overflow-wrap:anywhere}
+.mc .l{font-size:16px;margin:3px 0;overflow-wrap:anywhere}
+.mc .l.m{color:var(--muted)}
+.mc .l.j{font-style:italic}
+.mc .bs{display:flex;flex-wrap:wrap;gap:0;margin:6px -6px 0}
+.mc .bs a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;text-decoration:none}
+.mc .bs a span{display:block;width:32px;height:32px;border-radius:16px;background:var(--badge);color:#fff;font-weight:700;font-size:16px;line-height:32px;text-align:center}
+.mc .sb{margin-top:10px;min-height:44px;padding:0 16px;font:inherit;font-size:16px;font-weight:600;border-radius:8px;border:1.5px dashed var(--col-bd);background:var(--col-bg);color:var(--fg);cursor:pointer}
+.mc .sl div{background:var(--col-bg);border:1px dashed var(--col-bd);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:15px;overflow-wrap:anywhere}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:4px 0}
+.crumbs .sep{color:var(--muted);font-size:16px}
+.crumbs button,.back{min-height:44px;min-width:44px;padding:0 12px;font:inherit;font-size:15px;border-radius:8px;border:1.5px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
+.crumbs button[aria-current]{background:var(--dir-bg);font-weight:700}
+.back{margin:4px 0;font-weight:600}
+.back:disabled{opacity:.45;cursor:default}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.par button{min-height:68px;text-align:left;padding:8px 10px;font:inherit;font-size:16px;line-height:1.3;border-radius:10px;background:var(--dir-bg);border:2px solid var(--dir-bd);color:var(--fg);cursor:pointer;overflow-wrap:anywhere;min-width:0}
+.par button small{display:block;font-size:15px;color:var(--muted)}
+.par button .r{font-size:15px;color:var(--muted)}
+.par button:disabled{background:var(--card);border:2px dashed var(--unk-bd);color:var(--muted);cursor:default}
+.noanc{margin:10px 0;font-size:15px;color:var(--muted)}
+@media (max-width:760px){
+ #wrap{display:none}
+ #mob{display:block;padding:4px 14px 20px}
+ body{font-size:16px;line-height:1.4;overflow-x:hidden}
+ header{padding:14px 14px 4px}
+ h1{font-size:24px}
+ .sub{font-size:15px}
+ .legend{display:block;padding:4px 14px 8px;font-size:15px}
+ .legend summary{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--fg);cursor:pointer}
+ .legend details{display:block}
+ .legend .lg{display:flex;flex-direction:column;gap:8px;padding:0 0 8px}
+ .legend .lg span{align-items:flex-start}
+ .legend .tg{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+ .legend .tg input{width:22px;height:22px;margin:0}
+ .note{margin:8px 14px;font-size:15px;line-height:1.45}
+ .cur{margin:0 14px 30px;padding:12px 14px}
+ .cur li{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -52,16 +104,27 @@ h1{font-size:22px;margin:0 0 4px}
 <p class="sub">Vacariça e Reconco (Mealhada). Da direita para a esquerda: pais, avós, bisavós… até à 7.ª geração.</p>
 </header>
 <div class="legend">
+<details id="leg" open><summary>Legenda</summary>
+<div class="lg">
 <span><i class="sw d"></i>Ascendência direta (a verde)</span>
 <span><i class="sw c"></i>Irmãos e outros familiares</span>
 <span><i class="sw u"></i>Por descobrir</span>
-<label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares</label>
 <span>🇧🇷 = emigrou para esse país (bandeira antes do nome)</span>
-<span>Círculo laranja = curiosidade (ver no fundo)</span>
+<span>Círculo laranja = curiosidade (toca para ler)</span>
 <span>D = visto em documento · F = dito pela família · H = hipótese</span>
 </div>
+</details>
+<label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares</label>
+</div>
 <div id="wrap"><div id="tree"></div></div>
+<div id="mob" aria-label="Vista por pessoa"></div>
 <p class="note" id="sibnote">Irmãos e filhos: pesquisa em curso nos livros da Vacariça. Já confirmados: irmãos do Vítor, do Luis e do Severino. Óbitos lidos até 1911. Emigrantes encontrados nos passaportes de Aveiro: três foram para o Brasil (🇧🇷). Ainda não encontrei ninguém na África do Sul.</p>
+
+<div id="sheetbg" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheett" aria-hidden="true">
+<div class="sh-h"><strong id="sheett"></strong><button type="button" id="sheetx">Fechar</button></div>
+<p id="sheetp"></p>
+</div>
 
 <section class="cur" id="curiosidades">
 <h2>Curiosidades</h2>
@@ -173,14 +236,104 @@ function draw(o,box){
   svg.appendChild(p);draw(x,box);
  });
 }
+var mq=window.matchMedia('(max-width:760px)');
+function narrow(){return mq.matches}
 function lines(){
+ if(narrow())return;
  svg.innerHTML='';
  var box=tree.getBoundingClientRect();
  svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
  draw(T,box);
 }
-document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();});
+// ---- vista por pessoa (telemóvel)
+var mob=document.getElementById('mob'),path=[T],sibOpen=false;
+function E(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function yr(v){var m=v&&String(v).match(/\d{4}/);return m?m[0]:''}
+function years(o){var b=yr(o.b),d=yr(o.d);return b&&d?b+'–'+d:b?'n. '+b:d?'f. '+d:''}
+function short(o){
+ if(o===T)return 'Tu';
+ var w=o.n.replace(/\(.*?\)/g,'').replace(/"/g,'').trim().split(/\s+/);
+ return /^[A-Za-zÀ-ÿ]/.test(w[0])?w.slice(0,2).join(' '):w.slice(0,3).join(' ');
+}
+function go(i){path.length=i+1;sibOpen=false;renderMob(true)}
+function push(o){path.push(o);sibOpen=false;renderMob(true)}
+function renderMob(nav){
+ var f=path[path.length-1];
+ mob.textContent='';
+ var cr=E('div','crumbs');cr.setAttribute('role','navigation');cr.setAttribute('aria-label','Caminho');
+ path.forEach(function(o,i){
+  if(i)cr.appendChild(E('span','sep','›'));
+  var bt=E('button',null,short(o));bt.type='button';
+  if(i===path.length-1)bt.setAttribute('aria-current','true');
+  bt.onclick=function(){go(i)};cr.appendChild(bt);
+ });
+ mob.appendChild(cr);
+ var bk=E('button','back','‹ Voltar');bk.type='button';bk.disabled=path.length<2;
+ bk.onclick=function(){go(path.length-2)};mob.appendChild(bk);
+ if(f.anc){
+  var pr=E('div','par');
+  f.anc.forEach(function(x,i){
+   var bt=E('button');bt.type='button';
+   bt.appendChild(E('small',null,i?'Mãe':'Pai'));
+   bt.appendChild(document.createTextNode(x.n));
+   if(x.unk){bt.disabled=true}
+   else{var y=years(x);if(y)bt.appendChild(E('span','r',' '+y));bt.onclick=function(){push(x)}}
+   pr.appendChild(bt);
+  });
+  mob.appendChild(pr);
+ }else mob.appendChild(E('p','noanc','Não há mais gerações registadas por aqui.'));
+ var c=E('div','mc');c.tabIndex=-1;
+ c.appendChild(E('h2',null,f.n));
+ var dt=(f.b?'n. '+f.b:'')+(f.b&&f.d?' · ':'')+(f.d?'f. '+f.d:'');
+ if(dt)c.appendChild(E('div','l',dt));
+ if(f.p)c.appendChild(E('div','l m',f.p));
+ if(f.j)c.appendChild(E('div','l j',f.j));
+ if(f.s)c.appendChild(E('div','l m','Fonte: '+f.s));
+ if(f.c){var bs=E('div','bs');f.c.forEach(function(k){
+  var a=E('a');a.href='#c'+k;a.title='Curiosidade '+k;a.setAttribute('aria-label','Curiosidade '+k);a.appendChild(E('span',null,String(k)));bs.appendChild(a)});c.appendChild(bs)}
+ if(f.sibs&&f.sibs.length&&document.getElementById('tgs').checked){
+  var sb=E('button','sb','Irmãos ('+f.sibs.length+')');sb.type='button';
+  sb.setAttribute('aria-expanded',sibOpen?'true':'false');
+  var sl=E('div','sl');sl.hidden=!sibOpen;
+  f.sibs.forEach(function(t){sl.appendChild(E('div',null,t))});
+  sb.onclick=function(){sibOpen=!sibOpen;sl.hidden=!sibOpen;sb.setAttribute('aria-expanded',sibOpen?'true':'false')};
+  c.appendChild(sb);c.appendChild(sl);
+ }
+ mob.appendChild(c);
+ if(nav){
+  c.focus({preventScroll:true});
+  if(mob.getBoundingClientRect().top<0)mob.scrollIntoView();
+ }
+}
+// ---- janela de curiosidade
+var sheet=document.getElementById('sheet'),sbg=document.getElementById('sheetbg'),lastFocus=null;
+function openSheet(k){
+ var li=document.getElementById('c'+k);if(!li)return;
+ lastFocus=document.activeElement;
+ document.getElementById('sheett').textContent='Curiosidade '+k;
+ document.getElementById('sheetp').textContent=li.textContent;
+ sbg.hidden=false;sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
+ document.getElementById('sheetx').focus({preventScroll:true});
+}
+function closeSheet(){
+ sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');sbg.hidden=true;
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="#c"]');
+ if(!a||!/^#c\d+$/.test(a.getAttribute('href')))return;
+ e.preventDefault();openSheet(a.getAttribute('href').slice(2));
+});
+document.getElementById('sheetx').addEventListener('click',closeSheet);
+sbg.addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
+// ---- legenda e modo
+var leg=document.getElementById('leg');
+function mode(){leg.open=!narrow();if(narrow())renderMob(false);else lines()}
+document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();renderMob(false)});
+if(mq.addEventListener)mq.addEventListener('change',mode);else mq.addListener(mode);
 window.addEventListener('load',lines);window.addEventListener('resize',lines);
+mode();
 </script>
 </body>
 </html>
