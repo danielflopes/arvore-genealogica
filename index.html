@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árvore genealógica – Vacariça e Reconco</title>
+<style>
+:root{--bg:#faf8f4;--fg:#222;--muted:#666;--card:#fff;--line:#b9b2a5;
+--dir-bg:#d9efe9;--dir-bd:#0f7b6c;--col-bg:#f0eeea;--col-bd:#9a948a;--unk-bd:#c9a227;--badge:#b3401f}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#ecebe7;--muted:#a8a69f;--card:#262522;--line:#5a574f;
+--dir-bg:#12403a;--dir-bd:#4cc2ae;--col-bg:#2b2a27;--col-bd:#7a766d;--unk-bd:#e0bd4a;--badge:#f08a63}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.35 system-ui,sans-serif}
+header{padding:16px 20px 4px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:8px 20px 12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:12px;border-radius:3px;border:2px solid}
+.sw.d{background:var(--dir-bg);border-color:var(--dir-bd)}
+.sw.c{background:var(--col-bg);border-color:var(--col-bd);border-style:dashed}
+.sw.u{background:var(--card);border-color:var(--unk-bd);border-style:dotted}
+#wrap{overflow:auto;padding:10px 20px 30px;position:relative}
+#tree{position:relative;display:inline-block;min-width:100%}
+#lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.node{display:flex;align-items:center;gap:34px;margin:6px 0}
+.anc{display:flex;flex-direction:column}
+.card{width:196px;box-sizing:border-box;padding:6px 8px;border-radius:8px;background:var(--dir-bg);border:2px solid var(--dir-bd);position:relative;flex:none}
+.card.col{background:var(--col-bg);border:1.5px dashed var(--col-bd)}
+.card.unk{background:var(--card);border:2px dotted var(--unk-bd);color:var(--muted)}
+.n{font-weight:600;font-size:13px;margin-right:16px}
+.d2{font-size:12px}
+.p{font-size:11.5px;color:var(--muted)}
+.job{font-size:11.5px;font-style:italic}
+.b{position:absolute;top:4px;right:4px;display:flex;gap:2px}
+.b a{background:var(--badge);color:#fff;border-radius:9px;min-width:16px;height:16px;font-size:10px;line-height:16px;text-align:center;text-decoration:none;font-weight:700;padding:0 3px;box-sizing:border-box}
+.src{position:absolute;bottom:3px;right:6px;font-size:9px;color:var(--muted)}
+.sibs{margin-top:5px;padding-top:4px;border-top:1px dashed var(--col-bd);font-size:11px}
+.sibs div{background:var(--col-bg);border:1px dashed var(--col-bd);border-radius:5px;padding:2px 5px;margin-top:3px}
+.hide-sibs .sibs{display:none}
+.tg{cursor:pointer;color:var(--fg);font-weight:600}
+.cur{max-width:880px;margin:0 20px 40px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.cur h2{margin:0 0 8px;font-size:18px}
+.cur ol{margin:0;padding-left:22px}
+.cur li{margin:6px 0}
+.note{margin:0 20px 8px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Árvore genealógica</h1>
+<p class="sub">Vacariça e Reconco (Mealhada). Da direita para a esquerda: pais, avós, bisavós… até à 7.ª geração.</p>
+</header>
+<div class="legend">
+<span><i class="sw d"></i>Ascendência direta (a verde)</span>
+<span><i class="sw c"></i>Irmãos e outros familiares</span>
+<span><i class="sw u"></i>Por descobrir</span>
+<label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares</label>
+<span>🇧🇷 = emigrou para esse país (bandeira antes do nome)</span>
+<span>Círculo laranja = curiosidade (ver no fundo)</span>
+<span>D = visto em documento · F = dito pela família · H = hipótese</span>
+</div>
+<div id="wrap"><div id="tree"></div></div>
+<p class="note" id="sibnote">Irmãos e filhos: pesquisa em curso nos livros da Vacariça. Já confirmados: irmãos do Vítor, do Luis e do Severino. Óbitos lidos até 1911. Emigrantes encontrados nos passaportes de Aveiro: três foram para o Brasil (🇧🇷). Ainda não encontrei ninguém na África do Sul.</p>
+
+<section class="cur" id="curiosidades">
+<h2>Curiosidades</h2>
+<ol>
+<li id="c1">O "Ferrão" do Severino não está no batismo dele. Mas no batismo de um irmão (1906) o pai aparece como "João d'Oliveira Ferrão". Era alcunha da família. A avó dele chamava-se Bernarda Cerveira, o mesmo apelido da mulher, Elisa Cerveira.</li>
+<li id="c2">O Luís e a Ana Lopes eram parentes e precisaram de dispensa da Igreja para casar. Ela tinha 17 anos e ele 21.</li>
+<li id="c3">O Vítor nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos.</li>
+<li id="c4">Os ofícios na família: alfaiate (João d'Oliveira), pedreiro (Bernardo Gomes Breda), negociante (Augusto Fernandes Júnior), lavrador e trabalhadores.</li>
+<li id="c5">Há antepassados vindos de fora da Vacariça: Castanheira de Pêra, Cucujães, Vila Nova de Monsarros (Anadia), Espinho (Mortágua) e Casal Comba.</li>
+<li id="c6">O Bernardo Gomes Breda e a Maria Lopes Pimenta também precisaram de dispensa para casar (parentes em 4.º grau, 1887). Casamentos entre parentes repetem-se nesta família.</li>
+<li id="c7">A Rosa Maria casou em 1872 em Casal Comba. Era jornaleira e não sabia assinar o nome.</li>
+<li id="c8">Dois irmãos do Severino (António e Marianna) casaram na Mealhada com 9 dias de diferença, em setembro de 1923. A Marianna casou com um Cerveira (José Duarte Cerveira), o mesmo apelido da mulher do Severino, a Elisa. A mulher do António chamava-se Ferreira da Costa. Pode haver parentesco entre estas famílias.</li>
+<li id="c9">O irmão José (1885) é registado como "segundo do nome": provavelmente já tinha havido outro José que morreu pequeno. Os pais, João e Anna, casaram entre 1880 e 1885.</li>
+<li id="c10">O irmão mais velho da Ana Martins, o José, nasceu 3 meses depois do casamento dos pais (08/05/1904). O batismo diz que não pagou selo por serem pobres. Os pais eram jornaleiros.</li>
+<li id="c11">Houve emigrantes na família. O Bernardo Gomes Breda pediu passaporte em 1894, aos 32 anos, com destino a São Paulo (Brasil). O irmão António Breda Júnior pediu em 1894, 1911 e 1918 (na última, aos 53 anos, com destino a Santos, Brasil). O sobrinho António Gomes Breda pediu em 1913 e 1928. O Faustino Cerveira (provável pai da Elisa) pediu em 1908, aos 32 anos, com destino a Santos (Brasil). Os pais dele no passaporte são José Cerveira e Thereza Pinheiro. Falta ver o destino do sobrinho António.</li>
+<li id="c12">A Maria Lopes Pimenta morreu a 22/01/1894, com 29 anos. A filha Ana Lopes tinha 5. O marido, Bernardo Gomes Breda, pediu passaporte nesse mesmo ano. Ele morreu em 1909, aos 49 anos, em Logrosol. O óbito dá como mulher uma "Joaquina Maria", por isso deve ter casado outra vez (a confirmar).</li>
+</ol>
+</section>
+
+<script>
+// d: documento, f: família, h: hipótese
+var P = (n,o)=>Object.assign({n:n},o||{});
+var T = P("Tu",{root:1,anc:[
+ P("Ilídio Ferreira Lopes",{b:"1954",s:"F",anc:[
+  P("Vítor Lopes Vieira",{b:"24/08/1928",p:"Vacariça",s:"F",c:[3],sibs:["Irmão: Armando Vieira, n. 26/12/1907 Vacariça. Casou 24/05/1933 com Aurora de Jesus Vieira (D)"],anc:[
+   P("Luís Vieira das Neves",{b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",c:[2],sibs:["Irmão: Manuel, n. 12/06/1873 Vacariça, f. 07/07/1875 (D)","Irmã: Thereza, n. 12/08/1876 Vacariça (D)","Irmão: Serafim, n. 26/10/1878 Vacariça (D)","Irmã: Maria, n. 15/11/1881 Vacariça (D)"],anc:[
+    P("António Vieira das Neves",{b:"c. 1843",p:"Vacariça",j:"trabalhador / jornaleiro",s:"D",sibs:["Irmã: Maria Vieira de Jesus, n. c. 1831 Vacariça, f. 22/02/1911 Vacariça, viúva de António Carvalho (D)","Irmã: Thereza Vieira de Mello, n. c. 1840 Vacariça. Casou c. 1867 com José Bernardes, trabalhador da Granja. Filhas: Thereza (1874), Júlia (1877), Maria (1881) (D)"],anc:[
+     P("Joaquim Vieira das Neves",{p:"Vacariça",s:"D"}),
+     P("Ana Teresa de Jesus",{p:"Lameira de São Geraldo",s:"D"})]}),
+    P("Rosa Maria",{b:"21/10/1847",d:"09/01/1909",p:"Carqueijo (Casal Comba)",j:"jornaleira",s:"D",c:[5,7],anc:[
+     P("Silvestre Gomes",{p:"Luso (?)",s:"D",anc:[
+      P("Joaquim Gomes",{p:"Cerquedo (?), Carvalho",s:"D"}),
+      P("Josefa Joaquina",{p:"Lograssol (?)",s:"D"})]}),
+     P("Brígida Maria",{p:"Pedras Ásperas (Cadima)",s:"D",anc:[
+      P("Manuel Luís Martelo (?)",{p:"Pedras Ásperas (Cadima)",s:"D"}),
+      P("Margarida Maria",{p:"Pedras Ásperas (Cadima)",s:"D"})]})]})]}),
+   P("Ana Lopes Pimenta",{b:"30/11/1888",p:"Vacariça",s:"D",c:[2,6],anc:[
+    P("🇧🇷 Bernardo Gomes Breda",{b:"c. 1860",d:"04/08/1909 Logrosol",p:"Vacariça",j:"pedreiro",s:"D",c:[4,6,11],sibs:["Irmão: Francisco Breda, n. c. 1858, f. 20/12/1889 Vacariça (D)","Irmão: 🇧🇷 António Gomes Breda Júnior, pedreiro, casado com Thereza Alves de Mello. Filhos: António (n. 16/11/1891) e Maria (batizada 1899) (D)"],anc:[
+     P("Sebastião Gomes Breda",{b:"c. 1830",d:"10/12/1908",p:"Vacariça",j:"pedreiro",s:"D",sibs:["Irmã: Anna Maria de Jesus, c. 28 anos em 1864. Casou 21/04/1864 com José Rodrigues Velloso, 50 anos, solteiro (D)","Irmão: António Gomes d'Oliveira, pedreiro, c. 29 anos. Casou c. 1870 com Maria de Jesus (D)"],anc:[P("Sebastião Gomes d'Oliveira",{p:"Vacariça",s:"D"}),P("Josepha Maria Vieira",{p:"Vacariça",s:"D"})]}),
+     P("Maria de Moraes",{p:"Vacariça",s:"D",anc:[P("Bernardo Rodrigues",{p:"Vacariça",s:"D"}),P("Anna da Conceição",{p:"Vacariça",s:"D"})]})]}),
+    P("Maria Lopes Pimenta",{b:"c. 1865",d:"22/01/1894",p:"Vacariça",s:"D",c:[6,12],sibs:["Irmão: José Maria Pimenta, casado com Maria Vieira de Jesus. Filho: José Maria (n. c. julho 1901) (D)"],anc:[
+     P("Joaquim José Pimenta",{p:"Vacariça",s:"D"}),
+     P("Maria Lopes",{p:"Vacariça",s:"D"})]})]})]}),
+  P("Palmira Ferreira de Oliveira",{b:"06/09/1928",p:"Travasso",s:"F",anc:[
+   P("João Ferreira",{d:"c. 1941",p:"Travasso (óbito)",s:"D",anc:[
+    P("Por descobrir",{unk:1}),P("Por descobrir",{unk:1})]}),
+   P("Ana de Oliveira Martins",{b:"16/09/1906",p:"Travasso",s:"D",c:[10],sibs:["Irmão: José, n. 31/07/1904 Travasso (D)"],anc:[
+    P("Abílio Martins",{p:"Espinho (Mortágua)",j:"trabalhador",s:"D",c:[5],anc:[
+     P("António Martins",{s:"D"}),P("Maria Florência",{s:"D"})]}),
+    P("Justina Maria d'Oliveira",{b:"18/04/1875",p:"Travasso",s:"D",anc:[
+     P("António Lopes",{b:"c. 1846",p:"Travasso",j:"trabalhador",s:"D",anc:[
+      P("Joaquim Lopes",{p:"Travasso",s:"D"}),P("Thereza de Jesus",{p:"Travasso",s:"D"})]}),
+     P("Emília Maria d'Oliveira",{b:"c. 1850",p:"Travasso",s:"D",anc:[
+      P("José Gaspar (de Costa?)",{s:"H"}),P("Joaquina Maria d'Oliveira",{s:"H"})]})]})]})]})]}),
+ P("Olga Maria da Costa Fernandes Lopes",{b:"1960",p:"batizada na Vacariça",s:"F",anc:[
+  P("Joaquim dos Santos Fernandes",{b:"14/01/1934",p:"Mealhada",s:"F",anc:[
+   P("Álvaro Fernandes",{b:"29/04/1909",d:"24/02/1979",p:"Póvoa (Vacariça); f. Mealhada",s:"D",sibs:["Irmão: Constantino, n. 14/04/1906 Póvoa (D)","Irmão (a confirmar): João Augusto, batizado 1904 na Póvoa"],anc:[
+    P("Augusto Fernandes Júnior",{p:"Carregal Cimeiro (Castanheira de Pêra)",j:"negociante",s:"D",c:[4,5],sibs:["Irmão: João Fernandes Júnior, negociante de Castanheira de Pêra, casado com Emília de Jesus (Travasso). Filho: João, n. 05/02/1906 Travasso (D)"],anc:[
+     P("Manuel Fernandes",{s:"D"}),P("Joaquina da Silva",{s:"D"})]}),
+    P("Maria Augusta Marques",{p:"Couto de Cucujães",j:"serviço doméstico",s:"D",c:[5],anc:[
+     P("João Marques",{s:"D"}),P("Custódia da Conceição",{s:"D"})]})]}),
+   P("Preciosa Marques dos Santos",{s:"D",anc:[P("Por descobrir",{unk:1}),P("Por descobrir",{unk:1})]})]}),
+  P("Maria Libânia da Costa Ferrão",{b:"31/07/1937 ou 1938",p:"Reconco",s:"F",anc:[
+   P("Severino d'Oliveira \"Ferrão\"",{b:"10/05/1891",d:"c. 1973",p:"Reconco; f. Mealhada",s:"D",c:[1,8,9],sibs:["Irmão: José (o 1.º), n. c. maio 1883 Grada (Monsarros), f. 02/11/1884 Reconco, com 18 meses (D)","Irmão: José (o 2.º), n. 27/04/1885 Reconco, f. 05/07/1955 Mealhada. Casou 18/07/1910 com Rosa de Jesus Fernandes (D)","Irmão: António, n. c. 03/08/1897 Reconco. Casou 17/09/1923 com Hermínia Ferreira da Costa (D)","Irmã: Marianna, n. c. 13/10/1900 Reconco, f. 21/03/1992 Mealhada. Casou 08/09/1923 com José Duarte Cerveira (D)","Irmã: Anna, n. 17/03/1887 Reconco. Morreu (data não lida) (D)","Irmã: Albertina, n. 24/07/1890 Reconco, f. março 1956 Mealhada. Casou 09/07/1919 com Francisco Batista, da Vacariça (D)","Irmão: João, n. 26/01/1906 Reconco, f. 26/05/1906 (D)"],anc:[
+    P("João d'Oliveira",{p:"Reconco",j:"alfaiate",s:"D",c:[4],sibs:["Irmão (provável): João dos Santos, cultivador, Reconco. Filhos: Emília (n. 30/12/1887) e Joaquim (n. 28/11/1889) (D)"],anc:[
+     P("José d'Oliveira",{p:"Vila Nova de Monsarros (Anadia)",s:"D"}),P("Bernarda Cerveira",{b:"c. 1827",d:"21/08/1882",p:"Reconco",j:"lavradora",s:"D",c:[1],anc:[P("António Cerveira",{s:"D"}),P("Rosária de Jesus",{s:"D"})]})]}),
+    P("Anna d'Oliveira",{p:"Grada (Vila Nova de Monsarros, Anadia)",s:"D",c:[5],sibs:["Meia-irmã (provável): Anna de Jesus, solteira, f. 30/12/1905 Reconco, 53 anos (H)","Meio-irmão (provável): Luís Ferreira Sonaio, agricultor, f. 22/03/1911 Póvoa, 52 anos (H)"],anc:[
+     P("António de Oliveira",{s:"D"}),P("Justina de Jesus",{p:"Grada (Monsarros)",s:"D"})]})]}),
+   P("Elisa Cerveira Costa",{b:"c. 1912",p:"Vacariça",s:"D",c:[1],anc:[
+    P("🇧🇷 Faustino Cerveira (provável)",{b:"25/04/1876",p:"Reconco / Vacariça",s:"H",c:[11],anc:[P("José Cerveira",{b:"c. 1830",d:"26/04/1880",p:"Vacariça",s:"D"}),P("Thereza Pinheiro",{s:"D"})]}),P("Rosalina Maria da Lameira",{p:"Lameira (?)",s:"D"})]})]})]})
+]});
+
+function card(o){
+ var c=document.createElement('div');
+ c.className='card'+(o.unk?' unk':'');
+ var h='<div class="n">'+o.n+'</div>';
+ if(!o.unk){
+  var dt=(o.b?'n. '+o.b:'')+(o.b&&o.d?' · ':'')+(o.d?'f. '+o.d:'');
+  if(dt)h+='<div class="d2">'+dt+'</div>';
+  if(o.p)h+='<div class="p">'+o.p+'</div>';
+  if(o.j)h+='<div class="job">'+o.j+'</div>';
+  if(o.s)h+='<span class="src">'+o.s+'</span>';
+  if(o.c)h+='<div class="b">'+o.c.map(function(k){return '<a href="#c'+k+'" title="Curiosidade '+k+'">'+k+'</a>'}).join('')+'</div>';
+  if(o.sibs&&o.sibs.length)h+='<div class="sibs">'+o.sibs.map(function(s){return '<div>'+s+'</div>'}).join('')+'</div>';
+ }
+ c.innerHTML=h;o.el=c;return c;
+}
+function build(o){
+ var n=document.createElement('div');n.className='node';
+ n.appendChild(card(o));
+ if(o.anc){var a=document.createElement('div');a.className='anc';
+  o.anc.forEach(function(x){a.appendChild(build(x))});n.appendChild(a);}
+ return n;
+}
+var tree=document.getElementById('tree');
+tree.appendChild(build(T));
+var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+svg.id='lines';tree.insertBefore(svg,tree.firstChild);
+function draw(o,box){
+ if(!o.anc)return;
+ var a=o.el.getBoundingClientRect();
+ var x1=a.right-box.left,y1=a.top+a.height/2-box.top;
+ o.anc.forEach(function(x){
+  var b=x.el.getBoundingClientRect();
+  var x2=b.left-box.left,y2=b.top+b.height/2-box.top,m=(x1+x2)/2;
+  var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d','M'+x1+','+y1+'H'+m+'V'+y2+'H'+x2);
+  p.setAttribute('fill','none');p.setAttribute('stroke','var(--line)');p.setAttribute('stroke-width','1.5');
+  svg.appendChild(p);draw(x,box);
+ });
+}
+function lines(){
+ svg.innerHTML='';
+ var box=tree.getBoundingClientRect();
+ svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
+ draw(T,box);
+}
+document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();});
+window.addEventListener('load',lines);window.addEventListener('resize',lines);
+</script>
+</body>
+</html>
