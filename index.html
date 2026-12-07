@@ -120,7 +120,7 @@ h1{font-size:24px;margin:0 0 4px}
 <script>
 // d: documento, f: família, h: hipótese
 var P = (n,o)=>Object.assign({n:n},o||{});
-var T = P("Tu",{root:1,anc:[
+var T = P("Daniel Lopes",{root:1,anc:[
  P("Ilídio Ferreira Lopes",{b:"1954",s:"F",anc:[
   P("Vítor Lopes Vieira",{cur:["Nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos."],b:"24/08/1928",p:"Vacariça",s:"F",sibs:["Irmão: Armando Vieira, n. 26/12/1907 Vacariça. Casou 24/05/1933 com Aurora de Jesus Vieira (D)"],anc:[
    P("Luís Vieira das Neves",{cur:["Casou com a Ana Lopes, que era sua parente. Foi preciso uma dispensa da Igreja. Ele tinha 21 anos."],b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",sibs:["Irmão: Manuel, n. 12/06/1873 Vacariça, f. 07/07/1875 (D)","Irmã: Thereza, n. 12/08/1876 Vacariça (D)","Irmão: Serafim, n. 26/10/1878 Vacariça (D)","Irmã: Maria, n. 15/11/1881 Vacariça (D)"],anc:[
@@ -263,7 +263,7 @@ function setAll(v){(function f(o){if(o.anc){o.open=v&&hasKids(o);o.anc.forEach(f
 var cp=document.getElementById('cpanel');
 function E(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function short(o){
- if(o===T)return 'Tu';
+ if(o===T)return "Daniel Lopes";
  var w=o.n.replace(/\(.*?\)/g,'').replace(/"/g,'').trim().split(/\s+/);
  return /^[A-Za-zÀ-ÿ]/.test(w[0])?w.slice(0,2).join(' '):w.slice(0,3).join(' ');
 }
