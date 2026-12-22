@@ -108,7 +108,7 @@ h1{font-size:24px;margin:0 0 4px}
 <span><i class="sw d"></i>Ascendência direta (a verde)</span>
 <span><i class="sw c"></i>Irmãos e outros familiares</span>
 <span><i class="sw u"></i>Por descobrir</span>
-<span>🇧🇷 = emigrou para esse país (bandeira antes do nome)</span>
+<span>🇧🇷 🇫🇷 🇺🇸 = emigrou ou nasceu nesse país (bandeira antes do nome)</span>
 <span>💡 = curiosidades dessa pessoa</span>
 <span>D = visto em documento · F = dito pela família · H = hipótese</span>
 </div>
@@ -142,7 +142,7 @@ h1{font-size:24px;margin:0 0 4px}
 // d: documento, f: família, h: hipótese
 var P = (n,o)=>Object.assign({n:n},o||{});
 var T = P("Daniel Lopes",{root:1,anc:[
- P("Ilídio Ferreira Lopes",{b:"1954",s:"F",anc:[
+ P("Ilídio Ferreira Lopes",{b:"1954",s:"F",sibs:["Irmão: Carlos Lopes. Filhas: Gisela e Sara (F)","Irmão: Luís Lopes (F)","Irmã: Cristina Lopes (F)"],anc:[
   P("Vítor Lopes Vieira",{cur:["Nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos."],b:"24/08/1928",p:"Vacariça",s:"F",sibs:["Irmão: Armando Vieira, n. 26/12/1907 Vacariça. Casou 24/05/1933 com Aurora de Jesus Vieira (D)"],anc:[
    P("Luís Vieira das Neves",{cur:["Casou com a Ana Lopes, que era sua parente. Foi preciso uma dispensa da Igreja. Ele tinha 21 anos."],b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",sibs:["Irmão: Manuel, n. 12/06/1873 Vacariça, f. 07/07/1875 (D)","Irmã: Thereza, n. 12/08/1876 Vacariça (D)","Irmão: Serafim, n. 26/10/1878 Vacariça (D)","Irmã: Maria, n. 15/11/1881 Vacariça (D)"],anc:[
     P("António Vieira das Neves",{b:"c. 1843",p:"Vacariça",j:"trabalhador / jornaleiro",s:"D",sibs:["Irmã: Maria Vieira de Jesus, n. c. 1831 Vacariça, f. 22/02/1911 Vacariça, viúva de António Carvalho (D)","Irmã: Thereza Vieira de Mello, n. c. 1840 Vacariça. Casou c. 1867 com José Bernardes, trabalhador da Granja. Filhas: Thereza (1874), Júlia (1877), Maria (1881) (D)"],anc:[
@@ -173,7 +173,7 @@ var T = P("Daniel Lopes",{root:1,anc:[
       P("Joaquim Lopes",{p:"Travasso",s:"D"}),P("Thereza de Jesus",{p:"Travasso",s:"D"})]}),
      P("Emília Maria d'Oliveira",{b:"c. 1850",p:"Travasso",s:"D",anc:[
       P("José Gaspar (de Costa?)",{s:"H"}),P("Joaquina Maria d'Oliveira",{s:"H"})]})]})]})]})]}),
- P("Olga Maria da Costa Fernandes Lopes",{b:"1960",p:"batizada na Vacariça",s:"F",anc:[
+ P("Olga Maria da Costa Fernandes Lopes",{b:"1960",p:"batizada na Vacariça",s:"F",sibs:["Irmã: Maria Paula da Costa Fernandes Lopes, n. 1963 (F)"],anc:[
   P("Joaquim dos Santos Fernandes",{b:"14/01/1934",p:"Mealhada",s:"F",anc:[
    P("Álvaro Fernandes",{b:"29/04/1909",d:"24/02/1979",p:"Póvoa (Vacariça); f. Mealhada",s:"D",sibs:["Irmão: Constantino, n. 14/04/1906 Póvoa (D)","Irmão (a confirmar): João Augusto, batizado 1904 na Póvoa"],anc:[
     P("Augusto Fernandes Júnior",{cur:["Veio de fora: era natural de Carregal Cimeiro (Castanheira de Pêra). Era negociante."],p:"Carregal Cimeiro (Castanheira de Pêra)",j:"negociante",s:"D",sibs:["Irmão: João Fernandes Júnior, negociante de Castanheira de Pêra, casado com Emília de Jesus (Travasso). Filho: João, n. 05/02/1906 Travasso (D)"],anc:[
@@ -181,8 +181,8 @@ var T = P("Daniel Lopes",{root:1,anc:[
     P("Maria Augusta Marques",{cur:["Veio de fora: era natural de Couto de Cucujães. Trabalhou em serviço doméstico."],p:"Couto de Cucujães",j:"serviço doméstico",s:"D",anc:[
      P("João Marques",{s:"D"}),P("Custódia da Conceição",{s:"D"})]})]}),
    P("Preciosa Marques dos Santos",{s:"D",anc:[P("Por descobrir",{unk:1}),P("Por descobrir",{unk:1})]})]}),
-  P("Maria Libânia da Costa Ferrão",{b:"31/07/1937 ou 1938",p:"Reconco",s:"F",anc:[
-   P("Severino d'Oliveira \"Ferrão\"",{cur:["O \"Ferrão\" não está no batismo dele. Mas no batismo de um irmão (1906) o pai aparece como \"João d'Oliveira Ferrão\". Era alcunha da família.", "Dois irmãos dele, o António e a Marianna, casaram na Mealhada com 9 dias de diferença, em setembro de 1923.", "O irmão José (1885) é registado como \"segundo do nome\". O primeiro José morreu em 1884, com 18 meses."],b:"10/05/1891",d:"c. 1973",p:"Reconco; f. Mealhada",s:"D",sibs:["Irmão: José (o 1.º), n. c. maio 1883 Grada (Monsarros), f. 02/11/1884 Reconco, com 18 meses (D)","Irmão: José (o 2.º), n. 27/04/1885 Reconco, f. 05/07/1955 Mealhada. Casou 18/07/1910 com Rosa de Jesus Fernandes (D)","Irmão: António, n. c. 03/08/1897 Reconco. Casou 17/09/1923 com Hermínia Ferreira da Costa (D)","Irmã: Marianna, n. c. 13/10/1900 Reconco, f. 21/03/1992 Mealhada. Casou 08/09/1923 com José Duarte Cerveira (D)","Irmã: Anna, n. 17/03/1887 Reconco. Morreu (data não lida) (D)","Irmã: Albertina, n. 24/07/1890 Reconco, f. março 1956 Mealhada. Casou 09/07/1919 com Francisco Batista, da Vacariça (D)","Irmão: João, n. 26/01/1906 Reconco, f. 26/05/1906 (D)"],anc:[
+  P("Maria Libânia da Costa Ferrão",{b:"31/07/1937 ou 1938",p:"Reconco",s:"F",sibs:["Irmã: Irene d'Oliveira, c. 79 anos. Casada com Artur Bizarro, talvez c. 85 anos (F)","Maria Fernanda Ferrão, nascida em 1934 (mesmo ano do Joaquim). Casada com Eduardo Alves. Filho: 🇫🇷 Eduardo Alves, nascido em França, c. 64 anos, casado com Isabel; filho deles: Adrien. Ligação à Libânia por confirmar: irmã ou prima? (H)"],anc:[
+   P("Severino d'Oliveira \"Ferrão\"",{cur:["O \"Ferrão\" não está no batismo dele. Mas no batismo de um irmão (1906) o pai aparece como \"João d'Oliveira Ferrão\". Era alcunha da família.", "Dois irmãos dele, o António e a Marianna, casaram na Mealhada com 9 dias de diferença, em setembro de 1923.", "O irmão José (1885) é registado como \"segundo do nome\". O primeiro José morreu em 1884, com 18 meses."],b:"10/05/1891",d:"c. 1973",p:"Reconco; f. Mealhada",s:"D",sibs:["Sobrinho: Arménio Ferrão (filho do José ou do António, irmãos do Severino; por confirmar). Irmãos do Arménio: Vitorino Ferrão, Marina Ferrão e Anita Ferrão (F)","Filhos do Arménio (provável, H): Albano Ferrão e Eva Ferrão. Filho do Albano: 🇺🇸 Manny Ferrão, vive nos Estados Unidos, com 3 filhos, um deles Nick Ferrão (F)","Irmão: José (o 1.º), n. c. maio 1883 Grada (Monsarros), f. 02/11/1884 Reconco, com 18 meses (D)","Irmão: José (o 2.º), n. 27/04/1885 Reconco, f. 05/07/1955 Mealhada. Casou 18/07/1910 com Rosa de Jesus Fernandes (D)","Irmão: António, n. c. 03/08/1897 Reconco. Casou 17/09/1923 com Hermínia Ferreira da Costa (D)","Irmã: Marianna, n. c. 13/10/1900 Reconco, f. 21/03/1992 Mealhada. Casou 08/09/1923 com José Duarte Cerveira (D)","Irmã: Anna, n. 17/03/1887 Reconco. Morreu (data não lida) (D)","Irmã: Albertina, n. 24/07/1890 Reconco, f. março 1956 Mealhada. Casou 09/07/1919 com Francisco Batista, da Vacariça (D)","Irmão: João, n. 26/01/1906 Reconco, f. 26/05/1906 (D)"],anc:[
     P("João d'Oliveira",{cur:["Era alfaiate no Reconco.", "Em 1883 vivia em Grada (Monsarros), onde nasceu o primeiro filho.", "Um filho dele, o João, nasceu em janeiro de 1906 e morreu aos 5 meses."],b:"25/08/1856",p:"Monsarros (Anadia); morava no Reconco",j:"alfaiate / trabalhador",s:"D",sibs:["Irmão (provável): João dos Santos, cultivador, Reconco. Filhos: Emília (n. 30/12/1887) e Joaquim (n. 28/11/1889) (D)"],anc:[
      P("José d'Oliveira",{cur:["Jornaleiro em Monsarros, mas a família dele era do Reconco (Vacariça)."],p:"Monsarros (Anadia); família do Reconco",j:"jornaleiro",s:"D",anc:[
       P("José d'Oliveira",{p:"Reconco",s:"D",anc:[P("Jerónimo d'Oliveira (provável)",{p:"Póvoa",s:"H"}),P("Domingas Duarte (provável)",{s:"H"})]}),
