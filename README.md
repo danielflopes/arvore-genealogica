@@ -2,7 +2,7 @@
 
 Árvore genealógica da família (Mealhada, Aveiro), em HTML simples.
 
-- `index.html`: o diagrama e a lista de curiosidades. Os dados estão no objeto `T` dentro do ficheiro.
+- `index.html`: vistas Em foco, Leque, Resumo (terras e profissões) e Gerações. Os dados estão no objeto `T` dentro do ficheiro.
 - Fontes: registos paroquiais da Vacariça (DigitArq) e passaportes de Aveiro (FamilySearch).
 - D = visto em documento, F = dito pela família, H = hipótese.
 
