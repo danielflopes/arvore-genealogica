@@ -43,7 +43,7 @@ h1{font-size:24px;margin:0 0 4px}
 .node{display:flex;align-items:center;gap:52px;margin:3px 0}
 .anc{display:flex;flex-direction:column}
 .gen{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 2px 2px;white-space:nowrap}
-.card>.gen{margin:0 0 2px}
+.card>.gen{margin:0 0 2px;white-space:normal}
 .node:not(.open)>.anc{display:none}
 .card{width:196px;box-sizing:border-box;padding:6px 8px;border-radius:8px;background:var(--dir-bg);border:2px solid var(--dir-bd);position:relative;flex:none}
 .card.col{background:var(--col-bg);border:1.5px dashed var(--col-bd)}
@@ -223,7 +223,9 @@ function card(o){
  if(hasKids(o)){var x=document.createElement('button');x.type='button';x.className='xb';x.appendChild(document.createElement('span'));c.appendChild(x);o.xb=x}
  return c;
 }
-function genLabel(g){var d=document.createElement('div');d.className='gen';d.textContent=g+'ª geração';return d}
+// anos de nascimento aproximados por geração (das datas conhecidas; 1, 7, 8 e 9 são estimativas)
+var ANOS={1:'1980–1990',2:'1950–1960',3:'1925–1940',4:'1885–1910',5:'1840–1875',6:'1800–1850',7:'1775–1825',8:'1750–1800',9:'1720–1775'};
+function genLabel(g){var d=document.createElement('div');d.className='gen';d.textContent=g+'ª geração'+(ANOS[g]?' · c. '+ANOS[g]:'');return d}
 function build(o,g){
  g=g||1;
  var n=document.createElement('div');n.className='node';o.nd=n;
