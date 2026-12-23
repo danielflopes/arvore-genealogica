@@ -245,6 +245,7 @@ function resumo(){var el=document.getElementById('rs');el.innerHTML='';var M=kin
  else{fan(svg);el.appendChild(E('p','note','Escolhe uma terra ou uma profissão: no leque ficam acesas as pessoas ligadas a ela.'))}}
 // geracoes
 (function(){var gg=document.getElementById('g'),cn={};all.forEach(function(x){if(!x.o.unk){var g=x.path.length;cn[g]=(cn[g]||0)+1}});
+ var tot=0;for(var k in cn)tot+=cn[k];var tb=E('div','box');tb.appendChild(E('h3',null,'Total de familiares encontrados: '+(tot-1)));gg.appendChild(tb);
  gg.appendChild(E('p','note','Pessoas já encontradas em cada geração, do máximo possível (duplica a cada geração).'));
  for(var g=1;g<=NG;g++){var mx=Math.pow(2,g-1),c=cn[g]||0,r=E('div','gt');r.appendChild(E('b',null,g+'ª'));r.appendChild(E('span',null,yrs(g)));r.appendChild(E('i',null,c+' de '+mx));var b=E('div','bar'),s=E('span');s.style.width=Math.min(100,100*c/mx)+'%';b.appendChild(s);r.appendChild(b);gg.appendChild(r)}})();
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
