@@ -24,70 +24,44 @@ h1{font-size:24px;margin:0 0 4px}
 .sw.u{background:var(--card);border-color:var(--unk-bd);border-style:dotted}
 .tg{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer;color:var(--fg);font-weight:600}
 .tg input{width:22px;height:22px;margin:0}
-#dgm{display:flex;flex-direction:column;gap:8px;margin:8px 14px}
-#dcol{display:flex;flex-direction:column;gap:6px;height:74vh;min-width:0}
-#dbar{display:flex;gap:8px}
-#dbar button,#zc button{min-height:44px;min-width:44px;padding:0 12px;font:inherit;font-size:15px;font-weight:600;border-radius:10px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
-#dbar button{flex:1}
-#dstage{position:relative;flex:1;min-height:0}
-#wrap{height:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;overflow:auto;position:relative;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
-#wrap.drag{cursor:grabbing}
-#zc{display:flex;flex-direction:column;gap:8px;position:absolute;right:10px;bottom:10px;z-index:5}
-#zc button{font-size:22px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-#zc #zfit{font-size:14px}
-#zc button:disabled{opacity:.45}
-#sizer{position:relative}
-#tree{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;user-select:none;-webkit-user-select:none}
-#lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-#lines path{vector-effect:non-scaling-stroke}
-.node{display:flex;align-items:center;gap:52px;margin:3px 0}
-.anc{display:flex;flex-direction:column}
-.gen{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 2px 2px;white-space:nowrap}
-.card>.gen{margin:0 0 2px;white-space:normal}
-.node:not(.open)>.anc{display:none}
-.card{width:196px;box-sizing:border-box;padding:6px 8px;border-radius:8px;background:var(--dir-bg);border:2px solid var(--dir-bd);position:relative;flex:none}
-.card.col{background:var(--col-bg);border:1.5px dashed var(--col-bd)}
-.card.unk{background:var(--card);border:2px dotted var(--unk-bd);color:var(--muted)}
-.card:not(.unk){cursor:pointer}
-.card.focus{outline:5px solid var(--foc);outline-offset:2px;box-shadow:0 0 0 8px rgba(224,138,0,.35),0 4px 14px rgba(0,0,0,.35);z-index:2}
-.n{font-weight:600;font-size:13px;margin-right:16px}
-.n.hc{margin-right:46px}
-.d2{font-size:12px}
-.p{font-size:11.5px;color:var(--muted)}
-.job{font-size:11.5px;font-style:italic}
-.bd{position:absolute;top:3px;right:4px;background:var(--badge);color:#fff;border:0;border-radius:11px;height:22px;padding:0 7px;font:inherit;font-size:11px;font-weight:700;line-height:22px;cursor:pointer}
-.bd::before{content:"";position:absolute;inset:-11px -6px}
-.src{position:absolute;bottom:3px;right:6px;font-size:9px;color:var(--muted)}
-.sibs{margin-top:5px;padding-top:4px;border-top:1px dashed var(--col-bd);font-size:11px}
-.sibs div{background:var(--col-bg);border:1px dashed var(--col-bd);border-radius:5px;padding:2px 5px;margin-top:3px}
-.hide-sibs .sibs{display:none}
-.xb{display:block;position:absolute;right:-36px;top:50%;margin-top:-22px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--fg)}
-.xb span{display:block;margin:8px 0 0 0;width:28px;height:28px;border-radius:14px;background:var(--dir-bg);border:2px solid var(--dir-bd);box-sizing:border-box;line-height:24px;font-size:20px;font-weight:700;text-align:center}
-#cpanel:not([hidden]){display:block;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:24px}
-#cpanel.in{animation:cpin .3s ease}
-#cpanel .cnt{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:16px;background:var(--badge);color:#fff;font-size:16px;font-weight:700}
-#cpanel h2{margin:0 0 10px;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
-#cpanel ol,#sheet ol{margin:0;padding:0 0 0 26px}
-#cpanel li{margin:0 0 10px;padding:12px 14px;background:var(--dir-bg);border:2px solid var(--dir-bd);border-radius:10px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
-#cpanel li::marker,#sheet li::marker{font-weight:700;color:var(--badge)}
-#sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50}
-#sheetbg[hidden]{display:none}
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:75vh;overflow:auto;box-sizing:border-box;background:var(--card);color:var(--fg);border-top:3px solid var(--badge);border-radius:16px 16px 0 0;padding:12px 18px 24px;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;max-width:720px;margin:0 auto;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
-#sheet.open{transform:none;visibility:visible;transition:transform .25s ease}
-#sheet .sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;margin-bottom:8px}
-#sheet button{min-height:44px;min-width:44px;padding:0 16px;font:inherit;font-size:16px;border-radius:8px;border:1.5px solid var(--line);background:var(--col-bg);color:var(--fg);cursor:pointer}
-#sheet li{margin:0 0 10px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
-@media (min-width:900px){
- .legend summary{display:none}
- .lg{flex-direction:row;flex-wrap:wrap;gap:8px 18px;font-size:13px}
- header,.legend{padding-left:20px;padding-right:20px}
- #dgm{flex-direction:row;align-items:flex-start;gap:16px;margin:8px 20px}
- #dcol{flex:1;height:max(480px,calc(100vh - 220px))}
- #cpanel{flex:none;width:340px;box-sizing:border-box;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
- #cpanel[hidden]{display:block;visibility:hidden}
-}
-@keyframes cpin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tabs{display:flex;gap:6px;padding:0 14px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{flex:1;min-height:46px;padding:0 4px;font:inherit;font-size:15px;font-weight:700;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
+.tabs button.on{background:var(--dir-bd);color:var(--bg)}
+.v{display:none;padding:0 14px 40px;max-width:760px;margin:0 auto}.v.on{display:block}
+.crumbs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.crumbs button{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.gl{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.gl b{background:var(--badge);color:#fff;border-radius:12px;padding:2px 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.pair::before{content:"";position:absolute;left:25%;right:25%;top:-10px;height:10px;border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.c{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:10px;border-radius:12px;background:var(--dir-bg);border:2px solid var(--dir-bd);position:relative;min-height:84px;cursor:pointer}
+.c.u{background:var(--card);border:2px dotted var(--unk-bd);color:var(--muted);cursor:default}
+.c.big{padding:14px;border-width:3px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:default}
+.c .n{font-weight:700;font-size:15px;line-height:1.25;margin-right:14px;overflow-wrap:anywhere}.big .n{font-size:20px}
+.c .m{font-size:13px;color:var(--muted);margin-top:2px}.c .j{font-size:13px;font-style:italic}
+.c .go{position:absolute;right:8px;bottom:6px;font-size:18px;color:var(--dir-bd);font-weight:700}
+.tag{position:absolute;top:6px;right:8px;font-size:11px;font-weight:700;color:var(--muted)}
+.stem{width:2px;height:14px;background:var(--line);margin:0 auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.box h3{margin:0 0 6px;font-size:15px}.box li{margin:0 0 8px;font-size:15px}.box ul{margin:0;padding-left:22px}
+.sb{background:var(--col-bg);border:1px dashed var(--col-bd);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:14px}
+.hide-sibs .sibsbox{display:none}
+.back{margin-top:12px;width:100%;min-height:46px;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.fan{width:100%;height:auto;display:block}.fan path{stroke:var(--bg);stroke-width:.4;cursor:pointer}
+.note{font-size:13.5px;color:var(--muted);margin:8px 0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.gt{display:grid;grid-template-columns:48px 1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gt b{background:var(--badge);color:#fff;border-radius:12px;text-align:center;padding:3px 0}
+.gt i{font-style:normal;color:var(--muted);font-size:14px}.bar{grid-column:2/4;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;background:var(--dir-bd)}
+.seg{display:flex;gap:6px;margin:6px 0}
+.seg button{flex:1;min-height:44px;font:inherit;font-weight:700;border-radius:10px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
+.seg button.on{background:var(--dir-bd);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--badge);border-color:var(--badge);color:#fff}
+.chips small{opacity:.75;margin-left:4px}
+.plist button{display:block;width:100%;text-align:left;min-height:48px;margin-top:6px;padding:8px 12px;border-radius:10px;border:2px solid var(--dir-bd);background:var(--dir-bg);color:var(--fg);font:inherit;cursor:pointer}
+.plist small{display:block;color:var(--muted)}
 .docs{max-width:880px;margin:0 20px 40px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .docs h2{margin:0 0 6px;font-size:18px}
 .docs p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
@@ -101,7 +75,7 @@ h1{font-size:24px;margin:0 0 4px}
 <body>
 <header>
 <h1>Árvore genealógica</h1>
-<p class="sub">Vacariça e Reconco (Mealhada). Da esquerda para a direita: tu, pais, avós, bisavós… até à 11.ª geração.</p>
+<p class="sub">Vacariça e Reconco (Mealhada). Toca numa pessoa para subir: pais, avós, bisavós… até à 11.ª geração.</p>
 <p class="sub method"><strong>Metodologia:</strong> lemos à mão os registos paroquiais da Vacariça (batismos, casamentos e óbitos, no Arquivo Distrital de Aveiro) para subir de pais para avós e bisavós, e cruzamos cada achado com outras fontes (passaportes de Aveiro no FamilySearch), marcando como confirmado só o que se viu no documento e como hipótese o resto. Devido à dificuldade da procura, a informação não é 100% fiável. <strong>Mais informações sobre nomes de irmãos, primos, filhos ajudarão a expandir a pesquisa.</strong></p>
 </header>
 <div class="legend">
@@ -115,13 +89,15 @@ h1{font-size:24px;margin:0 0 4px}
 <span>D = visto em documento · F = dito pela família · H = hipótese</span>
 </div>
 </details>
-<label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares</label>
+<label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares (na vista Em foco)</label>
 </div>
-<div id="dgm">
-<div id="dcol"><div id="dbar"><button type="button" id="zall">Abrir tudo</button><button type="button" id="znone">Fechar tudo</button></div><div id="dstage"><div id="wrap"><div id="sizer"><div id="tree"></div></div></div><div id="zc"><button type="button" id="zin" aria-label="Aumentar o zoom">+</button><button type="button" id="zout" aria-label="Diminuir o zoom">−</button><button type="button" id="zfit" aria-label="Ajustar à largura">Ajustar</button></div></div></div>
-<section id="cpanel" aria-live="polite" hidden></section>
-</div>
-
+<div id="dgm"></div>
+<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="r">Resumo</button><button type="button" data-v="g">Gerações</button></nav>
+<section class="v on" id="f"></section>
+<section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
+<p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
+<section class="v" id="r"><div id="rs"></div></section>
+<section class="v" id="g"></section>
 <section class="docs" id="documentos">
 <h2>Documentos analisados</h2>
 <p>Alguns exemplos dos manuscritos que estamos a ler. São registos da igreja da Vacariça, escritos à mão, que o Arquivo Distrital de Aveiro pôs online.</p>
@@ -133,12 +109,6 @@ h1{font-size:24px;margin:0 0 4px}
 <li><a href="https://tombo.pt/f/mld07" target="_blank" rel="noopener">Todos os livros da paróquia da Vacariça</a><small>Lista completa no tombo.pt.</small></li>
 </ul>
 </section>
-
-<div id="sheetbg" hidden></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheett" aria-hidden="true">
-<div class="sh-h"><strong id="sheett"></strong><button type="button" id="sheetx">Fechar</button></div>
-<div id="sheetb"></div>
-</div>
 
 <script>
 // d: documento, f: família, h: hipótese
@@ -220,232 +190,66 @@ var T = P("Daniel Lopes",{root:1,anc:[
    P("Elisa Cerveira Costa",{cur:["Casou com um homem cuja avó também era Cerveira. Pode haver parentesco entre as duas famílias."],b:"c. 1912",p:"Vacariça",s:"D",sibs:["Irmão: José, n. 07/11/1904, f. 01/01/1987 (D)","Irmão: Manuel, n. 14/02/1906, f. 30/05/1937 (D)","Irmã: Encarnação, n. 15/09/1908 (D)"],anc:[P("🇧🇷 Faustino Cerveira",{cur:["Casou com a Rosalina em Luso, a 18/01/1904.","Pediu passaporte em 1908, aos 32 anos, para Santos, no Brasil."],b:"25/04/1876",p:"Reconco",j:"trabalhador",s:"D",anc:[P("José Cerveira",{cur:["Casou com a Thereza a 03/10/1866, na Vacariça."],b:"c. 1830",d:"26/04/1880",p:"Vacariça",s:"D",anc:[P("Joaquim Cerveira",{cur:["Casou com a Izabel em março de 1829."],p:"Sarnadelo",s:"D",anc:[P("José Ferreira Vila Franca (provável)",{s:"H"}),P("Eugénia Cerveira (provável)",{s:"H"})]}),P("Izabel Maria de Jesus Diniz",{p:"Reconco",s:"D",anc:[P("José Denis (provável)",{s:"H"}),P("Maria de Jesus (provável)",{s:"H"})]})]}),P("Thereza de Jesus (Pinheiro)",{b:"c. 1832",p:"Lograssol",s:"D",anc:[P("António José Pinheiro",{p:"Carreira (?)",s:"D"}),P("Maria Duarte",{p:"Carreira",s:"D"})]})]}),P("Rosalina Maria",{cur:["Terá morrido em 1952."],b:"c. 1876",p:"Lameira de Santa Eufémia (Luso)",j:"costureira",s:"D",anc:[P("José da Costa",{p:"Eira Pedrinha (Luso)",s:"D"}),P("Thereza Maria",{p:"Eira Pedrinha (Luso)",s:"D"})]})]})]})]})
 ]});
 
-function hasKids(o){return !!o.anc&&o.anc.length>0}
-function card(o){
- var c=document.createElement('div');
- c.className='card'+(o.unk?' unk':'');
- var h='<div class="n'+(o.cur&&o.cur.length?' hc':'')+'">'+o.n+'</div>';
- if(!o.unk){
-  var dt=(o.b?'n. '+o.b:'')+(o.b&&o.d?' · ':'')+(o.d?'f. '+o.d:'');
-  if(dt)h+='<div class="d2">'+dt+'</div>';
-  if(o.p)h+='<div class="p">'+o.p+'</div>';
-  if(o.j)h+='<div class="job">'+o.j+'</div>';
-  if(o.s)h+='<span class="src">'+o.s+'</span>';
-  if(o.cur&&o.cur.length)h+='<button type="button" class="bd" aria-label="Curiosidades: '+o.cur.length+'">💡 '+o.cur.length+'</button>';
-  if(o.sibs&&o.sibs.length)h+='<div class="sibs">'+o.sibs.map(function(s){return '<div>'+s+'</div>'}).join('')+'</div>';
- }
- c.innerHTML=h;o.el=c;c._o=o;
- if(hasKids(o)){var x=document.createElement('button');x.type='button';x.className='xb';x.appendChild(document.createElement('span'));c.appendChild(x);o.xb=x}
- return c;
-}
-// anos de nascimento aproximados por geração (das datas conhecidas; a 1ª e as mais antigas são estimativas)
 var ANOS={1:'1980–1990',2:'1950–1960',3:'1925–1940',4:'1870–1915',5:'1840–1880',6:'1795–1855',7:'1755–1830',8:'1730–1800',9:'1700–1775',10:'1670–1750',11:'1650–1720'};
-function genLabel(g){var d=document.createElement('div');d.className='gen';d.textContent=g+'ª geração'+(ANOS[g]?' · c. '+ANOS[g]:'');return d}
-function build(o,g){
- g=g||1;
- var n=document.createElement('div');n.className='node';o.nd=n;
- n.appendChild(card(o));
- if(o===T)o.el.insertBefore(genLabel(1),o.el.firstChild);
- if(o.anc){var a=document.createElement('div');a.className='anc';
-  a.appendChild(genLabel(g+1));
-  o.anc.forEach(function(x){a.appendChild(build(x,g+1))});n.appendChild(a);}
- return n;
-}
-var tree=document.getElementById('tree');
-tree.appendChild(build(T));
-T.open=true;
-function applyOpen(o){
- if(o.nd)o.nd.classList.toggle('open',!!o.open);
- if(o.xb){var a=hasKids(o)&&o.open;o.xb.setAttribute('aria-expanded',a?'true':'false');
-  o.xb.setAttribute('aria-label',(a?'Esconder':'Mostrar')+' os pais de '+short(o));o.xb.firstChild.textContent=a?'−':'+'}
- if(o.anc)o.anc.forEach(applyOpen);
-}
-var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-svg.id='lines';tree.insertBefore(svg,tree.firstChild);
-function draw(o,box,k){
- if(!o.anc||!o.open)return;
- var a=o.el.getBoundingClientRect();
- var r=a.right;
- if(o.xb&&o.xb.offsetParent)r=o.xb.firstChild.getBoundingClientRect().right;
- var x1=(r-box.left)/k,y1=(a.top+a.height/2-box.top)/k;
- o.anc.forEach(function(x){
-  var b=x.el.getBoundingClientRect();
-  var x2=(b.left-box.left)/k,y2=(b.top+b.height/2-box.top)/k,m=(x1+x2)/2;
-  var p=document.createElementNS('http://www.w3.org/2000/svg','path');
-  p.setAttribute('d','M'+x1+','+y1+'H'+m+'V'+y2+'H'+x2);
-  p.setAttribute('fill','none');p.setAttribute('stroke','var(--line)');p.setAttribute('stroke-width','1.5');
-  svg.appendChild(p);draw(x,box,k);
- });
-}
-var wrapEl=document.getElementById('wrap'),focusO=null;
-var scale=1,sizer=document.getElementById('sizer');
-var lraf=0;
-function lines(){
- lines1();
- if(!lraf)lraf=requestAnimationFrame(function(){lraf=0;lines1()});
-}
-function lines1(){
- svg.innerHTML='';
- var w=tree.offsetWidth,h=tree.offsetHeight;
- tree.style.transform='scale('+scale+')';
- sizer.style.width=Math.ceil(w*scale)+'px';sizer.style.height=Math.ceil(h*scale)+'px';
- document.getElementById('zin').disabled=scale>=2-1e-6;document.getElementById('zout').disabled=scale<=0.4+1e-6;
- var box=tree.getBoundingClientRect();
- svg.setAttribute('width',w);svg.setAttribute('height',h);
- draw(T,box,scale);
-}
-function clampS(v){return Math.max(0.4,Math.min(2,v))}
-function fitScale(){var w=tree.offsetWidth;return w?clampS(Math.min(1,(wrapEl.clientWidth-24)/w)):1}
-function setScale(ns,cx,cy){
- ns=clampS(ns);if(Math.abs(ns-scale)<1e-4)return;
- var ox=sizer.offsetLeft,oy=sizer.offsetTop;
- var px=(wrapEl.scrollLeft+cx-ox)/scale,py=(wrapEl.scrollTop+cy-oy)/scale;
- scale=ns;lines();
- wrapEl.scrollLeft=px*ns+ox-cx;wrapEl.scrollTop=py*ns+oy-cy;
-}
-function zoomBy(f){setScale(scale*f,wrapEl.clientWidth/2,wrapEl.clientHeight/2)}
-function keepAt(o,fn){
- var w=wrapEl.getBoundingClientRect(),a=o.el.getBoundingClientRect(),ax=a.left-w.left,ay=a.top-w.top;
- fn();lines();
- var b=o.el.getBoundingClientRect();
- wrapEl.scrollLeft+=(b.left-w.left)-ax;wrapEl.scrollTop+=(b.top-w.top)-ay;
-}
-function ensureOpen(p){
- p.forEach(function(o,i){if(i<p.length-1||hasKids(o))o.open=true});
- applyOpen(T);
-}
-function setAll(v){(function f(o){if(o.anc){o.open=v&&hasKids(o);o.anc.forEach(f)}})(T);T.open=true;applyOpen(T)}
-// ---- foco e curiosidades da pessoa
-var cp=document.getElementById('cpanel');
-function E(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function short(o){
- if(o===T)return "Daniel Lopes";
- var w=o.n.replace(/\(.*?\)/g,'').replace(/"/g,'').trim().split(/\s+/);
- return /^[A-Za-zÀ-ÿ]/.test(w[0])?w.slice(0,2).join(' '):w.slice(0,3).join(' ');
-}
-function pathTo(t,o,acc){
- acc=(acc||[]).concat([o]);
- if(o===t)return acc;
- for(var i=0;o.anc&&i<o.anc.length;i++){var r=pathTo(t,o.anc[i],acc);if(r)return r}
- return null;
-}
-function curList(f){var ol=E('ol');f.cur.forEach(function(t){ol.appendChild(E('li',null,t))});return ol}
-function showCur(f,anim){
- cp.classList.remove('in');
- cp.textContent='';
- if(!f||!f.cur||!f.cur.length){cp.hidden=true;return}
- var n=f.cur.length;
- cp.appendChild(E('div','cnt','💡 '+n+(n===1?' curiosidade':' curiosidades')));
- cp.appendChild(E('h2',null,'Curiosidades sobre '+f.n));
- cp.appendChild(curList(f));
- cp.hidden=false;
- if(anim){void cp.offsetWidth;cp.classList.add('in')}
-}
-function mark(o){
- var ch=o!==focusO;
- if(focusO&&focusO.el)focusO.el.classList.remove('focus');
- focusO=o;if(o&&o.el)o.el.classList.add('focus');
- showCur(o,ch);
-}
-function centerFocus(){
- var f=focusO;if(!f)return;
- var r=f.el.getBoundingClientRect(),w=wrapEl.getBoundingClientRect();
- var l=wrapEl.scrollLeft+(r.left-w.left)-(w.width-r.width)/2;
- var t=wrapEl.scrollTop+(r.top-w.top)-(r.height>w.height-24?12:(w.height-r.height)/2);
- var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
- wrapEl.scrollTo({left:Math.max(0,l),top:Math.max(0,t),behavior:rm?'auto':'smooth'});
-}
-var wq=window.matchMedia('(min-width:900px)');
-tree.addEventListener('click',function(e){
- var xb=e.target.closest('.xb');
- if(xb){
-  var o=xb.parentNode._o;
-  keepAt(o,function(){
-   o.open=!o.open;
-   if(!o.open&&focusO&&focusO!==o&&pathTo(focusO,o))mark(o);
-   applyOpen(T);
-  });
-  return;
- }
- if(e.target.closest('.sibs'))return;
- var cd=e.target.closest('.card');if(!cd||cd.classList.contains('unk'))return;
- var f=null;(function find(o){if(o.el===cd)f=o;else if(o.anc)o.anc.forEach(find)})(T);
- if(!f)return;
- var p=pathTo(f,T);if(!p)return;
- keepAt(f,function(){mark(f);ensureOpen(p)});
- if(e.target.closest('.bd')&&!wq.matches)openSheet(f);
-});
-document.getElementById('zin').onclick=function(){zoomBy(1.25)};
-document.getElementById('zout').onclick=function(){zoomBy(0.8)};
-document.getElementById('zfit').onclick=function(){scale=fitScale();lines();wrapEl.scrollLeft=0;centerFocus()};
-document.getElementById('zall').onclick=function(){var f=focusO||T;keepAt(f,function(){setAll(true)})};
-document.getElementById('znone').onclick=function(){setAll(false);mark(T);lines();centerFocus()};
-// pinça (toque)
-(function(){
- var pt=null;
- function d(t){var a=t[0],b=t[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
- wrapEl.addEventListener('touchstart',function(e){if(e.touches.length===2)pt={d:d(e.touches)||1,s:scale};else pt=null},{passive:true});
- wrapEl.addEventListener('touchmove',function(e){
-  if(!pt||e.touches.length!==2)return;
-  e.preventDefault();
-  var r=wrapEl.getBoundingClientRect(),t=e.touches;
-  setScale(pt.s*d(t)/pt.d,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);
- },{passive:false});
- wrapEl.addEventListener('touchend',function(e){if(e.touches.length<2)pt=null},{passive:true});
- wrapEl.addEventListener('touchcancel',function(){pt=null},{passive:true});
-})();
-// Ctrl + roda do rato (e pinça no touchpad) = zoom
-wrapEl.addEventListener('wheel',function(e){
- if(!e.ctrlKey)return;
- e.preventDefault();
- var r=wrapEl.getBoundingClientRect();
- setScale(scale*Math.exp(-e.deltaY*0.002),e.clientX-r.left,e.clientY-r.top);
-},{passive:false});
-// arrastar com o rato = mover
-(function(){
- var dr=null,moved=false;
- wrapEl.addEventListener('pointerdown',function(e){
-  moved=false;
-  if(e.pointerType!=='mouse'||e.button!==0)return;
-  dr={x:e.clientX,y:e.clientY,l:wrapEl.scrollLeft,t:wrapEl.scrollTop};
- });
- window.addEventListener('pointermove',function(e){
-  if(!dr)return;
-  var dx=e.clientX-dr.x,dy=e.clientY-dr.y;
-  if(!moved&&Math.hypot(dx,dy)>4){moved=true;wrapEl.classList.add('drag')}
-  if(moved){wrapEl.scrollLeft=dr.l-dx;wrapEl.scrollTop=dr.t-dy}
- });
- function end(){dr=null;wrapEl.classList.remove('drag')}
- window.addEventListener('pointerup',end);
- window.addEventListener('pointercancel',end);
- wrapEl.addEventListener('click',function(e){if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
-})();
-// ---- janela (só em ecrãs estreitos)
-var sheet=document.getElementById('sheet'),sbg=document.getElementById('sheetbg'),lastFocus=null;
-function openSheet(o){
- if(!o.cur||!o.cur.length)return;
- lastFocus=document.activeElement;
- document.getElementById('sheett').textContent='Curiosidades sobre '+o.n;
- var b=document.getElementById('sheetb');b.textContent='';b.appendChild(curList(o));
- sbg.hidden=false;sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
- document.getElementById('sheetx').focus({preventScroll:true});
-}
-function closeSheet(){
- sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');sbg.hidden=true;
- if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
-}
-document.getElementById('sheetx').addEventListener('click',closeSheet);
-sbg.addEventListener('click',closeSheet);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
-// ---- legenda: sempre aberta em ecrã largo, dobrável no telemóvel
-var leg=document.getElementById('leg');
-leg.open=wq.matches;
-function wide(){if(wq.matches)leg.open=true;lines()}
-if(wq.addEventListener)wq.addEventListener('change',wide);else wq.addListener(wide);
-document.getElementById('tgs').addEventListener('change',function(e){tree.classList.toggle('hide-sibs',!e.target.checked);lines();centerFocus()});
-applyOpen(T);
-scale=fitScale();lines();mark(T);centerFocus();
-window.addEventListener('load',function(){lines();centerFocus()});window.addEventListener('resize',lines);
+function yrs(g){return 'c. '+(ANOS[g]||'antes de 1700')}
+var NG=11;
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var path=[T];
+// normalizar terras e profissões
+var PALIAS={'Cucujães':'Cucujães','Castinheira':'Castanheira'};
+function place(p){if(!p)return null;var s=p.replace(/^batizada na /,'').split(/[;\/]/)[0].replace(/\(.*?\)/g,'').split(',')[0].replace(/^São Martinho de /,'').trim();return s||null}
+function jobs(j){if(!j)return[];return j.replace(/\(.*?\)/g,'').split('/').map(function(x){x=x.trim().toLowerCase();return x==='lavradora'?'lavrador':x==='jornaleira'?'jornaleiro':x}).filter(Boolean)}
+var all=[];(function w(o,pa){var p=pa.concat([o]);all.push({o:o,path:p});(o.anc||[]).forEach(function(c){w(c,p)})})(T,[]);
+var PL={},JB={};
+all.forEach(function(x){var o=x.o;if(o.unk)return;var p=place(o.p);if(p)(PL[p]=PL[p]||[]).push(x);jobs(o.j).forEach(function(j){(JB[j]=JB[j]||[]).push(x)})});
+function go(p){path=p.slice();render();show('f');scrollTo(0,0)}
+function card(o,big,tap){var b=E('button','c'+(o.unk?' u':'')+(big?' big':''));b.type='button';b.appendChild(E('div','n',o.n));
+ var m=[o.b&&('n. '+o.b),o.d&&('f. '+o.d)].filter(Boolean).join(' · ');if(m)b.appendChild(E('div','m',m));
+ if(o.p)b.appendChild(E('div','m','📍 '+o.p));if(o.j)b.appendChild(E('div','j',o.j));
+ if(o.s)b.appendChild(E('span','tag',o.s));
+ if(tap&&o.anc&&!o.unk){b.appendChild(E('span','go','↑'));b.onclick=function(){path.push(o);render();scrollTo(0,0)}}
+ return b}
+function render(){var el=document.getElementById('f');el.innerHTML='';var cur=path[path.length-1],g=path.length;
+ var cr=E('div','crumbs');path.forEach(function(p,i){var b=E('button',null,(i+1)+'ª · '+p.n.replace(/^[^\wÀ-ú]+/,'').split(' ')[0]);b.type='button';b.onclick=function(){path=path.slice(0,i+1);render()};cr.appendChild(b)});el.appendChild(cr);
+ if(cur.anc){var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª geração'));gl.appendChild(E('span',null,yrs(g+1)));el.appendChild(gl);
+  var pr=E('div','pair');cur.anc.forEach(function(p){pr.appendChild(card(p,0,1))});el.appendChild(pr);el.appendChild(E('div','stem'))}
+ var g2=E('div','gl');g2.appendChild(E('b',null,g+'ª geração'));g2.appendChild(E('span',null,yrs(g)));el.appendChild(g2);
+ el.appendChild(card(cur,1,0));
+ if(cur.cur){var bx=E('div','box');bx.appendChild(E('h3',null,'💡 Curiosidades'));var ul=E('ul');cur.cur.forEach(function(t){ul.appendChild(E('li',null,t))});bx.appendChild(ul);el.appendChild(bx)}
+ if(cur.sibs){var b2=E('div','box sibsbox');b2.appendChild(E('h3',null,'Irmãos e familiares'));cur.sibs.forEach(function(t){b2.appendChild(E('div','sb',t))});el.appendChild(b2)}
+ if(path.length>1){var bk=E('button','back','↓ Voltar a '+path[path.length-2].n);bk.type='button';bk.onclick=function(){path.pop();render()};el.appendChild(bk)}}
+document.getElementById('tgs').onchange=function(){document.body.classList.toggle('hide-sibs',!this.checked)};
+// leque
+var NS='http://www.w3.org/2000/svg',R0=30,RW=25;
+function col(o){return o.unk?'#d6d0c4':o.s=='H'?'#e0bd4a':o.s=='F'?'#7fb7ad':'#0f7b6c'}
+function pt(r,a){return[r*Math.cos(a),-r*Math.sin(a)]}
+function fan(svg,hl){svg.innerHTML='';var out=R0+(NG-1)*RW;svg.setAttribute('viewBox',(-out-4)+' '+(-out-4)+' '+(2*out+8)+' '+(out+14));svg.setAttribute('class','fan');
+ function wd(o,g,i,pp){var n=Math.pow(2,g),a1=Math.PI-i/n*Math.PI,a0=Math.PI-(i+1)/n*Math.PI,r0=g?R0+(g-1)*RW:0,r1=g?r0+RW:R0,d;
+  if(!g)d='M'+R0+' 0A'+R0+' '+R0+' 0 0 0 '+(-R0)+' 0Z';else{var A=pt(r1,a1),B=pt(r1,a0),C=pt(r0,a0),D=pt(r0,a1);d='M'+A+'A'+r1+' '+r1+' 0 0 1 '+B+'L'+C+'A'+r0+' '+r0+' 0 0 0 '+D+'Z'}
+  var p=document.createElementNS(NS,'path'),me=pp.concat([o]);p.setAttribute('d',d);p.setAttribute('fill',col(o));
+  p.setAttribute('opacity',hl?(hl.indexOf(o)>=0?'1':'.12'):(o.unk?'.55':'1'));
+  if(hl&&hl.indexOf(o)>=0){p.setAttribute('stroke','#e08a00');p.setAttribute('stroke-width','1.6')}
+  if(!o.unk)p.onclick=function(){go(me)};
+  var t=document.createElementNS(NS,'title');t.textContent=o.n;p.appendChild(t);svg.appendChild(p);
+  if(o.anc)o.anc.forEach(function(c,k){wd(c,g+1,i*2+k,me)})}
+ wd(T,0,0,[])}
+fan(document.getElementById('fan'));
+// resumo
+var kind='p',sel=null;
+function resumo(){var el=document.getElementById('rs');el.innerHTML='';var M=kind=='p'?PL:JB;
+ var sg=E('div','seg');[['p','Terras'],['j','Profissões']].forEach(function(k){var b=E('button',k[0]==kind?'on':'',k[1]);b.type='button';b.onclick=function(){kind=k[0];sel=null;resumo()};sg.appendChild(b)});el.appendChild(sg);
+ var ch=E('div','chips');Object.keys(M).sort(function(a,b){return M[b].length-M[a].length||a.localeCompare(b,'pt')}).forEach(function(k){var b=E('button',k==sel?'on':'',k.charAt(0).toUpperCase()+k.slice(1));b.type='button';b.appendChild(E('small',null,M[k].length));b.onclick=function(){sel=(sel==k?null:k);resumo()};ch.appendChild(b)});el.appendChild(ch);
+ var svg=document.createElementNS(NS,'svg');el.appendChild(svg);
+ if(sel){var L=M[sel];fan(svg,L.map(function(x){return x.o}));el.appendChild(E('p','note',L.length+' pessoas · '+sel+'. Toca numa para a ver em foco.'));
+  var pl=E('div','plist');L.slice().sort(function(a,b){return a.path.length-b.path.length}).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)+(x.o.b?' · n. '+x.o.b:'')));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl)}
+ else{fan(svg);el.appendChild(E('p','note','Escolhe uma terra ou uma profissão: no leque ficam acesas as pessoas ligadas a ela.'))}}
+// geracoes
+(function(){var gg=document.getElementById('g'),cn={};all.forEach(function(x){if(!x.o.unk){var g=x.path.length;cn[g]=(cn[g]||0)+1}});
+ gg.appendChild(E('p','note','Pessoas já encontradas em cada geração, do máximo possível (duplica a cada geração).'));
+ for(var g=1;g<=NG;g++){var mx=Math.pow(2,g-1),c=cn[g]||0,r=E('div','gt');r.appendChild(E('b',null,g+'ª'));r.appendChild(E('span',null,yrs(g)));r.appendChild(E('i',null,c+' de '+mx));var b=E('div','bar'),s=E('span');s.style.width=Math.min(100,100*c/mx)+'%';b.appendChild(s);r.appendChild(b);gg.appendChild(r)}})();
+function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.v);if(b.dataset.v=='r')resumo()}});
+render();
 </script>
 </body>
 </html>
