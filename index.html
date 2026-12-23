@@ -72,7 +72,7 @@ h1{font-size:24px;margin:0 0 4px}
 .method{margin-top:8px;max-width:880px;font-size:13.5px}
 .mapbox{height:60vh;min-height:340px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
 .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--badge);color:#fff;font:700 13px system-ui;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.tabs button{font-size:13px;white-space:nowrap;padding:0 2px}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{font-size:14px;white-space:nowrap;flex:1 0 auto;padding:0 12px}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -96,7 +96,7 @@ h1{font-size:24px;margin:0 0 4px}
 <label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares (na vista Em foco)</label>
 </div>
 <div id="dgm"></div>
-<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r">Resumo</button><button type="button" data-v="g">Gerações</button></nav>
+<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="g">Gerações</button></nav>
 <section class="v on" id="f"></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
@@ -242,7 +242,7 @@ fan(document.getElementById('fan'));
 // resumo
 var kind='p',sel=null;
 function resumo(){var el=document.getElementById('rs');el.innerHTML='';var M=kind=='p'?PL:JB;
- var sg=E('div','seg');[['p','Terras'],['j','Profissões']].forEach(function(k){var b=E('button',k[0]==kind?'on':'',k[1]);b.type='button';b.onclick=function(){kind=k[0];sel=null;resumo()};sg.appendChild(b)});el.appendChild(sg);
+ 
  var ch=E('div','chips');Object.keys(M).sort(function(a,b){return M[b].length-M[a].length||a.localeCompare(b,'pt')}).forEach(function(k){var b=E('button',k==sel?'on':'',k.charAt(0).toUpperCase()+k.slice(1));b.type='button';b.appendChild(E('small',null,M[k].length));b.onclick=function(){sel=(sel==k?null:k);resumo()};ch.appendChild(b)});el.appendChild(ch);
  var svg=document.createElementNS(NS,'svg');el.appendChild(svg);
  if(sel){var L=M[sel];fan(svg,L.map(function(x){return x.o}));el.appendChild(E('p','note',L.length+' pessoas · '+sel+'. Toca numa para a ver em foco.'));
@@ -254,7 +254,7 @@ function resumo(){var el=document.getElementById('rs');el.innerHTML='';var M=kin
  gg.appendChild(E('p','note','Pessoas já encontradas em cada geração, do máximo possível (duplica a cada geração).'));
  for(var g=1;g<=NG;g++){var mx=Math.pow(2,g-1),c=cn[g]||0,r=E('div','gt');r.appendChild(E('b',null,g+'ª'));r.appendChild(E('span',null,yrs(g)));r.appendChild(E('i',null,c+' de '+mx));var b=E('div','bar'),s=E('span');s.style.width=Math.min(100,100*c/mx)+'%';b.appendChild(s);r.appendChild(b);gg.appendChild(r)}})();
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
-document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.v);if(b.dataset.v=='r')resumo()}});
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
 render();
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
