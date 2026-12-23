@@ -70,7 +70,11 @@ h1{font-size:24px;margin:0 0 4px}
 .docs a{color:var(--dir-bd);font-weight:600}
 .docs small{display:block;color:var(--muted);font-size:12.5px}
 .method{margin-top:8px;max-width:880px;font-size:13.5px}
+.mapbox{height:60vh;min-height:340px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--badge);color:#fff;font:700 13px system-ui;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.tabs button{font-size:13px;white-space:nowrap;padding:0 2px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <header>
@@ -92,10 +96,11 @@ h1{font-size:24px;margin:0 0 4px}
 <label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares (na vista Em foco)</label>
 </div>
 <div id="dgm"></div>
-<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="r">Resumo</button><button type="button" data-v="g">Gerações</button></nav>
+<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r">Resumo</button><button type="button" data-v="g">Gerações</button></nav>
 <section class="v on" id="f"></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
+<section class="v" id="m"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></section>
 <section class="v" id="r"><div id="rs"></div></section>
 <section class="v" id="g"></section>
 <section class="docs" id="documentos">
@@ -197,7 +202,7 @@ function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)
 var path=[T];
 // normalizar terras e profissões
 var PALIAS={'Cucujães':'Cucujães','Castinheira':'Castanheira'};
-function place(p){if(!p)return null;var s=p.replace(/^batizada na /,'').split(/[;\/]/)[0].replace(/\(.*?\)/g,'').split(',')[0].replace(/^São Martinho de /,'').trim();return s||null}
+function place(p){if(!p)return null;var s=p.replace(/^batizada na /,'').split(/[;\/]/)[0].replace(/\(.*?\)/g,'').split(',')[0].replace(/^São Martinho de /,'').trim();if(s==='Castinheira')s='Castanheira';return s||null}
 function jobs(j){if(!j)return[];return j.replace(/\(.*?\)/g,'').split('/').map(function(x){x=x.trim().toLowerCase();return x==='lavradora'?'lavrador':x==='jornaleira'?'jornaleiro':x}).filter(Boolean)}
 var all=[];(function w(o,pa){var p=pa.concat([o]);all.push({o:o,path:p});(o.anc||[]).forEach(function(c){w(c,p)})})(T,[]);
 var PL={},JB={};
@@ -251,6 +256,33 @@ function resumo(){var el=document.getElementById('rs');el.innerHTML='';var M=kin
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.v);if(b.dataset.v=='r')resumo()}});
 render();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var COORD={"Vacariça": [40.3723, -8.4101], "Carreira": [40.3775, -8.4125], "Luso": [40.3839, -8.376], "Quinta de Valongo": [40.3568, -8.4121], "Pampilhosa": [40.3382, -8.4311], "Lameira de São Geraldo": [40.3813, -8.4012], "Antes": [40.3831, -8.4755], "Aguim": [40.4152, -8.4568], "Carqueijo": [40.3224, -8.4524], "Cerquedo": [40.3613, -8.3445], "Lograssol": [40.3811, -8.4084], "Pedras Ásperas": [40.3075, -8.6853], "Mealhada": [40.3782, -8.4524], "Sazes": [40.3051, -8.4726], "Pego": [40.3632, -8.3874], "Travasso": [40.3607, -8.4367], "Pomares": [40.4005, -8.2922], "Ortigosa": [40.4648, -8.2588], "Vila Pouca": [40.4455, -8.2717], "Eirigo": [40.4741, -8.2753], "Póvoa": [40.4006, -8.2516], "Macieira": [40.4307, -8.2671], "Carvalhal": [40.4611, -8.2948], "Castanheira": [40.3934, -8.3074], "Trezói": [40.3952, -8.338], "Cerdeira": [40.3653, -8.3169], "Carregal Cimeiro": [39.9821, -8.226], "Cucujães": [40.8705, -8.4977], "Reconco": [40.3723, -8.4353], "Monsarros": [40.4212, -8.4187], "Anadia": [40.4427, -8.436], "Grada": [40.4024, -8.433], "Tamengos": [40.4181, -8.4665], "Lameira de Santa Eufémia": [40.3769, -8.3917], "Eira Pedrinha": [40.3839, -8.376], "Ferreiros": [41.6418, -8.148], "Cernadas": [40.4455, -8.2717]};
+var APROX=["Eira Pedrinha", "Cernadas", "Sazes", "Pego", "Quinta de Valongo", "Póvoa", "Carreira"];
+var map=null;
+function initMap(){
+ if(map){map.invalidateSize();return}
+ var box=document.getElementById('map');
+ if(!window.L){box.textContent='Não foi possível carregar o mapa. Verifica a ligação à internet.';return}
+ map=L.map('map',{tap:false}).setView([40.4,-8.4],9);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
+ var pts=[],tot=0,miss=[];
+ Object.keys(PL).forEach(function(k){var n=PL[k].length;tot+=n;var c=COORD[k];if(!c){miss.push(k);return}
+  var sz=n>=10?44:n>=4?38:32;
+  var ic=L.divIcon({className:'',html:'<div class="pin" style="width:'+sz+'px;height:'+sz+'px">'+n+'</div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
+  var m=L.marker(c,{icon:ic,zIndexOffset:-n*10,title:k}).addTo(map);pts.push(c);
+  m.bindTooltip(k+(APROX.indexOf(k)>=0?' (posição aproximada)':'')+' · '+n);
+  m.on('click',function(){showPlace(k)})});
+ map.fitBounds(pts,{padding:[24,24]});
+ document.getElementById('mnote').textContent='Cada pin é uma terra, com o número de familiares diretos. Toca num pin para ver quem são. Faz zoom para separar as terras vizinhas.'+(miss.length?' Sem localização exata: '+miss.join(', ')+'.':'');
+}
+function showPlace(k){var el=document.getElementById('mlist');el.innerHTML='';var L2=PL[k];
+ el.appendChild(E('p','note',k+': '+L2.length+(L2.length==1?' pessoa':' pessoas')+'. Toca numa para a ver em foco.'));
+ var pl=E('div','plist');L2.slice().sort(function(a,b){return a.path.length-b.path.length}).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)+(x.o.b?' · n. '+x.o.b:'')));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl);el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.querySelector('[data-v=m]').addEventListener('click',function(){setTimeout(initMap,50)});
+
 </script>
 </body>
 </html>
