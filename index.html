@@ -96,12 +96,13 @@ h1{font-size:24px;margin:0 0 4px}
 <label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares (na vista Em foco)</label>
 </div>
 <div id="dgm"></div>
-<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="g">Gerações</button></nav>
+<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
 <section class="v on" id="f"></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></section>
 <section class="v" id="r"><div id="rs"></div></section>
+<section class="v" id="c"></section>
 <section class="v" id="g"></section>
 <section class="docs" id="documentos">
 <h2>Documentos analisados</h2>
@@ -253,6 +254,24 @@ function resumo(){var el=document.getElementById('rs');el.innerHTML='';var M=kin
  var tot=0;for(var k in cn)tot+=cn[k];var tb=E('div','box');tb.appendChild(E('h3',null,'Total de familiares encontrados: '+(tot-1)));gg.appendChild(tb);
  gg.appendChild(E('p','note','Pessoas já encontradas em cada geração, do máximo possível (duplica a cada geração).'));
  for(var g=1;g<=NG;g++){var mx=Math.pow(2,g-1),c=cn[g]||0,r=E('div','gt');r.appendChild(E('b',null,g+'ª'));r.appendChild(E('span',null,yrs(g)));r.appendChild(E('i',null,c+' de '+mx));var b=E('div','bar'),s=E('span');s.style.width=Math.min(100,100*c/mx)+'%';b.appendChild(s);r.appendChild(b);gg.appendChild(r)}})();
+var CUR=[
+['🤴','Manuel Francisco "o Príncipe" (provável)','Tinha a alcunha de "o Príncipe". Casou a 3 de maio de 1693 com Maria das Neves.'],
+['👯','Ana Teresa de Jesus','Tinha um irmão gémeo, o Joaquim. Também aparece nos registos como Anna Thereza de Mello.'],
+['🎓','Dr. Bento Diniz de Mello','Era doutor, algo raro numa aldeia de lavradores. Em 1790 o nome dele foi lido como "Dr. Bento Pinto de Mello".'],
+['💍','José Gaspar da Costa (provável)','Casou com duas irmãs: em 1835 com a Justina e, depois de viúvo, em 1844 com a cunhada Joanna. Foi preciso dispensa da Igreja.'],
+['💒','Severino d\'Oliveira "Ferrão"','Dois irmãos dele, o António e a Marianna, casaram na Mealhada com 9 dias de diferença, em setembro de 1923.'],
+['🕯️','Severino d\'Oliveira "Ferrão"','O irmão José (1885) é registado como "segundo do nome": o primeiro José morreu em 1884, com 18 meses.'],
+['🏷️','Severino d\'Oliveira "Ferrão"','O "Ferrão" não vem no batismo, mas no de um irmão (1906) o pai aparece como "João d\'Oliveira Ferrão". Era alcunha da família.'],
+['🇧🇷','🇧🇷 Bernardo Gomes Breda','Ficou viúvo em 1894 e nesse mesmo ano pediu passaporte para São Paulo, no Brasil. Morreu em 1909 em Logrosol, aos 49 anos.'],
+['🇧🇷','🇧🇷 Faustino Cerveira','Casou em Luso em janeiro de 1904 e em 1908 pediu passaporte, aos 32 anos, para Santos, no Brasil.'],
+['🔗','Ana Lopes Pimenta','Casou aos 17 anos com o Luís, que era seu parente. Foi preciso dispensa da Igreja. A mãe tinha morrido quando ela tinha 5 anos.'],
+['👶','Ana de Oliveira Martins','O irmão mais velho nasceu 3 meses depois do casamento dos pais. O batismo diz que não pagou selo por serem pobres.'],
+['📜','Domingos Martins','O batismo só foi escrito em 1810, quando já tinha 26 anos, pouco antes de casar.'],
+['🚶','Constantino Vieira','Veio de longe: era do distrito de Braga.'],
+['🧵','João d\'Oliveira','Era alfaiate no Reconco. Em 1883 vivia em Grada, onde nasceu o primeiro filho.']
+];
+(function(){var el=document.getElementById('c');el.appendChild(E('p','note','As curiosidades que mais gostámos de encontrar. Toca numa para ver a pessoa. As outras estão em cada pessoa, na vista Em foco.'));
+ var pl=E('div','plist');CUR.forEach(function(c){var x=all.filter(function(a){return a.o.n===c[1]})[0];if(!x)return;var b=E('button',null,c[0]+' '+c[2]);b.type='button';b.appendChild(E('small',null,x.o.n+' · '+x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl)})();
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
 render();
