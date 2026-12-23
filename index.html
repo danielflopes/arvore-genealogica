@@ -42,6 +42,8 @@ h1{font-size:24px;margin:0 0 4px}
 #lines path{vector-effect:non-scaling-stroke}
 .node{display:flex;align-items:center;gap:52px;margin:3px 0}
 .anc{display:flex;flex-direction:column}
+.gen{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 2px 2px;white-space:nowrap}
+.card>.gen{margin:0 0 2px}
 .node:not(.open)>.anc{display:none}
 .card{width:196px;box-sizing:border-box;padding:6px 8px;border-radius:8px;background:var(--dir-bg);border:2px solid var(--dir-bd);position:relative;flex:none}
 .card.col{background:var(--col-bg);border:1.5px dashed var(--col-bd)}
@@ -99,7 +101,7 @@ h1{font-size:24px;margin:0 0 4px}
 <body>
 <header>
 <h1>Árvore genealógica</h1>
-<p class="sub">Vacariça e Reconco (Mealhada). Da direita para a esquerda: pais, avós, bisavós… até à 7.ª geração.</p>
+<p class="sub">Vacariça e Reconco (Mealhada). Da esquerda para a direita: tu, pais, avós, bisavós… até à 9.ª geração.</p>
 <p class="sub method"><strong>Metodologia:</strong> lemos à mão os registos paroquiais da Vacariça (batismos, casamentos e óbitos, no Arquivo Distrital de Aveiro) para subir de pais para avós e bisavós, e cruzamos cada achado com outras fontes (passaportes de Aveiro no FamilySearch), marcando como confirmado só o que se viu no documento e como hipótese o resto. Devido à dificuldade da procura, a informação não é 100% fiável. <strong>Mais informações sobre nomes de irmãos, primos, filhos ajudarão a expandir a pesquisa.</strong></p>
 </header>
 <div class="legend">
@@ -221,11 +223,15 @@ function card(o){
  if(hasKids(o)){var x=document.createElement('button');x.type='button';x.className='xb';x.appendChild(document.createElement('span'));c.appendChild(x);o.xb=x}
  return c;
 }
-function build(o){
+function genLabel(g){var d=document.createElement('div');d.className='gen';d.textContent=g+'ª geração';return d}
+function build(o,g){
+ g=g||1;
  var n=document.createElement('div');n.className='node';o.nd=n;
  n.appendChild(card(o));
+ if(o===T)o.el.insertBefore(genLabel(1),o.el.firstChild);
  if(o.anc){var a=document.createElement('div');a.className='anc';
-  o.anc.forEach(function(x){a.appendChild(build(x))});n.appendChild(a);}
+  a.appendChild(genLabel(g+1));
+  o.anc.forEach(function(x){a.appendChild(build(x,g+1))});n.appendChild(a);}
  return n;
 }
 var tree=document.getElementById('tree');
