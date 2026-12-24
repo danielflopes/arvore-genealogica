@@ -117,7 +117,7 @@ h1{font-size:24px;margin:0 0 4px}
 <div id="dgm"></div>
 <nav class="tabs"><button type="button" class="on" data-v="w">Árvore</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
 <section class="v" id="f"><div id="fs"></div><div id="fv"></div></section>
-<section class="v wide on" id="w"><p class="note">Toca numa pessoa: aparece a geração acima, com toda a gente dessa geração na mesma linha. Os pais da pessoa escolhida ficam em destaque. Desliza cada linha para os lados.</p><div id="ws"></div></section>
+<section class="v wide on" id="w"><p class="note">Toca numa pessoa: aparece a geração acima, com toda a gente dessa geração na mesma linha. Os pais da pessoa escolhida ficam em destaque. Desliza cada linha para os lados.</p><div id="ws0"></div><div id="ws"></div></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></section>
@@ -386,13 +386,15 @@ var CUR=[
 (function(){var el=document.getElementById('c');el.appendChild(E('p','note','As curiosidades que mais gostámos de encontrar. Toca numa para ver a pessoa. As outras estão em cada pessoa, na Vista de perto.'));
  var pl=E('div','plist');CUR.forEach(function(c){var x=all.filter(function(a){return a.o.n===c[1]})[0];if(!x)return;var b=E('button',null,c[0]+' '+c[2]);b.type='button';b.appendChild(E('small',null,x.o.n+' · '+x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl)})();
 
-(function(){var box=document.getElementById('fs');var q=E('input','sq');q.type='search';q.placeholder='Pesquisar pessoa por nome…';q.setAttribute('aria-label','Pesquisar pessoa por nome');var res=E('div','plist');box.appendChild(q);box.appendChild(res);
+function mkSearch(id,pick){var box=document.getElementById(id);var q=E('input','sq');q.type='search';q.placeholder='Pesquisar pessoa por nome…';q.setAttribute('aria-label','Pesquisar pessoa por nome');var res=E('div','plist');box.appendChild(q);box.appendChild(res);
  function nz(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
  q.addEventListener('input',function(){res.innerHTML='';var t=nz(q.value.trim());if(!t)return;var w=t.split(/\s+/);
   var L=all.filter(function(a){if(a.o.unk)return false;var n=nz(a.o.n);return w.every(function(x){return n.indexOf(x)>-1})});
   if(!L.length){res.appendChild(E('p','note','Ninguém encontrado com esse nome.'));return}
-  L.slice(0,20).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){q.value='';res.innerHTML='';go(x.path)};res.appendChild(b)});
-  if(L.length>20)res.appendChild(E('p','note','Mais '+(L.length-20)+' resultados. Escreve mais letras.'))})})();
+  L.slice(0,20).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){q.value='';res.innerHTML='';pick(x)};res.appendChild(b)});
+  if(L.length>20)res.appendChild(E('p','note','Mais '+(L.length-20)+' resultados. Escreve mais letras.'))})}
+mkSearch('fs',function(x){go(x.path)});
+mkSearch('ws0',function(x){var g=x.path.length-1,i=LV[g].findIndex(function(n){return n.o===x.o});if(i<0){go(x.path);return}wsel=wchain(g,i);show('w');wrender()});
 // vista em linha
 var LV=[];(function(){var cur=[{o:T,p:-1}];while(cur.length){LV.push(cur);var nx=[];cur.forEach(function(x,i){(x.o.anc||[]).forEach(function(c){nx.push({o:c,p:i})})});cur=nx}})();
 var wsel=[0];
