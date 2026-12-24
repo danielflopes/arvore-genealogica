@@ -61,6 +61,7 @@ h1{font-size:24px;margin:0 0 4px}
 .chips button.on{background:var(--badge);border-color:var(--badge);color:#fff}
 .chips small{opacity:.75;margin-left:4px}
 .plist button{display:block;width:100%;text-align:left;min-height:48px;margin-top:6px;padding:8px 12px;border-radius:10px;border:2px solid var(--dir-bd);background:var(--dir-bg);color:var(--fg);font:inherit;cursor:pointer}
+.sq{width:100%;box-sizing:border-box;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--dir-bd);background:var(--bg,#fff);color:var(--fg);font:inherit;font-size:16px}
 .plist small{display:block;color:var(--muted)}
 .docs{max-width:880px;margin:0 20px 40px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .docs h2{margin:0 0 6px;font-size:18px}
@@ -97,7 +98,7 @@ h1{font-size:24px;margin:0 0 4px}
 </div>
 <div id="dgm"></div>
 <nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
-<section class="v on" id="f"></section>
+<section class="v on" id="f"><div id="fs"></div><div id="fv"></div></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></section>
@@ -215,7 +216,7 @@ function card(o,big,tap){var b=E('button','c'+(o.unk?' u':'')+(big?' big':''));b
  if(o.s)b.appendChild(E('span','tag',o.s));
  if(tap&&o.anc&&!o.unk){b.appendChild(E('span','go','↑'));b.onclick=function(){path.push(o);render();scrollTo(0,0)}}
  return b}
-function render(){var el=document.getElementById('f');el.innerHTML='';var cur=path[path.length-1],g=path.length;
+function render(){var el=document.getElementById('fv');el.innerHTML='';var cur=path[path.length-1],g=path.length;
  var cr=E('div','crumbs');path.forEach(function(p,i){var b=E('button',null,(i+1)+'ª · '+p.n.replace(/^[^\wÀ-ú]+/,'').split(' ')[0]);b.type='button';b.onclick=function(){path=path.slice(0,i+1);render()};cr.appendChild(b)});el.appendChild(cr);
  if(cur.anc){var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª geração'));gl.appendChild(E('span',null,yrs(g+1)));el.appendChild(gl);
   var pr=E('div','pair');cur.anc.forEach(function(p){pr.appendChild(card(p,0,1))});el.appendChild(pr);el.appendChild(E('div','stem'))}
@@ -275,6 +276,14 @@ var CUR=[
 ];
 (function(){var el=document.getElementById('c');el.appendChild(E('p','note','As curiosidades que mais gostámos de encontrar. Toca numa para ver a pessoa. As outras estão em cada pessoa, na vista Em foco.'));
  var pl=E('div','plist');CUR.forEach(function(c){var x=all.filter(function(a){return a.o.n===c[1]})[0];if(!x)return;var b=E('button',null,c[0]+' '+c[2]);b.type='button';b.appendChild(E('small',null,x.o.n+' · '+x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl)})();
+
+(function(){var box=document.getElementById('fs');var q=E('input','sq');q.type='search';q.placeholder='Pesquisar pessoa por nome…';q.setAttribute('aria-label','Pesquisar pessoa por nome');var res=E('div','plist');box.appendChild(q);box.appendChild(res);
+ function nz(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+ q.addEventListener('input',function(){res.innerHTML='';var t=nz(q.value.trim());if(!t)return;var w=t.split(/\s+/);
+  var L=all.filter(function(a){if(a.o.unk)return false;var n=nz(a.o.n);return w.every(function(x){return n.indexOf(x)>-1})});
+  if(!L.length){res.appendChild(E('p','note','Ninguém encontrado com esse nome.'));return}
+  L.slice(0,20).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){q.value='';res.innerHTML='';go(x.path)};res.appendChild(b)});
+  if(L.length>20)res.appendChild(E('p','note','Mais '+(L.length-20)+' resultados. Escreve mais letras.'))})})();
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
 render();
