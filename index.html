@@ -70,6 +70,13 @@ h1{font-size:24px;margin:0 0 4px}
 .docs li{margin:8px 0;font-size:15px}
 .docs a{color:var(--dir-bd);font-weight:600}
 .docs small{display:block;color:var(--muted);font-size:12.5px}
+.docs h3{margin:16px 0 4px;font-size:16px}
+.docs ol{margin:0;padding-left:22px}
+.docs li{overflow-wrap:anywhere}
+.docs details{margin-top:14px;border-top:1px solid var(--line)}
+.docs summary{min-height:44px;padding:10px 0;box-sizing:border-box;font-size:16px;font-weight:700;color:var(--dir-bd);cursor:pointer}
+.docs pre{margin:8px 0 0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.docs .copy{min-height:44px;padding:0 18px;font:inherit;font-weight:700;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
 .method{margin-top:8px;max-width:880px;font-size:13.5px}
 .mapbox{height:60vh;min-height:340px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
 .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--badge);color:#fff;font:700 13px system-ui;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45)}
@@ -91,7 +98,7 @@ h1{font-size:24px;margin:0 0 4px}
 <header>
 <h1>Árvore genealógica</h1>
 <p class="sub">Vacariça e Reconco (Mealhada). Toca numa pessoa para subir: pais, avós, bisavós… até à 11.ª geração.</p>
-<p class="sub method"><strong>Metodologia:</strong> lemos à mão os registos paroquiais da Vacariça (batismos, casamentos e óbitos, no Arquivo Distrital de Aveiro) para subir de pais para avós e bisavós, e cruzamos cada achado com outras fontes (passaportes de Aveiro no FamilySearch), marcando como confirmado só o que se viu no documento e como hipótese o resto. Devido à dificuldade da procura, a informação não é 100% fiável. <strong>Mais informações sobre nomes de irmãos, primos, filhos ajudarão a expandir a pesquisa.</strong></p>
+<p class="sub method"><strong>Metodologia:</strong> lemos, com a ajuda de IA, os registos paroquiais da Vacariça e de outras terras (batismos, casamentos e óbitos, postos online pelo Arquivo Distrital de Aveiro) para subir de pais para avós e bisavós, e cruzamos cada achado com outras fontes, como o índice de passaportes de Aveiro (as fontes e o método estão no fim da página), marcando como confirmado só o que se viu no documento e como hipótese o resto. Devido à dificuldade da procura, a informação não é 100% fiável. <strong>Mais informações sobre nomes de irmãos, primos, filhos ajudarão a expandir a pesquisa.</strong></p>
 </header>
 <div class="legend">
 <details id="leg"><summary>Legenda</summary>
@@ -118,7 +125,7 @@ h1{font-size:24px;margin:0 0 4px}
 <section class="v" id="g"></section>
 <section class="docs" id="documentos">
 <h2>Documentos analisados</h2>
-<p>Alguns exemplos dos manuscritos que estamos a ler. São registos da igreja da Vacariça, escritos à mão, que o Arquivo Distrital de Aveiro pôs online.</p>
+<p>Os livros da igreja, escritos à mão, estão online. Aqui ficam alguns exemplos da Vacariça, a lista das fontes que usámos e o método.</p>
 <ul>
 <li><a href="https://digitarq.arquivos.pt/fileViewer/2cd9383ce20f42d08d1b7fa36fa72749?isRepresentation=false&amp;selectedFile=33793031&amp;fileType=IMAGE" target="_blank" rel="noopener">Livro de batismos da Vacariça</a><small>Diz a data de nascimento e os pais. Nas margens vêm os casamentos e as mortes.</small></li>
 <li><a href="https://digitarq.arquivos.pt/fileViewer/c57903583960496cb581c89d0858b495?isRepresentation=false&amp;selectedFile=33793771&amp;fileType=IMAGE" target="_blank" rel="noopener">Livro de casamentos da Vacariça (1814–1877)</a><small>Diz a idade, a terra e os pais de cada noivo.</small></li>
@@ -126,7 +133,96 @@ h1{font-size:24px;margin:0 0 4px}
 <li><a href="https://www.familysearch.org/ark:/61903/1:1:ZCN6-DTPZ" target="_blank" rel="noopener">Passaporte de Bernardo Gomes Breda (1894)</a><small>Registo de Aveiro, com destino a São Paulo. Pode pedir uma conta gratuita no FamilySearch.</small></li>
 <li><a href="https://tombo.pt/f/mld07" target="_blank" rel="noopener">Todos os livros da paróquia da Vacariça</a><small>Lista completa no tombo.pt.</small></li>
 </ul>
+<h3>Fontes: livros das paróquias</h3>
+<p>Cada ligação abre a lista de livros dessa terra no tombo.pt. As imagens estão no DigitArq.</p>
+<ul>
+<li><a href="https://tombo.pt/f/mld07" target="_blank" rel="noopener">Vacariça</a><small>Mealhada. A paróquia principal desta árvore.</small></li>
+<li><a href="https://tombo.pt/f/mld03" target="_blank" rel="noopener">Casal Comba</a>, <a href="https://tombo.pt/f/mld04" target="_blank" rel="noopener">Luso</a>, <a href="https://tombo.pt/f/mld06" target="_blank" rel="noopener">Pampilhosa</a> e <a href="https://tombo.pt/f/mld08" target="_blank" rel="noopener">Ventosa do Bairro</a><small>Mealhada.</small></li>
+<li><a href="https://tombo.pt/f/and12" target="_blank" rel="noopener">Vila Nova de Monsarros</a><small>Anadia.</small></li>
+<li><a href="https://tombo.pt/f/mrt04" target="_blank" rel="noopener">Espinho</a>, <a href="https://tombo.pt/f/mrt07" target="_blank" rel="noopener">Pala</a> e <a href="https://tombo.pt/f/mrt09" target="_blank" rel="noopener">Trezói</a><small>Mortágua.</small></li>
+<li><a href="https://tombo.pt/f/cpr01" target="_blank" rel="noopener">Castanheira de Pêra</a><small>Leiria.</small></li>
+<li><a href="https://tombo.pt/f/oaz19" target="_blank" rel="noopener">Cucujães</a><small>Oliveira de Azeméis.</small></li>
+</ul>
+<h3>Fontes: outras</h3>
+<ul>
+<li><a href="https://digitarq.arquivos.pt/" target="_blank" rel="noopener">DigitArq</a> e <a href="https://tombo.pt/" target="_blank" rel="noopener">tombo.pt</a><small>Imagens dos livros e lista por paróquia.</small></li>
+<li><a href="https://archive.org/details/PT-ADAVR-AC-GCAVR-H-D-INDICE" target="_blank" rel="noopener">Índice de passaportes de Aveiro (1882 a 1966)</a><small>Nome, idade, pais, terra e destino de quem pediu passaporte.</small></li>
+<li><a href="https://www.familysearch.org/search/collection/1923672" target="_blank" rel="noopener">FamilySearch: passaportes de Aveiro</a><small>Pede uma conta gratuita.</small></li>
+<li><a href="https://geneall.net/pt/" target="_blank" rel="noopener">Geneall</a> e <a href="https://pt.geneanet.org/" target="_blank" rel="noopener">Geneanet</a><small>Árvores feitas por outras pessoas. Servem só de pista, não de prova.</small></li>
+<li>A família<small>Nomes, datas e terras dos parentes mais próximos.</small></li>
+</ul>
+<details id="metodo"><summary>Como foi feito (e como repetir com uma IA)</summary>
+<ol>
+<li><b>Começa pela família.</b> Aponta nomes de pais e avós, datas e terras.</li>
+<li><b>Encontra os livros.</b> No tombo.pt, cada paróquia tem a sua lista de livros. As imagens abrem no DigitArq.</li>
+<li><b>Sobe uma geração de cada vez.</b> O batismo diz os pais e os avós. O casamento diz a idade, a terra e os pais dos noivos.</li>
+<li><b>Lê primeiro as margens.</b> Têm os nomes, e às vezes o casamento e a morte. Lê o texto todo só nos registos que podem ser os certos.</li>
+<li><b>Conta com um limite.</b> O registo civil, a partir de 1911, só chega aos arquivos ao fim de 100 anos. Para os mais recentes, pergunta à família ou à Conservatória.</li>
+<li><b>Procura outras fontes.</b> O índice de passaportes, o FamilySearch e as árvores online ajudam. Árvores e índices são só pistas.</li>
+<li><b>Marca a certeza.</b> D = visto em documento. Fam = dito pela família. H = hipótese. Uma ligação de pai e filho só está confirmada se um registo disser o nome das duas gerações.</li>
+<li><b>Aponta tudo.</b> Regista também o que procuraste e não encontraste. Guarda uma só lista do que falta.</li>
+<li><b>Guarda as imagens</b> com nomes claros: terra, tipo de registo, ano e nome.</li>
+<li><b>Revê.</b> Numa segunda volta, lê outra vez as ligações que só são prováveis.</li>
+<li><b>Usa a IA certa.</b> Um modelo do tipo Claude Sonnet lê bem a letra do século XIX com imagens de cerca de 1600 píxeis. Um modelo mais forte só é preciso para planear.</li>
+</ol>
+<h3>Texto para dar a uma IA</h3>
+<p>Copia, troca o que está entre [parênteses retos] e cola numa IA que consiga abrir páginas na internet e ver imagens.</p>
+<button type="button" class="copy" id="copyp">Copiar</button> <span id="copyst" role="status"></span>
+<pre id="prompt">Quero que faças a minha árvore genealógica em Portugal. Responde em português simples.
+
+O QUE SEI
+- Os meus pais: [nomes, ano e terra]
+- Os meus avós: [nomes dos avós, datas de nascimento]
+- Terras da família: [freguesia], [concelho], [distrito]
+- Outras coisas que se contam em casa: [emigração, profissões, alcunhas]
+
+COMO PROCURAR
+1. Para cada freguesia, encontra a lista de livros em tombo.pt (cada uma tem um endereço tombo.pt/f/CODIGO). Cada livro liga ao DigitArq: digitarq.arquivos.pt/fileViewer/ID_DO_LIVRO.
+2. Sobe uma geração de cada vez. O batismo diz os pais e os avós. O casamento diz a idade, a terra e os pais dos noivos. As notas à margem podem dizer o casamento e a morte. O óbito ajuda a confirmar.
+3. Lê primeiro as margens de muitas páginas. Lê o texto todo só nos registos que podem ser os certos.
+4. O registo civil (a partir de 1911) só chega aos arquivos ao fim de 100 anos. Para esses casos, diz-me o que devo perguntar à família ou pedir à Conservatória.
+5. Se uma pessoa veio de outra terra, procura os livros dessa terra. Se não há casamento na freguesia do noivo, procura na da noiva.
+6. Outras fontes: índice de passaportes do teu distrito, FamilySearch, e árvores online (Geneall, Geneanet) só como pistas.
+
+COMO VER AS IMAGENS DO DIGITARQ (sem conta)
+1. Pede GET https://digitarq.arquivos.pt/api/rdigital/ID_DO_LIVRO?fromIndex=I&amp;max=1
+   A resposta é JSON. "total" é o número de imagens e "results"[0]."id" é o número da imagem I (começa em 0). Faz um pedido por cada índice.
+2. Pede GET https://digitarq.arquivos.pt/rdigital/dissemination?fileId=ID
+   A resposta é uma imagem JPEG (mesmo que o cabeçalho diga outro tipo).
+3. Se der erro 500 ou vier uma página HTML, espera um pouco e repete.
+4. Não assumas que os números das imagens são seguidos, nem que as páginas estão por ordem. Confirma o número da folha e as datas.
+5. Para ler letra antiga, usa a imagem com cerca de 1600 píxeis, ou recorta e amplia a parte que interessa. Não faças muitos pedidos ao mesmo tempo.
+
+PASSAPORTES (distrito de Aveiro, 1882 a 1966)
+- Página: https://archive.org/details/PT-ADAVR-AC-GCAVR-H-D-INDICE
+- Descarrega o ficheiro de texto que acaba em _djvu.txt (cerca de 39 MB) em https://archive.org/download/PT-ADAVR-AC-GCAVR-H-D-INDICE/
+- Antes de procurar, junta as palavras cortadas com hífen no fim da linha e troca espaços e mudanças de linha repetidos por um só espaço.
+- A data de cada entrada é a "AAAA-MM-DD PT/ADAVR" mais próxima. Confirma que é a da mesma entrada.
+- O texto vem de leitura automática e tem erros. Procura também por apelido e por freguesia.
+
+REGRAS DE PROVA
+- Marca cada facto: D (vi o documento), Fam (disse a família) ou H (hipótese).
+- Uma ligação de pai e filho só é D se um registo disser o nome das duas gerações.
+- Nomes iguais não chegam. Árvores online e índices são pistas, não provas.
+- Não inventes nomes, datas, ligações nem códigos de livros. Se não consegues ler, diz que não consegues.
+- Para cada facto, indica o livro, a imagem e o endereço.
+- Regista também as pesquisas sem resultado.
+- Guarda uma só lista do que falta procurar.
+- Guarda as imagens importantes com nomes claros (terra, tipo, ano, nome).
+- No fim, faz uma segunda revisão das ligações prováveis, lendo outra vez as imagens.
+- Não publiques dados de pessoas vivas sem autorização.
+
+COMEÇA por dizer que freguesias e livros vais ver, e por que ordem. Depois avança geração a geração.</pre>
+</details>
 </section>
+
+<script>
+(function(){
+var b=document.getElementById('copyp'),p=document.getElementById('prompt'),st=document.getElementById('copyst');
+function old(){var r=document.createRange(),s=getSelection();r.selectNodeContents(p);s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)s.removeAllRanges();st.textContent=ok?'Copiado.':'Texto selecionado. Copia à mão.'}
+b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(p.textContent).then(function(){st.textContent='Copiado.'},old);else old()};
+})();
+</script>
 
 <script>
 // d: documento, f: família, h: hipótese
