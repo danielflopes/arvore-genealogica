@@ -74,6 +74,16 @@ h1{font-size:24px;margin:0 0 4px}
 .mapbox{height:60vh;min-height:340px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
 .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--badge);color:#fff;font:700 13px system-ui;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs button{font-size:14px;white-space:nowrap;flex:1 0 auto;padding:0 12px}
+.v.wide{max-width:none}
+.wrow{margin:0 0 4px}
+.wrow .gl{margin:10px 0 4px}
+.wscroll{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.wc{flex:none;width:150px;scroll-snap-align:center;text-align:left;font:inherit;color:inherit;padding:8px;border-radius:10px;background:var(--dir-bg);border:2px solid var(--dir-bd);opacity:.5;cursor:pointer;min-height:70px;position:relative}
+.wc.u{background:var(--card);border:2px dotted var(--unk-bd);color:var(--muted);cursor:default}
+.wc.kid{opacity:1}
+.wc.sel{opacity:1;border-width:4px;outline:3px solid var(--foc);outline-offset:1px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.wc .n{font-weight:700;font-size:13.5px;line-height:1.2;overflow-wrap:anywhere}
+.wc .m{font-size:12px;color:var(--muted);margin-top:2px}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -97,8 +107,9 @@ h1{font-size:24px;margin:0 0 4px}
 <label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares (na vista Em foco)</label>
 </div>
 <div id="dgm"></div>
-<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
+<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="w">Em linha</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
 <section class="v on" id="f"><div id="fs"></div><div id="fv"></div></section>
+<section class="v wide" id="w"><p class="note">Toca numa pessoa: aparece a geração acima, com toda a gente dessa geração na mesma linha. Os pais da pessoa escolhida ficam em destaque. Desliza cada linha para os lados.</p><div id="ws"></div></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></section>
@@ -284,6 +295,25 @@ var CUR=[
   if(!L.length){res.appendChild(E('p','note','Ninguém encontrado com esse nome.'));return}
   L.slice(0,20).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){q.value='';res.innerHTML='';go(x.path)};res.appendChild(b)});
   if(L.length>20)res.appendChild(E('p','note','Mais '+(L.length-20)+' resultados. Escreve mais letras.'))})})();
+// vista em linha
+var LV=[];(function(){var cur=[{o:T,p:-1}];while(cur.length){LV.push(cur);var nx=[];cur.forEach(function(x,i){(x.o.anc||[]).forEach(function(c){nx.push({o:c,p:i})})});cur=nx}})();
+var wsel=[0];
+function wchain(g,i){var r=[];for(var k=g;k>=0;k--){r[k]=i;i=LV[k][i].p}return r}
+function wrender(){var el=document.getElementById('ws');el.innerHTML='';var last=wsel.length-1,top=Math.min(last+1,LV.length-1),scr=[];
+ for(let g=0;g<=top;g++){var row=E('div','wrow'),gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª geração'));gl.appendChild(E('span',null,yrs(g+1)+' · '+LV[g].length+' pessoas'));row.appendChild(gl);
+  var sc=E('div','wscroll'),first=null;
+  LV[g].forEach(function(x,i){var o=x.o,sel=wsel[g]===i&&g<=last,kid=g>0&&g<=last+1&&x.p===wsel[g-1]&&g-1<=last;
+   var b=E('button','wc'+(o.unk?' u':'')+(sel?' sel':kid?' kid':''));b.type='button';b.appendChild(E('div','n',o.n));
+   var m=[o.b&&('n. '+o.b),o.d&&('f. '+o.d)].filter(Boolean).join(' · ');if(m)b.appendChild(E('div','m',m));if(o.p)b.appendChild(E('div','m','📍 '+o.p));
+   if(!o.unk)b.onclick=function(){wsel=wchain(g,i);wrender()};
+   sc.appendChild(b);if(!first&&(sel||kid))first=b});
+  row.appendChild(sc);el.appendChild(row);scr.push([sc,first])}
+ var cur=LV[last][wsel[last]].o,bx=E('div','box');bx.appendChild(E('h3',null,cur.n));
+ var m=[cur.b&&('n. '+cur.b),cur.d&&('f. '+cur.d),cur.p].filter(Boolean).join(' · ');if(m)bx.appendChild(E('div','note',m));
+ if(cur.cur){var ul=E('ul');cur.cur.forEach(function(t){ul.appendChild(E('li',null,'💡 '+t))});bx.appendChild(ul)}
+ var ob=E('button','back','Abrir em foco');ob.type='button';ob.onclick=function(){var pp=[],i=wsel[last];for(var k=last;k>=0;k--){pp[k]=LV[k][wsel[k]].o}go(pp)};bx.appendChild(ob);el.appendChild(bx);
+ scr.forEach(function(a){if(a[1])a[0].scrollLeft=Math.max(0,a[1].offsetLeft-a[0].offsetLeft-12)})}
+document.querySelector('[data-v=w]').addEventListener('click',function(){setTimeout(wrender,30)});
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
 render();
