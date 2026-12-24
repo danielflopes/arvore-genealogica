@@ -258,7 +258,7 @@ function resumo(){var el=document.getElementById('rs');el.innerHTML='';var M=kin
  
  var ch=E('div','chips');Object.keys(M).sort(function(a,b){return M[b].length-M[a].length||a.localeCompare(b,'pt')}).forEach(function(k){var b=E('button',k==sel?'on':'',k.charAt(0).toUpperCase()+k.slice(1));b.type='button';b.appendChild(E('small',null,M[k].length));b.onclick=function(){sel=(sel==k?null:k);resumo()};ch.appendChild(b)});el.appendChild(ch);
  var svg=document.createElementNS(NS,'svg');el.appendChild(svg);
- if(sel){var L=M[sel];fan(svg,L.map(function(x){return x.o}));el.appendChild(E('p','note',L.length+' pessoas · '+sel+'. Toca numa para a ver em foco.'));
+ if(sel){var L=M[sel];fan(svg,L.map(function(x){return x.o}));el.appendChild(E('p','note',L.length+' pessoas · '+sel+'. Toca numa para a ver de perto.'));
   var pl=E('div','plist');L.slice().sort(function(a,b){return a.path.length-b.path.length}).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)+(x.o.b?' · n. '+x.o.b:'')));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl)}
  else{fan(svg);el.appendChild(E('p','note','Escolhe uma terra ou uma profissão: no leque ficam acesas as pessoas ligadas a ela.'))}}
 // geracoes
@@ -350,7 +350,7 @@ function initMap(){
  document.getElementById('mnote').textContent='Cada pin é uma terra, com o número de familiares diretos. Toca num pin para ver quem são. Faz zoom para separar as terras vizinhas.'+(miss.length?' Sem localização exata: '+miss.join(', ')+'.':'');
 }
 function showPlace(k){var el=document.getElementById('mlist');el.innerHTML='';var L2=PL[k];
- el.appendChild(E('p','note',k+': '+L2.length+(L2.length==1?' pessoa':' pessoas')+'. Toca numa para a ver em foco.'));
+ el.appendChild(E('p','note',k+': '+L2.length+(L2.length==1?' pessoa':' pessoas')+'. Toca numa para a ver de perto.'));
  var pl=E('div','plist');L2.slice().sort(function(a,b){return a.path.length-b.path.length}).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)+(x.o.b?' · n. '+x.o.b:'')));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl);el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 document.querySelector('[data-v=m]').addEventListener('click',function(){setTimeout(initMap,50)});
 
