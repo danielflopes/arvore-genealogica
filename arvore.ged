@@ -2248,15 +2248,22 @@
 2 CONT Certeza: visto em documento.
 1 FAMS @F84@
 0 @I197@ INDI
-1 NAME Manuel
-2 GIVN Manuel
+1 NAME Manoel /Fernandes/ Júnior
+2 GIVN Manoel
+2 SURN Fernandes
+2 NSFX Júnior
 1 SEX M
 1 BIRT
-2 DATE ABT 1894
-1 DEAT Y
+2 DATE 6 SEP 1894
+2 PLAC Mealhada
+1 DEAT
+2 DATE 14 MAY 1963
+2 PLAC Campinas, Brasil
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
+2 CONT Datas da árvore online do FamilySearch (G7J1-VBB).
 1 FAMC @F84@
+1 FAMS @F90@
 0 @I198@ INDI
 1 NAME António
 2 GIVN António
@@ -2278,16 +2285,23 @@
 2 CONT Sem data de óbito conhecida.
 1 FAMC @F84@
 0 @I200@ INDI
-1 NAME João
+1 NAME João /Fernandes/ Júnior
 2 GIVN João
+2 SURN Fernandes
+2 NSFX Júnior
 1 SEX M
 1 BIRT
 2 DATE 5 FEB 1906
 2 PLAC Travasso
+1 DEAT
+2 DATE 3 SEP 1981
+2 PLAC Monte Verde Paulista, Brasil
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Sem data de óbito conhecida.
+2 CONT Data de óbito da árvore online do FamilySearch (GWH1-WML).
 1 FAMC @F84@
+1 FAMS @F91@
+1 FAMS @F92@
 0 @I201@ INDI
 1 NAME Gracinda Augusta /Marques/
 2 GIVN Gracinda Augusta
@@ -2480,6 +2494,218 @@
 2 CONT Certeza: visto em documento.
 2 CONT Sem data de óbito conhecida.
 1 FAMC @F75@
+0 @I218@ INDI
+1 NAME Palmyra /de Jesus/
+2 GIVN Palmyra
+2 SURN de Jesus
+1 SEX F
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: hipótese.
+2 CONT Árvore online do FamilySearch, por confirmar.
+1 FAMS @F90@
+0 @I219@ INDI
+1 NAME Deolinda /de Freitas/
+2 GIVN Deolinda
+2 SURN de Freitas
+1 SEX F
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: hipótese.
+2 CONT Árvore online do FamilySearch, por confirmar.
+1 FAMS @F91@
+0 @I220@ INDI
+1 NAME Remédio /Géa Martinez/
+2 GIVN Remédio
+2 SURN Géa Martinez
+1 SEX F
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: hipótese.
+2 CONT Árvore online do FamilySearch, por confirmar.
+1 FAMS @F92@
+0 @I221@ INDI
+1 NAME Ludovina
+2 GIVN Ludovina
+1 SEX F
+1 BIRT
+2 DATE 1915
+1 DEAT
+2 DATE 1990
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6DGV-4YV9
+1 FAMC @F90@
+0 @I222@ INDI
+1 NAME Maurício
+2 GIVN Maurício
+1 SEX M
+1 BIRT
+2 DATE 1917
+1 DEAT
+2 DATE 1987
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:WMJ3-6MZM
+1 FAMC @F90@
+0 @I223@ INDI
+1 NAME Maria da Ascenção
+2 GIVN Maria da Ascenção
+1 SEX F
+1 BIRT
+2 DATE 1919
+1 DEAT
+2 DATE 1990
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6X8H-FW58
+1 FAMC @F90@
+0 @I224@ INDI
+1 NAME Mário
+2 GIVN Mário
+1 SEX M
+1 BIRT
+2 DATE 1921
+1 DEAT
+2 DATE 2000
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6X83-5TW6
+1 FAMC @F90@
+0 @I225@ INDI
+1 NAME Adhemar
+2 GIVN Adhemar
+1 SEX M
+1 BIRT
+2 DATE 1924
+1 DEAT
+2 DATE 1994
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:65VK-3GLC
+1 FAMC @F90@
+0 @I226@ INDI
+1 NAME Emília
+2 GIVN Emília
+1 SEX F
+1 BIRT
+2 DATE 1927
+1 DEAT
+2 DATE 2013
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6X8Q-VL8V
+1 FAMC @F90@
+0 @I227@ INDI
+1 NAME Álvaro
+2 GIVN Álvaro
+1 SEX M
+1 BIRT
+2 DATE 1929
+1 DEAT
+2 DATE 2001
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6XCG-MH6B
+1 FAMC @F90@
+0 @I228@ INDI
+1 NAME Armando
+2 GIVN Armando
+1 SEX M
+1 BIRT
+2 DATE 1929
+1 DEAT
+2 DATE 2018
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6XCL-187S
+1 FAMC @F91@
+0 @I229@ INDI
+1 NAME Osvaldo
+2 GIVN Osvaldo
+1 SEX M
+1 BIRT
+2 DATE 1930
+1 DEAT
+2 DATE 2020
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6X8W-KTZH
+1 FAMC @F91@
+0 @I230@ INDI
+1 NAME António
+2 GIVN António
+1 SEX M
+1 BIRT
+2 DATE 1932
+1 DEAT
+2 DATE 2013
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6XC1-XSFK
+1 FAMC @F91@
+0 @I231@ INDI
+1 NAME Emília
+2 GIVN Emília
+1 SEX F
+1 BIRT
+2 DATE 1933
+1 DEAT
+2 DATE 2014
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:WX1R-2RN2
+1 FAMC @F91@
+0 @I232@ INDI
+1 NAME Adalberto
+2 GIVN Adalberto
+1 SEX M
+1 BIRT
+2 DATE 1934
+1 DEAT
+2 DATE 2020
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:7PT7-RF2M
+1 FAMC @F91@
+0 @I233@ INDI
+1 NAME Mauro
+2 GIVN Mauro
+1 SEX M
+1 BIRT
+2 DATE 1936
+1 DEAT
+2 DATE 1936
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:6XZY-KWR5
+1 FAMC @F91@
+0 @I234@ INDI
+1 NAME Ivone
+2 GIVN Ivone
+1 SEX F
+1 BIRT
+2 DATE 1942
+1 DEAT
+2 DATE 2024
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT https://www.familysearch.org/ark:/61903/1:1:4YMT-PRT2
+1 FAMC @F91@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -2926,4 +3152,32 @@
 1 WIFE @I212@
 1 MARR
 2 DATE 9 JUL 1919
+0 @F90@ FAM
+1 HUSB @I197@
+1 WIFE @I218@
+1 MARR
+2 DATE 12 SEP 1914
+2 PLAC Cajobi, Brasil
+1 CHIL @I221@
+1 CHIL @I222@
+1 CHIL @I223@
+1 CHIL @I224@
+1 CHIL @I225@
+1 CHIL @I226@
+1 CHIL @I227@
+0 @F91@ FAM
+1 HUSB @I200@
+1 WIFE @I219@
+1 CHIL @I228@
+1 CHIL @I229@
+1 CHIL @I230@
+1 CHIL @I231@
+1 CHIL @I232@
+1 CHIL @I233@
+1 CHIL @I234@
+0 @F92@ FAM
+1 HUSB @I200@
+1 WIFE @I220@
+1 MARR
+2 DATE 1946
 0 TRLR
