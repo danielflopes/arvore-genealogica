@@ -107,9 +107,9 @@ h1{font-size:24px;margin:0 0 4px}
 <label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares (na vista Em foco)</label>
 </div>
 <div id="dgm"></div>
-<nav class="tabs"><button type="button" class="on" data-v="f">Em foco</button><button type="button" data-v="w">Em linha</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
-<section class="v on" id="f"><div id="fs"></div><div id="fv"></div></section>
-<section class="v wide" id="w"><p class="note">Toca numa pessoa: aparece a geração acima, com toda a gente dessa geração na mesma linha. Os pais da pessoa escolhida ficam em destaque. Desliza cada linha para os lados.</p><div id="ws"></div></section>
+<nav class="tabs"><button type="button" class="on" data-v="w">Árvore</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
+<section class="v" id="f"><div id="fs"></div><div id="fv"></div></section>
+<section class="v wide on" id="w"><p class="note">Toca numa pessoa: aparece a geração acima, com toda a gente dessa geração na mesma linha. Os pais da pessoa escolhida ficam em destaque. Desliza cada linha para os lados.</p><div id="ws"></div></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></section>
@@ -323,9 +323,10 @@ function wrender(){var host=document.getElementById('ws');host.innerHTML='';var 
  var ob=E('button','back','Abrir em foco');ob.type='button';ob.onclick=function(){var pp=[];for(var k=last;k>=0;k--){pp[k]=LV[k][wsel[k]].o}go(pp)};bx.appendChild(ob);host.appendChild(bx);
  var sx=LV[last][wsel[last]].c;outer.scrollLeft=Math.max(0,sx-outer.clientWidth/2)}
 document.querySelector('[data-v=w]').addEventListener('click',function(){setTimeout(wrender,30)});
-function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
-document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
-render();
+var tsub='w';function show(v){if(v=='w'||v=='f')tsub=v;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v||(x.dataset.v=='w'&&v=='f'))});document.querySelectorAll('.tsw button').forEach(function(x){x.classList.toggle('on',x.dataset.s==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v=='w'?tsub:b.dataset.v);if(b.dataset.v=='w'&&tsub=='w')wrender();if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
+['f','w'].forEach(function(id){var d=E('div','seg tsw');[['w','Em linha'],['f','Em foco']].forEach(function(k){var b=E('button',k[0]==id?'on':'',k[1]);b.type='button';b.dataset.s=k[0];b.onclick=function(){show(k[0]);if(k[0]=='w')wrender();scrollTo(0,0)};d.appendChild(b)});var sec=document.getElementById(id);sec.insertBefore(d,sec.firstChild)});
+render();wrender();
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
