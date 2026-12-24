@@ -10,7 +10,8 @@ Uma árvore genealógica portuguesa numa só página, até à 11.ª geração. F
 - **Leque:** um anel por geração.
 - **Mapa:** as terras da família.
 - **Terras, Profissões, Curiosidades e Gerações.**
-- **Documentos analisados** (no fim da página): as fontes, o método e um texto pronto para dar a uma IA.
+- **Documentos analisados** (no fim da página): os livros e as fontes.
+- **Como foi feito** (no fim da página): o método e um texto pronto para dar a uma IA.
 
 ## Certeza da informação
 
@@ -32,7 +33,7 @@ Uma ligação de pai e filho só está confirmada se um registo disser o nome da
 ### 1. Pesquisar
 
 1. Aponta o que a família sabe: nomes, datas e terras dos pais e avós.
-2. No site, abre "Documentos analisados" e depois "Como foi feito".
+2. No site, abre "Como foi feito (e como repetir com uma IA)".
 3. Carrega em **Copiar**, preenche o que está entre [parênteses retos] e cola numa IA que abra páginas na internet e veja imagens.
 
 ### 2. Publicar
@@ -70,7 +71,7 @@ var T = P("Eu", {root:1, anc:[
 
 - `var COORD`: coordenadas das terras, para o mapa.
 - `var ANOS`: anos aproximados de cada geração.
-- Os textos do topo, o título e a secção "Documentos analisados".
+- Os textos do topo, o título e as secções "Documentos analisados" e "Como foi feito".
 
 ## Instruções para IA
 
