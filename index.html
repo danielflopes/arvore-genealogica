@@ -432,11 +432,13 @@ var CUR=[
 function mkSearch(id,pick){var box=document.getElementById(id);var q=E('input','sq');q.type='search';q.placeholder='Pesquisar pessoa por nome…';q.setAttribute('aria-label','Pesquisar pessoa por nome');var res=E('div','plist');box.appendChild(q);box.appendChild(res);
  function nz(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
  q.addEventListener('input',function(){res.innerHTML='';var t=nz(q.value.trim());if(!t)return;var w=t.split(/\s+/);
-  var L=all.filter(function(a){if(a.o.unk)return false;var n=nz(a.o.n);return w.every(function(x){return n.indexOf(x)>-1})});
+  function tem(o){var n=nz(o.n);return w.every(function(x){return n.indexOf(x)>-1})}
+  // os primos dos teus pais estão escondidos na árvore: a pesquisa também os encontra
+  var L=all.filter(function(a){return!a.o.unk&&tem(a.o)}).concat(cpais().filter(function(p){return tem(p.e)}).map(function(p){return{o:p.e,k:p.k,pp:p.e.pp}}));
   if(!L.length){res.appendChild(E('p','note','Ninguém encontrado com esse nome.'));return}
-  L.slice(0,20).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){q.value='';res.innerHTML='';pick(x)};res.appendChild(b)});
+  L.slice(0,20).forEach(function(x){var b=E('button',null,x.o.n);b.type='button';b.appendChild(E('small',null,x.pp||x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){q.value='';res.innerHTML='';pick(x)};res.appendChild(b)});
   if(L.length>20)res.appendChild(E('p','note','Mais '+(L.length-20)+' resultados. Escreve mais letras.'))})}
-mkSearch('ws0',function(x){go(x.path)});
+mkSearch('ws0',function(x){if(x.k)verPrimo(x.k);else go(x.path)});
 // vista em linha
 var LV=[];(function(){var cur=[{o:T,p:-1}];while(cur.length){LV.push(cur);var nx=[];cur.forEach(function(x,i){(x.o.anc||[]).forEach(function(c){nx.push({o:c,p:i})})});cur=nx}})();
 var wsel=[0];
@@ -470,9 +472,9 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  // quem tem filhos ocupa a largura deles
  groups.forEach(function(gr){gr.forEach(function(p){p.f=(p.e.kids||[]).filter(function(k){return!k.u&&!k.x});var w=Math.max(CW,p.f.length*KS-(KS-KW));if(p.f.length)KR=LH+KC+20;nx+=Math.max(SL,(span+w)/2+8);span=w;p.x=nx;p.grp=gr})});
  W=Math.max(W,nx+PW/2+4);
- // primos dos teus pais: na linha dos pais, à direita deles
+ // primos dos teus pais: só aparecem quando escolhidos, na linha dos pais, à direita deles
  var px=Math.max.apply(null,[0].concat((LV[1]||[]).map(function(n){return n.c||0})));
- pp.forEach(function(p){px+=SL;p.x=px;p.grp=[p];W=Math.max(W,px+CW/2+4)});
+ pp.forEach(function(p){if(p!==pc)return;p.x=px+SL;p.grp=[p];W=Math.max(W,p.x+CW/2+4)});
  var vw=host.clientWidth,sl;
  if(typeof keep==='number')sl=keep;
  else if(pc)sl=pc.x-vw/2;
@@ -540,8 +542,8 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
    var y1c=tops[0]+LH+CH,by=y1c+12;
    if(ix.length)under(path('M'+me+' '+y1c+'V'+by+'H'+ix[ix.length-1]+'V'+y1c+ix.slice(0,-1).map(function(x){return'M'+x+' '+by+'V'+y1c}).join(''),'irmaos',pc?'#9a948a':'#e08a00',pc?1.5:3,pc?.5:1));
    groups.forEach(function(gr){if(gr.length<2)return;var on=pc&&gr===pc.grp,q=path(gr.map(function(p){return'M'+p.x+' '+y1c+'V'+by}).join('')+'M'+gr[0].x+' '+by+'H'+gr[gr.length-1].x,'irmaos',on?'#e08a00':'#9a948a',3,1);if(on)hot.push(q);else under(q)})}
-  if(g===1)pp.forEach(function(p){if(pc&&p!==pc)return;var on=p===pc,b=E('button','wc cz '+p.s+(on?' on':pc?' gr':''));b.type='button';place(b,p.x);b.dataset.k=p.k;b.setAttribute('aria-pressed',on);b.appendChild(E('div','n',p.e.n));var t=E('div','m',p.e.pp);t.appendChild(cmark(p.s));b.appendChild(t);
-    b.onclick=function(){psel=on?null:p.k;var y=scrollY;wrender(outer.scrollLeft);scrollTo(scrollX,y)};row.appendChild(b)});
+  if(g===1&&pc&&pc.pai)[pc].forEach(function(p){var b=E('button','wc cz on '+p.s);b.type='button';place(b,p.x);b.dataset.k=p.k;b.setAttribute('aria-pressed',true);b.appendChild(E('div','n',p.e.n));var t=E('div','m',p.e.pp);t.appendChild(cmark(p.s));b.appendChild(t);
+    b.onclick=function(){psel=null;var y=scrollY;wrender(outer.scrollLeft);scrollTo(scrollX,y)};row.appendChild(b)});
   if(pc&&g&&g<=pc.dg){
    extra.concat(conj).forEach(function(q){if(q.g!==g)return;place(q.d,q.x);q.d.style.height=q.h+'px';row.appendChild(q.d)});
    if(!(pc.pai&&g===1)){var e=pc.chain[pc.dg-g],kid=pc.chain[pc.dg-g+1],s=e.s||'H',X=PX[g],d=E('div','wc cz ch '+s);
