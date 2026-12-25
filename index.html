@@ -350,6 +350,10 @@ function cpais(){var out=[];(T.anc||[]).forEach(function(pai){(pai.anc||[]).forE
 var psel=null; // primo escolhido na Vista ampla
 function verPrimo(k){psel=k;wsel=[0];show('w');wrender()}
 function curto(n){var w=n.replace(/\(.*?\)|,.*$|"/g,'').trim().split(/\s+/);return w.length>3?w[0]+' '+w[w.length-1]:w.join(' ')}
+// ordem fixa dos irmãos: por nascimento entre os que têm data, os outros ficam no lugar dos dados; os por identificar vão para o fim
+function ordem(l){function dk(o){var b=o.b||'',y=(b.match(/\d{4}/)||[''])[0],d=b.match(/(?:(\d\d)\/)?(\d\d)\/\d{4}/)||[];return y&&y+(d[2]||'00')+(d[1]||'00')}
+ var k=l.filter(function(o){return!o.u}),com=k.filter(dk).sort(function(a,b){return dk(a)<dk(b)?-1:dk(a)>dk(b)?1:0}),i=0;
+ return k.map(function(o){return dk(o)?com[i++]:o}).concat(l.filter(function(o){return o.u}))}
 // nome sem os apelidos que partilha com o antepassado direto (e sem a alcunha)
 function proprio(n,ref){var r=ref.replace(/\(.*?\)|,.*$|"/g,'').trim().split(/\s+/),i=r.findIndex(function(x){return/^(da|de|do|dos|das|d')/.test(x)}),s=r.slice(i>0?i:1),w=n.replace(/,.*$|"[^"]*"/g,'').trim().split(/\s+/);
  while(w.length>1&&(s.indexOf(w[w.length-1])>-1||/^(da|de|do|dos|das)$/.test(w[w.length-1])))w.pop();return w.join(' ')}
@@ -481,23 +485,23 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  else{var sx=LV[last][wsel[last]].c;if(!last&&ix.length)sx=(sx+ix[ix.length-1])/2;sl=sx-vw/2}
  sl=Math.max(0,Math.min(sl,W-vw));
  // ligação ao primo: os teus ascendentes até ao casal em comum e a árvore dele por baixo dele
- var mine=[],couple=[],ax=-1,sx=null,sc=null,sh=CH,gx=0,CS=CW+30,PX=[],extra=[],casais=[],bus=[],conj=[];
+ var mine=[],couple=[],ax=-1,sx=null,gf=0,sc=null,sh=CH,gx=0,CS=CW+30,PX=[],extra=[],casais=[],bus=[],conj=[];
  if(pc){ax=LV[pc.dg].findIndex(function(n){return n.o===pc.anc});mine=wchain(pc.dg,ax);
   // em cada linha do caminho ficam só: o teu antepassado e o cônjuge, a pessoa do caminho, os irmãos dela e os cônjuges
-  var alvo=pc.pai?pc.x:pc.grp.reduce(function(a,p){return a+p.x},0)/pc.grp.length;
-  if(!pc.pai&&vw>PW+8)alvo=Math.max(sl+CW/2+SL+4,Math.min(alvo,sl+vw-CW/2-4));
-  gx=Math.max(CW/2+4+CS,alvo-SL);
+  // as posições dependem só da família (o antepassado direto), não do primo escolhido
+  var fam=cz.filter(function(p){return p.anc===pc.anc}),alvo=fam.length?fam.reduce(function(a,p){return a+p.x},0)/fam.length:pc.x,fx=SL,lo=0,hi=0;
+  ordem(pc.anc.col||[]).forEach(function(o,i){if(o.u)return;if(i)fx+=SL;hi=fx;if(conjuge(o)){fx+=CS;hi=fx}});
+  if((LV[pc.dg]||[]).some(function(n){return n.p===mine[pc.dg-1]&&n.o!==pc.anc&&!n.o.unk}))lo=-CS;
+  gx=Math.max(CW/2+4+CS,fam.length?alvo-(lo+hi)/2:alvo-SL);
   if(pc.pai)pc.x=Math.max(pc.x,gx+SL);
   for(var h=1;h<=pc.dg;h++){LV[h].forEach(function(n,j){var par=n.p===mine[h-1];
     if(j===mine[h])n.c=gx;else if(par&&!n.o.unk){n.c=gx-CS;casais.push([gx-CS,gx,h])}else n.c=null});
-   var lugar=pc.pai&&h===1,x=lugar?pc.x:gx+SL,quem=pc.chain[pc.dg-h],irs=h===pc.dg?(pc.anc.col||[]):(pc.chain[pc.dg-h-1].kids||[]),xs=[x];
-   PX[h]=x;
+   var lugar=pc.pai&&h===1,x=lugar?pc.x:gx+SL,quem=pc.chain[pc.dg-h],irs=h===pc.dg?(pc.anc.col||[]):(pc.chain[pc.dg-h-1].kids||[]),xs=[],fim=x;
    var casar=function(o){var c=conjuge(o);if(!c)return;casais.push([x,x+CS,h]);x+=CS;conj.push({n:c,de:o.n,x:x,g:h})};
-   casar(quem);
-   irs.filter(function(o){return o!==quem&&!o.u}).forEach(function(o){x+=SL;xs.push(x);extra.push({o:o,x:x,g:h});casar(o)});
-   bus[h]=xs;W=Math.max(W,x+CW/2+4)}
+   ordem(irs).filter(function(o){return o===quem||!o.u}).forEach(function(o,i){if(i)x+=SL;xs.push(x);if(o===quem)PX[h]=x;else extra.push({o:o,x:x,g:h});casar(o);if(!o.u)fim=x});
+   bus[h]=xs;if(h===pc.dg)gf=fim;W=Math.max(W,x+CW/2+4)}
   sx=PX[pc.dg];
-  var mid=Math.max(PW/2,(gx+sx)/2);W=Math.max(W,mid+PW/2+4);
+  var mid=Math.max(PW/2,(gx+gf)/2);W=Math.max(W,mid+PW/2+4);
   LV[pc.dg+1].forEach(function(n,j){if(n.p===ax)couple.push(j);else n.c=null});
   couple.forEach(function(j,k){LV[pc.dg+1][j].c=couple.length>1?mid+(k-.5)*SL:mid})}
  var ms=E('div','wmeasure'),maxSH=[],tops=[KR];
@@ -507,13 +511,13 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  // a tua linha e a dos filhos estão sempre todas visíveis; só as linhas de cima mudam com o primo escolhido
  var comFilhos=sob.concat(cz).filter(function(p){return p.f.length});
  // o cartão do irmão do antepassado; os irmãos aparecem ao lado
- if(pc){var sb=pc.chain[0],ss=sb.s||'H';sc=E('div','wc cz ch sibl '+ss);sc.appendChild(E('div','n',sb.n||'Nome por saber'));
-  sc.appendChild(cmark(ss));ms.appendChild(sc);sh=Math.max(CH,sc.offsetHeight);maxSH[pc.dg]=Math.max(maxSH[pc.dg],sh-CH)}
+ if(pc){var sb=pc.chain[0],ss=sb.s||'H';sc=E('div','wc cz ch sibl '+ss);dados(sc,sb,ss);ms.appendChild(sc);sh=Math.max(CH,sc.offsetHeight);maxSH[pc.dg]=Math.max(maxSH[pc.dg],sh-CH)}
  // dos outros irmãos: dados básicos de quem já morreu, só o nome dos restantes
- function medir(q,d){ms.appendChild(d);q.d=d;q.h=Math.max(CH,d.offsetHeight);maxSH[q.g]=Math.max(maxSH[q.g],q.h-CH)}
- extra.forEach(function(q){var o=q.o,s=o.s||'H',d=E('div','wc sibo '+s),y=+((o.b||'').match(/\d{4}/)||[0])[0];d.appendChild(E('div','n',o.n));
+ function dados(d,o,s){var y=+((o.b||'').match(/\d{4}/)||[0])[0];d.appendChild(E('div','n',o.n||'Nome por saber'));
   if(o.d||o.x||(y&&y<1920)){var m=[o.b&&('n. '+o.b),o.d&&('f. '+o.d)].filter(Boolean).join(' · ');if(m)d.appendChild(E('div','m',m));if(o.p)d.appendChild(E('div','m','📍 '+o.p))}
-  d.appendChild(cmark(s));medir(q,d)});
+  d.appendChild(cmark(s))}
+ function medir(q,d){ms.appendChild(d);q.d=d;q.h=Math.max(CH,d.offsetHeight);maxSH[q.g]=Math.max(maxSH[q.g],q.h-CH)}
+ extra.forEach(function(q){var o=q.o,s=o.s||'H',d=E('div','wc sibo '+s);dados(d,o,s);medir(q,d)});
  conj.forEach(function(q){var d=E('div','wc sibo conj');d.appendChild(E('div','n',q.n));d.appendChild(E('div','m','Cônjuge de '+curto(q.de)));medir(q,d)});
  for(var g1=0;g1<=top;g1++)tops[g1+1]=tops[g1]+RH+maxSH[g1];
  var TH=tops[top+1];
@@ -569,10 +573,10 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  // irmãos: os outros a cinzento; entre o teu antepassado e o irmão, roxo forte
  if(pc){for(var gb=1;gb<=pc.dg;gb++){var base=tops[gb]+LH,sy=base+CH+maxSH[gb]+18,xs=bus[gb],fim=xs[xs.length-1],final=gb===pc.dg,an=LV[pc.dg][ax],
     hs=function(x){var q=extra.filter(function(q){return q.g===gb&&q.x===x})[0];return q?q.h:final?sh:CH};
-   var resto=xs.slice(1);
-   if(resto.length){var d0='M'+(final?an.c+30:xs[0]+30)+' '+sy+'H'+fim+resto.map(function(x){return'M'+x+' '+(base+hs(x))+'V'+sy}).join('');
-    if(!final)d0+='M'+(xs[0]+30)+' '+(base+CH)+'V'+sy;
-    var qg=path(d0,'irmg','#9a948a',2,1);svg.appendChild(qg)}
+   // barra cinzenta por baixo dos cartões; o do caminho tem a sua ligação (roxa no último nível, desviada nos outros)
+   var saidas=xs.filter(function(x){return!final||x!==PX[gb]}),vx=function(x){return x===PX[gb]?x+30:x},pts=saidas.map(vx).concat(final?[an.c+30]:[]);
+   if(saidas.length&&(final||xs.length>1)){var d0='M'+Math.min.apply(null,pts)+' '+sy+'H'+Math.max.apply(null,pts)+saidas.map(function(x){return'M'+vx(x)+' '+(base+hs(x))+'V'+sy}).join('');
+    svg.appendChild(path(d0,'irmg','#9a948a',2,1))}
    if(final){var sq=path('M'+(an.c+30)+' '+(base+CH+an.sh)+'V'+sy+'H'+(sx-30)+'V'+(base+sh),'sibl','',5,1);sq.style.stroke='var(--sib)';svg.appendChild(sq);
     var lb=E('span','wsibl','irmãos');lb.style.left=(an.c+sx)/2+'px';lb.style.top=sy+'px';el.appendChild(lb)}}}
  ms.remove();
