@@ -77,10 +77,13 @@ h1{font-size:24px;margin:0 0 4px}
 .wc{position:absolute;overflow:hidden;width:150px;text-align:left;font:inherit;color:inherit;padding:8px;border-radius:10px;background:var(--dir-bg);border:2px solid var(--dir-bd);opacity:.5;cursor:pointer;min-height:70px}
 .wc.u{background:var(--card);border:2px dotted var(--unk-bd);color:var(--muted);cursor:default}
 .wc.kid{opacity:1}
+.wk{position:absolute;box-sizing:border-box;overflow:hidden;padding:4px 6px;border-radius:8px;background:var(--col-bg);border:1.5px dashed var(--col-bd)}
+.wk .n{font-weight:700;font-size:12px;line-height:1.2;overflow-wrap:anywhere}.wk .m{font-size:11px;color:var(--muted)}
+.wk.H{border:2px dotted var(--unk-bd)}.wk.on{border:3px solid var(--foc)}.wk.gr{opacity:.38;filter:grayscale(1)}
 .wc.sel{opacity:1;border-width:4px;outline:3px solid var(--foc);outline-offset:1px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .wc .n{font-weight:700;font-size:13.5px;line-height:1.2;overflow-wrap:anywhere}
 .wc .m{font-size:12px;color:var(--muted);margin-top:2px}
-.wmeasure{position:absolute;visibility:hidden;left:0;top:0;width:150px}
+.glim{position:absolute;left:0;top:0}.wrow .glim .gl{margin:0}.wmeasure{position:absolute;visibility:hidden;left:0;top:0;width:150px}
 .wsib,.wmeasure .wsib{width:150px;box-sizing:border-box;background:var(--col-bg);border:1.5px dashed var(--col-bd);border-radius:8px;padding:5px 7px;font-size:11.5px;line-height:1.3}
 .wsib{position:absolute}.wmeasure .wsib{position:static}
 .ce{margin-top:6px;overflow-wrap:anywhere}.ce .ck{margin-left:4px;padding-left:6px;border-left:2px solid var(--col-bd)}
@@ -241,7 +244,7 @@ b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(p.text
 // d: documento, f: família, h: hipótese
 var P = (n,o)=>Object.assign({n:n},o||{});
 var T = P("Daniel Lopes",{root:1,irm:[{r:"Irmã",n:"Catarina Isabel Fernandes Lopes",s:"F"}],anc:[
- P("Ilídio Ferreira Lopes",{col:[{"r":"Irmão","n":"Carlos Lopes","s":"F","kids":[{"r":"Filha","n":"Gisela Filipa Lopes","s":"F"},{"r":"Filha","n":"Sara Lopes","s":"F"}]},{"r":"Irmão","n":"Luís Lopes","s":"F"},{"r":"Irmã","n":"Cristina Lopes","s":"F","kids":[{"r":"Filho","n":"Romão Vaz","s":"F"}]}],b:"1954",s:"F",anc:[
+ P("Ilídio Ferreira Lopes",{col:[{"r":"Irmão","n":"Carlos Lopes","s":"F","kids":[{"r":"Filha","n":"Gisela Filipa Lopes","s":"F","kids":[{"r":"Filho","n":"Luís","s":"F"},{"r":"Filha","n":"Ana","s":"F"}]},{"r":"Filha","n":"Sara Lopes","s":"F"}]},{"r":"Irmão","n":"Luís Lopes","s":"F"},{"r":"Irmã","n":"Cristina Lopes","s":"F","kids":[{"r":"Filho","n":"Romão Vaz","s":"F","kids":[{"r":"Filho","n":"Diniz","s":"F"},{"r":"Filho/a","n":"Filho/a (nome por saber)","s":"F"}]}]}],b:"1954",s:"F",anc:[
   P("Vítor Lopes Vieira",{col:[{"r":"Irmão","n":"Armando Vieira","s":"D","b":"26/12/1907","p":"Vacariça","t":"Casou 24/05/1933 com Aurora de Jesus Vieira."},{"r":"Irmã","n":"Martinha Vieira Campar","s":"F"}],cur:["Nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos."],b:"24/08/1928",d:"c. 2010",p:"Vacariça",s:"F",anc:[
    P("Luís Vieira das Neves",{col:[{"r":"Irmão","n":"Manuel","s":"D","b":"12/06/1873","d":"07/07/1875","x":1},{"r":"Irmã","n":"Thereza Vieira","s":"D","b":"12/08/1876","t":"Casou 04/04/1894 com Manuel Semedo."},{"r":"Irmão","n":"Serafim","s":"D","b":"26/10/1878"},{"r":"Irmã","n":"Maria","s":"D","b":"15/11/1881"},{"r":"Irmão","n":"Manuel Vieira das Neves","s":"D","b":"c. 1890","t":"Casou 11/01/1911 com Joaquina Ferreira Pinheiro."}],cur:["Casou com a Ana Lopes, que era sua parente. Foi preciso uma dispensa da Igreja. Ele tinha 21 anos."],b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",anc:[
     P("António Vieira das Neves",{col:[{"r":"Irmã","n":"Maria Vieira de Jesus","s":"D","b":"c. 1831","d":"22/02/1911","t":"Viúva de António Carvalho."},{"r":"Irmã","n":"Thereza Vieira de Mello","s":"D","b":"c. 1840","t":"Casou c. 1867 com José Bernardes, da Granja.","kids":[{"r":"Filha","n":"Thereza","s":"D","b":"10/11/1874","t":"Casou 24/01/1898 com Francisco Alves."},{"r":"Filha","n":"Júlia","s":"D","b":"1877"},{"r":"Filha","n":"Maria","s":"D","b":"1881","t":"Casou 19/11/1900 com José Maria Pimenta."}]}],b:"c. 1843",p:"Vacariça",j:"trabalhador / jornaleiro",s:"D",anc:[
@@ -289,7 +292,7 @@ var T = P("Daniel Lopes",{root:1,irm:[{r:"Irmã",n:"Catarina Isabel Fernandes Lo
        P("José Joaquim Gaspar (provável)",{cur:["Um José Joaquim Gaspar casou com Mariana Joaquina de S. José a 10/02/1801, na Capela de S. Sebastião da Mealhada. É muito provável que seja este casal."],p:"Mealhada",s:"H",anc:[P("Jacinto José Duarte (provável)",{p:"Póvoa",s:"H"}),P("Anna Maria de Almeida (provável)",{p:"Mealhada",s:"H"})]}),
        P("Marianna Joaquina de Santa Anna (provável)",{cur:["No casamento de 1801 aparece como Mariana Joaquina de S. José. É muito provável que seja a mesma pessoa."],p:"Mealhada",s:"H",anc:[P("Raimundo Duarte (provável)",{p:"Mealhada",s:"H"}),P("Micaela Maria de S. José (provável)",{p:"Travasso",s:"H"})]})]}),
       P("Joanna Maria de Oliveira (provável)",{p:"Travasso",s:"H",anc:[P("Manoel Joaquim Dias (provável)",{p:"Travasso",s:"H"}),P("Anna Maria de Oliveira (provável)",{p:"Travasso",s:"H"})]})]})]})]})]})]}),
- P("Olga Maria da Costa Fernandes Lopes",{col:[{"r":"Irmã","n":"Maria Paula da Costa Fernandes Lopes","s":"F","kids":[{"r":"Filha","n":"Rita Fernandes Silva","s":"F"}]}],b:"1960",p:"batizada na Vacariça",s:"F",anc:[
+ P("Olga Maria da Costa Fernandes Lopes",{col:[{"r":"Irmã","n":"Maria Paula da Costa Fernandes Lopes","s":"F","kids":[{"r":"Filha","n":"Rita Fernandes Silva","s":"F","kids":[{"r":"Filha","n":"Maria","s":"F"}]}]}],b:"1960",p:"batizada na Vacariça",s:"F",anc:[
   P("Joaquim dos Santos Fernandes",{col:[{"r":"Irmão","n":"António dos Santos Fernandes","s":"F","t":"Nome a confirmar.","kids":[{"r":"Filha","n":"Augusta Neves","s":"H","t":"Provável filha dele.","kids":[{"r":"Filha","n":"Beatriz Neves","s":"F"},{"r":"Filho","n":"Luís Neves","s":"F"}]}]},{"r":"Irmão","n":"António Augusto dos Santos Fernandes, o \"Pica-Pau\"","s":"F","d":"01/02/2025","p":"Antes","kids":[{"r":"Filho","n":"Rui Fernandes","s":"F"},{"r":"Filho","n":"Miguel Fernandes","s":"F"}]}],b:"14/01/1934",p:"Mealhada",s:"F",anc:[
    P("Álvaro Fernandes",{col:[{"r":"Irmão","n":"Manoel Fernandes","s":"D","b":"17/12/1893","d":"28/12/1969","t":"Casou 22/11/1924, em Semide, com Preciosa Brandão."},{"r":"Irmão","n":"David","s":"D","b":"22/05/1899"},{"r":"Irmã","n":"Emília","s":"D","b":"05/06/1902"},{"r":"Irmão","n":"🇧🇷 José Augusto Fernandes","s":"D","b":"23/07/1904","d":"08/05/1997","p":"Póvoa; f. São Paulo","t":"Pediu passaporte para o Brasil no fim de 1922. Casou em São Paulo em 1940 com Júlia da Conceição Moreira."},{"r":"Irmão","n":"Constantino","s":"D","b":"14/04/1906","p":"Póvoa"},{"r":"Irmão","n":"ou irmã (não sabemos qual)","s":"F","t":"Sobrinhos do Álvaro que a família conhece.","u":1,"kids":[{"r":"Filha","n":"🇧🇷 Lucília Fernandes","s":"F"},{"r":"Filha","n":"🇧🇷 Preciosa Eloy","s":"F"},{"r":"Filha","n":"Helena Lopes","s":"F"},{"r":"Filha","n":"🇿🇦 Isabel Gouveia","s":"F"},{"r":"Filho","n":"Carlos Fernandes","s":"F","kids":[{"r":"Filha","n":"Manuela Fernandes","s":"F"},{"r":"Filha","n":"Clara Fernandes","s":"F"}]}]}],b:"29/04/1909",d:"24/02/1979",p:"Póvoa (Vacariça); f. Mealhada",s:"D",anc:[
     P("Augusto Fernandes Júnior",{col:[{"r":"Irmão","n":"🇧🇷 João Fernandes Júnior","s":"H","t":"Provável irmão: os registos dão-lhes pais com os mesmos nomes. Negociante, casado com Emília de Jesus. Em 1910 pediu passaporte para São Paulo.","kids":[{"r":"Filho","n":"🇧🇷 Manoel Fernandes Júnior","s":"D","b":"06/09/1894","d":"14/05/1963","p":"Mealhada; f. Campinas","t":"Casou em 1914 em Cajobi com Palmyra de Jesus (árvore online: H). Filhos pelo índice do FamilySearch.","kids":[{"r":"Filha","n":"Ludovina","s":"D","b":"1915","d":"1990"},{"r":"Filho","n":"Maurício","s":"D","b":"1917","d":"1987"},{"r":"Filha","n":"Maria da Ascenção","s":"D","b":"1919","d":"1990"},{"r":"Filho","n":"Mário","s":"D","b":"1921","d":"2000"},{"r":"Filho","n":"Adhemar","s":"D","b":"1924","d":"1994"},{"r":"Filha","n":"Emília","s":"D","b":"1927","d":"2013"},{"r":"Filho","n":"Álvaro","s":"D","b":"1929","d":"2001"}]},{"r":"Filho","n":"António","s":"D","b":"c. 1896","t":"No passaporte de 1910, com 14 anos."},{"r":"Filha","n":"Thereza","s":"D","b":"24/09/1901","t":"Uma árvore online diz que morreu em 1906 (H)."},{"r":"Filha","n":"Maria da Conceição","s":"D","b":"10/05/1904","d":"15/12/1995","t":"Casou em 1930 com António Joaquim Dias Agante. O passaporte de 1910 fala de uma Maria de 9 anos: por esclarecer."},{"r":"Filho","n":"🇧🇷 João Fernandes Júnior (filho)","s":"D","b":"05/02/1906","d":"03/09/1981","p":"Travasso; f. Monte Verde Paulista","t":"Casou com Deolinda de Freitas e, em 1946, com Remédio Géa Martinez (árvore online: H). Filhos pelo índice do FamilySearch.","kids":[{"r":"Filho","n":"Armando","s":"D","b":"1929","d":"2018"},{"r":"Filho","n":"Osvaldo","s":"D","b":"1930","d":"2020"},{"r":"Filho","n":"António","s":"D","b":"1932","d":"2013"},{"r":"Filha","n":"Emília","s":"D","b":"1933","d":"2014"},{"r":"Filho","n":"Adalberto","s":"D","b":"1934","d":"2020"},{"r":"Filho","n":"Mauro","s":"D","b":"1936","d":"1936","x":1},{"r":"Filha","n":"Ivone","s":"D","b":"1942","d":"2024"},{"r":"Filha","n":"Nair","s":"D"},{"r":"Filha","n":"Aparecida Conceição","s":"H","t":"Por confirmar."}]}]}],cur:["Veio de fora: era natural de Carregal Cimeiro (Castanheira de Pêra). Era negociante."],p:"Carregal Cimeiro (Castanheira de Pêra)",j:"negociante",s:"D",anc:[
@@ -445,9 +448,10 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   kids.forEach(function(j){lay(g+1,j)});x.c=(LV[g+1][kids[0]].c+LV[g+1][kids[kids.length-1]].c)/2}
  lay(0,0);var W=Math.max(slot*SL,300);
  // primos na tua linha; os irmãos ficam lado a lado
- var me=LV[0][0].c,irm=sibsOn?(T.irm||[]):[],ix=irm.map(function(h,k){return me+SL*(k+1)}),nx=ix.length?ix[ix.length-1]:me,groups=[],byP=new Map();
+ var me=LV[0][0].c,irm=sibsOn?(T.irm||[]):[],ix=irm.map(function(h,k){return me+SL*(k+1)}),nx=ix.length?ix[ix.length-1]:me,span=CW,KW=100,KS=106,KC=68,KR=0,groups=[],byP=new Map();
  cz.forEach(function(p){var par=p.chain[p.chain.length-2]||p;if(!byP.has(par)){byP.set(par,[]);groups.push(byP.get(par))}byP.get(par).push(p)});
- groups.forEach(function(gr){gr.forEach(function(p){nx+=SL;p.x=nx;p.grp=gr})});
+ // quem tem filhos ocupa a largura deles
+ groups.forEach(function(gr){gr.forEach(function(p){p.f=(p.e.kids||[]).filter(function(k){return!k.u&&!k.x});var w=Math.max(CW,p.f.length*KS-(KS-KW));if(p.f.length)KR=LH+KC+20;nx+=Math.max(SL,(span+w)/2+8);span=w;p.x=nx;p.grp=gr})});
  W=Math.max(W,nx+PW/2+4);
  var vw=host.clientWidth,sl;
  if(typeof keep==='number')sl=keep;
@@ -466,7 +470,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   for(var h1=1;h1<=pc.dg+1;h1++)LV[h1].forEach(function(n){if(n.c!=null&&cc-PW/2<n.c+CW/2+8&&cc+PW/2>n.c-CW/2-8)cc=n.c+SL/2+CW});
   cc=Math.min(cc,W-PW/2-4);
   if(pc.dg+1>top0)couple.forEach(function(j,k){LV[pc.dg+1][j].c=couple.length>1?cc+(k-.5)*SL:cc})}
- var ms=E('div','wmeasure'),maxSH=[],tops=[0];
+ var ms=E('div','wmeasure'),maxSH=[],tops=[KR];
  function mkSib(o){if(!o.sibs)return null;var d=E('div','wsib');d.appendChild(E('h4',null,'Irmãos e familiares'));o.sibs.forEach(function(t){d.appendChild(E('div',null,t))});return d}
  host.appendChild(ms);
  for(var g0=0;g0<=top;g0++){maxSH[g0]=0;LV[g0].forEach(function(x){x.sh=0;x.sp=null;if(x.c==null||!sibsOn)return;x.sp=mkSib(x.o);if(!x.sp)return;ms.appendChild(x.sp);x.sh=x.sp.offsetHeight+8;if(x.sh>maxSH[g0])maxSH[g0]=x.sh})}
@@ -480,20 +484,28 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  function under(q){svg.insertBefore(q,svg.firstChild)}
  function liga(x1,y1,x2,y2,my){hot.push(path('M'+x1+' '+y1+'V'+my+'H'+x2+'V'+y2,'liga','#e08a00',3,1,pc.s==='H'))}
  function place(d,x,g){d.style.left=(x-CW/2)+'px';d.style.top=LH+'px';d.style.height=CH+'px'}
+ // linha dos filhos, por cima da tua
+ if(KR){var fr=E('div','wrow'),fl=E('div','gl');fr.style.top='0';fr.style.height=KR+'px';fl.appendChild(E('b',null,'Filhos'));fr.appendChild(fl);
+  cz.forEach(function(p){if(!p.f.length)return;var on=p===pc,n=p.f.length,xs=p.f.map(function(k,i){return p.x+(i-(n-1)/2)*KS}),kb=LH+KC,by=kb+10;
+   p.f.forEach(function(k,i){var s=worst(p.s,k.s||'D'),d=E('div','wk '+s+(pc?on?' on':' gr':''));d.dataset.k=p.k;d.style.left=(xs[i]-KW/2)+'px';d.style.top=LH+'px';d.style.width=KW+'px';d.style.height=KC+'px';
+    d.appendChild(E('div','n',k.n));var t=E('div','m',k.r);t.appendChild(cmark(s));d.appendChild(t);fr.appendChild(d)});
+   var q=path(xs.map(function(x){return'M'+x+' '+kb+'V'+by}).join('')+'M'+xs[0]+' '+by+'H'+xs[n-1]+'M'+p.x+' '+by+'V'+(KR+LH),'filhos',on?'#e08a00':'#9a948a',on?3:1.5,pc&&!on?.4:1);if(on)hot.push(q);else under(q)});
+  el.appendChild(fr)}
  for(var g=0;g<=top;g++){(function(g){var row=E('div','wrow');row.style.top=tops[g]+'px';row.style.height=(RH+maxSH[g])+'px';var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª'));if(!g)gl.appendChild(E('span',null,yrs(g+1)+' · '+((irm.length||cz.length)?['tu'].concat(irm.map(function(h){return h.r.toLowerCase()}),cz.length?[plural(cz.length,'primo','primos')]:[]).join(', ').replace(/, ([^,]*)$/,' e $1'):plural(LV[g].length,'pessoa','pessoas'))));row.appendChild(gl);
+  // o título da tua linha não passa por cima das ligações aos filhos
+  if(!g&&KR){var lim=E('div','glim');lim.style.width=(cz.filter(function(p){return p.f.length})[0].x-8)+'px';row.replaceChild(lim,gl);lim.appendChild(gl)}
   if(g===0){irm.forEach(function(h,k){var d=E('div','wc irm '+h.s+(pc?' gr':''));place(d,ix[k]);d.appendChild(E('div','n',h.n));var t=E('div','m',h.r);t.appendChild(cmark(h.s));d.appendChild(t);row.appendChild(d)});
    cz.forEach(function(p){var on=p===pc,b=E('button','wc cz '+p.s+(on?' on':''));b.type='button';place(b,p.x);b.dataset.k=p.k;b.setAttribute('aria-pressed',on);b.appendChild(E('div','n',p.e.n));var t=E('div','m','Primo/a '+p.dg+'.º grau');t.appendChild(cmark(p.s));b.appendChild(t);
-    var fl=(p.e.kids||[]).filter(function(k){return!k.u&&!k.x}).map(function(k){return k.n.replace(/^[^A-Za-zÀ-ÿ]+/,'').split(' ')[0]});if(fl.length){var fd=E('div','m fl',(fl.length>1?'Filhos: ':(p.e.kids[0].r==='Filha'?'Filha: ':'Filho: '))+(fl.length>1?fl.slice(0,-1).join(', ')+' e ':'')+fl[fl.length-1]);fd.dataset.n=fl.length;b.appendChild(fd)}
     b.onclick=function(){psel=on?null:p.k;var y=scrollY;wrender(outer.scrollLeft);scrollTo(scrollX,y)};row.appendChild(b)});
    // irmãos ligados entre si
-   var by=LH+CH+12;
-   if(ix.length)under(path('M'+me+' '+(LH+CH)+'V'+by+'H'+ix[ix.length-1]+'V'+(LH+CH)+ix.slice(0,-1).map(function(x){return'M'+x+' '+by+'V'+(LH+CH)}).join(''),'irmaos',pc?'#9a948a':'#e08a00',pc?1.5:3,pc?.5:1));
-   groups.forEach(function(gr){if(gr.length<2)return;var on=pc&&gr===pc.grp,q=path(gr.map(function(p){return'M'+p.x+' '+(LH+CH)+'V'+by}).join('')+'M'+gr[0].x+' '+by+'H'+gr[gr.length-1].x,'irmaos',on?'#e08a00':'#9a948a',3,1);if(on)hot.push(q);else under(q)})}
+   var y1c=tops[0]+LH+CH,by=y1c+12;
+   if(ix.length)under(path('M'+me+' '+y1c+'V'+by+'H'+ix[ix.length-1]+'V'+y1c+ix.slice(0,-1).map(function(x){return'M'+x+' '+by+'V'+y1c}).join(''),'irmaos',pc?'#9a948a':'#e08a00',pc?1.5:3,pc?.5:1));
+   groups.forEach(function(gr){if(gr.length<2)return;var on=pc&&gr===pc.grp,q=path(gr.map(function(p){return'M'+p.x+' '+y1c+'V'+by}).join('')+'M'+gr[0].x+' '+by+'H'+gr[gr.length-1].x,'irmaos',on?'#e08a00':'#9a948a',3,1);if(on)hot.push(q);else under(q)})}
   else if(pc&&g<=pc.dg){var e=pc.chain[pc.dg-g],kid=pc.chain[pc.dg-g+1],s=e.s||'H',d=E('div','wc cz ch '+s);place(d,cc);
    d.appendChild(E('div','n',e.n||'Nome por saber'));var t2=E('div','m',g===pc.dg?(e.r||'Irmão/ã')+' de '+curto(pc.anc.n):'Pai ou mãe de '+curto(kid.n||'(nome por saber)'));t2.appendChild(cmark(s));d.appendChild(t2);
    row.appendChild(d); // só o pai ou mãe que liga à família em comum
    // do filho para o pai ou mãe seguinte
-   var x0=g===1?pc.grp.reduce(function(a,p){return a+p.x},0)/pc.grp.length:cc,y0=g===1?LH+CH+12:tops[g-1]+LH+CH,my=tops[g]+10;
+   var x0=g===1?pc.grp.reduce(function(a,p){return a+p.x},0)/pc.grp.length:cc,y0=g===1?tops[0]+LH+CH+12:tops[g-1]+LH+CH,my=tops[g]+10;
    liga(x0,y0,cc,tops[g]+LH,my)}
   LV[g].forEach(function(x,i){if(x.c==null)return;var o=x.o,sel=wsel[g]===i&&g<=last,kid=g>0&&x.p===wsel[g-1]&&g-1<=last;
    var com=pc&&g===pc.dg+1&&x.p===ax;
@@ -505,7 +517,6 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
      liga(x1,y1,x2,y2,tops[g]+10);liga(cc,tops[g-1]+LH+CH,x2,y2,tops[g]+10)}
     else{var q=path('M'+x1+' '+y1+'V'+(y1+12)+'H'+x2+'V'+y2,'tree',hi?'#e08a00':'#9a948a',hi?3:1.2,hi?1:.45);if(hi)svg.appendChild(q);else under(q)}}});
   el.appendChild(row)})(g)}
- el.querySelectorAll('.wc .fl').forEach(function(f){var c=f.parentNode;if(c.scrollHeight>c.clientHeight)f.textContent=plural(+f.dataset.n,'filho','filhos')});
  hot.forEach(function(q){svg.appendChild(q)});
  ms.remove();
  if(pc){var pb=E('div','box'),nm=couple.map(function(j){return LV[pc.dg+1][j].o.n});pb.appendChild(E('h3',null,pc.e.n));var pm=E('div','note','Primo/a '+pc.dg+'.º grau');pm.appendChild(cmark(pc.s));pb.appendChild(pm);
