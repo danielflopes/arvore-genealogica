@@ -2302,6 +2302,7 @@
 1 FAMC @F84@
 1 FAMS @F91@
 1 FAMS @F92@
+1 FAMS @F93@
 0 @I201@ INDI
 1 NAME Gracinda Augusta /Marques/
 2 GIVN Gracinda Augusta
@@ -2706,6 +2707,21 @@
 2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:4YMT-PRT2
 1 FAMC @F91@
+0 @I235@ INDI
+1 NAME Nair
+2 GIVN Nair
+1 SEX F
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMC @F91@
+0 @I236@ INDI
+1 NAME Aparecida Conceição
+2 GIVN Aparecida Conceição
+1 SEX F
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: hipótese.
+2 CONT Filha do João, por confirmar.
+1 FAMC @F93@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -3175,9 +3191,13 @@
 1 CHIL @I232@
 1 CHIL @I233@
 1 CHIL @I234@
+1 CHIL @I235@
 0 @F92@ FAM
 1 HUSB @I200@
 1 WIFE @I220@
 1 MARR
 2 DATE 1946
+0 @F93@ FAM
+1 HUSB @I200@
+1 CHIL @I236@
 0 TRLR
