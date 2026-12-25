@@ -107,6 +107,7 @@ h1{font-size:24px;margin:0 0 4px}
 .wc.cz{opacity:1;background:var(--col-bg);border:2px dashed var(--col-bd)}
 .wc.cz.H{border:2px dotted var(--unk-bd)}
 .wc.ch{cursor:default;box-sizing:border-box}
+.wc.irm{opacity:1;background:var(--col-bg);border-color:var(--col-bd);cursor:default;box-sizing:border-box}
 .wc.cz.on,.wc.anc{opacity:1;border:4px solid var(--foc);box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .wc.cz .n,.wc.cz .m{padding:0}
 .plist .ver{width:auto;min-height:40px;margin-top:4px}
@@ -252,7 +253,7 @@ b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(p.text
 <script>
 // d: documento, f: família, h: hipótese
 var P = (n,o)=>Object.assign({n:n},o||{});
-var T = P("Daniel Lopes",{root:1,anc:[
+var T = P("Daniel Lopes",{root:1,irm:[{r:"Irmã",n:"Catarina Isabel Fernandes Lopes",s:"F"}],anc:[
  P("Ilídio Ferreira Lopes",{col:[{"r":"Irmão","n":"Carlos Lopes","s":"F","kids":[{"r":"Filha","n":"Gisela Filipa Lopes","s":"F"},{"r":"Filha","n":"Sara Lopes","s":"F"}]},{"r":"Irmão","n":"Luís Lopes","s":"F"},{"r":"Irmã","n":"Cristina Lopes","s":"F","kids":[{"r":"Filho","n":"Romão Vaz","s":"F"}]}],b:"1954",s:"F",anc:[
   P("Vítor Lopes Vieira",{col:[{"r":"Irmão","n":"Armando Vieira","s":"D","b":"26/12/1907","p":"Vacariça","t":"Casou 24/05/1933 com Aurora de Jesus Vieira."},{"r":"Irmã","n":"Martinha Vieira Campar","s":"F"}],cur:["Nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos."],b:"24/08/1928",d:"c. 2010",p:"Vacariça",s:"F",anc:[
    P("Luís Vieira das Neves",{col:[{"r":"Irmão","n":"Manuel","s":"D","b":"12/06/1873","d":"07/07/1875","x":1},{"r":"Irmã","n":"Thereza Vieira","s":"D","b":"12/08/1876","t":"Casou 04/04/1894 com Manuel Semedo."},{"r":"Irmão","n":"Serafim","s":"D","b":"26/10/1878"},{"r":"Irmã","n":"Maria","s":"D","b":"15/11/1881"},{"r":"Irmão","n":"Manuel Vieira das Neves","s":"D","b":"c. 1890","t":"Casou 11/01/1911 com Joaquina Ferreira Pinheiro."}],cur:["Casou com a Ana Lopes, que era sua parente. Foi preciso uma dispensa da Igreja. Ele tinha 21 anos."],b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",anc:[
@@ -390,7 +391,7 @@ function render(){var el=document.getElementById('fv');el.innerHTML='';var cur=p
  var g2=E('div','gl');g2.appendChild(E('b',null,g+'ª geração'));g2.appendChild(E('span',null,yrs(g)));el.appendChild(g2);
  el.appendChild(card(cur,1,0));
  if(cur.cur){var bx=E('div','box');bx.appendChild(E('h3',null,'💡 Curiosidades'));var ul=E('ul');cur.cur.forEach(function(t){ul.appendChild(E('li',null,t))});bx.appendChild(ul);el.appendChild(bx)}
- if(cur.sibs||cur.col){var b2=E('div','box sibsbox');b2.appendChild(E('h3',null,'Irmãos e familiares'));(cur.sibs||[]).forEach(function(t){b2.appendChild(E('div','sb',t))});(cur.col||[]).forEach(function(c){var d=E('div','sb');d.appendChild(cnode(c,0,g-1,0));b2.appendChild(d)});el.appendChild(b2)}
+ if(cur.irm||cur.sibs||cur.col){var b2=E('div','box sibsbox');b2.appendChild(E('h3',null,'Irmãos e familiares'));(cur.irm||[]).forEach(function(h){var d=E('div','sb');d.appendChild(E('i',null,h.r+' '));d.appendChild(document.createTextNode(h.n));d.appendChild(cmark(h.s));b2.appendChild(d)});(cur.sibs||[]).forEach(function(t){b2.appendChild(E('div','sb',t))});(cur.col||[]).forEach(function(c){var d=E('div','sb');d.appendChild(cnode(c,0,g-1,0));b2.appendChild(d)});el.appendChild(b2)}
  if(path.length>1){var bk=E('button','back','↓ Voltar a '+path[path.length-2].n);bk.type='button';bk.onclick=function(){path.pop();render()};el.appendChild(bk)}}
 document.getElementById('tgs').onchange=function(){document.body.classList.toggle('hide-sibs',!this.checked);if(document.getElementById('w').classList.contains('on'))wrender()};
 // leque
@@ -476,19 +477,20 @@ function wrender(){var host=document.getElementById('ws');host.innerHTML='';var 
  for(var g1=0;g1<=top;g1++)tops[g1+1]=tops[g1]+RH+maxSH[g1];
  var TH=tops[top+1];
  // primos na tua linha e, para o escolhido, os ascendentes dele até ao casal em comum
- var me=LV[0][0].c,chips=[],couple=[],mine=[],ax=-1,mid=0;
+ var me=LV[0][0].c,irm=sibsOn?(T.irm||[]):[],ix=irm.map(function(h,k){return me+SL*(k+1)}),chips=[],couple=[],mine=[],ax=-1,mid=0;
  // casa livre mais perto de v, sem tocar nos cartões em occ
  function livre(v,occ){var best=null;[v].concat(occ.map(function(c){return c-SL}),occ.map(function(c){return c+SL})).forEach(function(u){if(u>=CW/2&&occ.every(function(c){return Math.abs(c-u)>=SL-.5})&&(best===null||Math.abs(u-v)<Math.abs(best-v)))best=u});return best}
  if(pc){ax=LV[pc.dg].findIndex(function(n){return n.o===pc.anc});mine=wchain(pc.dg,ax);
   LV[pc.dg+1].forEach(function(n,j){if(n.p===ax)couple.push(j)});
   mid=couple.length?couple.reduce(function(a,j){return a+LV[pc.dg+1][j].c},0)/couple.length:LV[pc.dg][ax].c;
-  for(var h=0;h<=pc.dg;h++){chips[h]=livre(mid,h?LV[h].filter(function(n){return n.c!=null}).map(function(n){return n.c}):[me]);W=Math.max(W,chips[h]+CW/2+4)}}
- // primos ao teu lado, por proximidade; o escolhido fica junto aos ascendentes dele
- var usadas=pc?[me,chips[0]]:[me],nx=me;cz.forEach(function(p){if(p===pc){p.x=chips[0];return}do nx+=SL;while(usadas.some(function(c){return Math.abs(c-nx)<SL-.5}));p.x=nx;W=Math.max(W,p.x+CW/2+4)});
+  for(var h=0;h<=pc.dg;h++){chips[h]=livre(mid,h?LV[h].filter(function(n){return n.c!=null}).map(function(n){return n.c}):[me].concat(ix));W=Math.max(W,chips[h]+CW/2+4)}}
+ // irmã(o)s logo ao teu lado, depois os primos por proximidade; o escolhido fica junto aos ascendentes dele
+ var usadas=[me].concat(ix,pc?[chips[0]]:[]),nx=me;ix.forEach(function(x){W=Math.max(W,x+CW/2+4)});cz.forEach(function(p){if(p===pc){p.x=chips[0];return}do nx+=SL;while(usadas.some(function(c){return Math.abs(c-nx)<SL-.5}));p.x=nx;W=Math.max(W,p.x+CW/2+4)});
  el.style.width=W+'px';el.style.height=TH+'px';
  var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width',W);svg.setAttribute('height',TH);el.appendChild(svg);
  function inTree(g,i){return g===0||(g<=top&&inTree(g-1,LV[g][i].p))}
- for(var g=0;g<=top;g++){(function(g){var row=E('div','wrow');row.style.top=tops[g]+'px';row.style.height=(RH+maxSH[g])+'px';var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª'));gl.appendChild(E('span',null,yrs(g+1)+' · '+(g===0&&cz.length?'tu e '+plural(cz.length,'primo','primos'):plural(LV[g].length,'pessoa','pessoas'))));row.appendChild(gl);
+ for(var g=0;g<=top;g++){(function(g){var row=E('div','wrow');row.style.top=tops[g]+'px';row.style.height=(RH+maxSH[g])+'px';var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª'));gl.appendChild(E('span',null,yrs(g+1)+' · '+(g===0&&(irm.length||cz.length)?['tu'].concat(irm.map(function(h){return h.r.toLowerCase()}),cz.length?[plural(cz.length,'primo','primos')]:[]).join(', ').replace(/, ([^,]*)$/,' e $1'):plural(LV[g].length,'pessoa','pessoas'))));row.appendChild(gl);
+  if(g===0)irm.forEach(function(h,k){var d=E('div','wc irm '+h.s);d.style.left=(ix[k]-CW/2)+'px';d.style.top=LH+'px';d.style.height=CH+'px';d.appendChild(E('div','n',h.n));var t=E('div','m',h.r);t.appendChild(cmark(h.s));d.appendChild(t);row.appendChild(d)});
   if(g===0)cz.forEach(function(p){var on=p===pc,b=E('button','wc cz '+p.s+(on?' on':''));b.type='button';b.style.left=(p.x-CW/2)+'px';b.style.top=LH+'px';b.style.height=CH+'px';b.dataset.k=p.k;b.setAttribute('aria-pressed',on);b.appendChild(E('div','n',p.e.n));var t=E('div','m','Primo/a '+p.dg+'.º grau');t.appendChild(cmark(p.s));b.appendChild(t);
    b.onclick=function(){psel=on?null:p.k;wsel=[0];var y=scrollY,l=outer.scrollLeft;wrender();if(!psel)document.querySelector('#ws .wouter').scrollLeft=l;scrollTo(scrollX,y)};row.appendChild(b)});
   else if(pc&&g<=pc.dg){var e=pc.chain[pc.dg-g],unk=!e.n,up=g===pc.dg?pc.anc:pc.chain[pc.dg-g-1],d=E('div','wc cz ch '+e.s);d.style.left=(chips[g]-CW/2)+'px';d.style.top=LH+'px';d.style.height=CH+'px';d.appendChild(E('div','n',unk?'Por saber':e.n));var t2=E('div','m',(e.r||'Familiar')+' de '+(up.n?curto(up.n):'(por saber)'));t2.appendChild(cmark(e.s||'H'));d.appendChild(t2);row.appendChild(d)}
@@ -498,7 +500,8 @@ function wrender(){var host=document.getElementById('ws');host.innerHTML='';var 
    var m=[o.b&&('n. '+o.b),o.d&&('f. '+o.d)].filter(Boolean).join(' · ');if(m)b.appendChild(E('div','m',m));if(o.p)b.appendChild(E('div','m','📍 '+o.p));
    if(!o.unk)b.onclick=function(){psel=null;wsel=wchain(g,i);wrender()};row.appendChild(b);if(x.sp){x.sp.style.left=(x.c-CW/2)+'px';x.sp.style.top=(LH+CH+6)+'px';row.appendChild(x.sp)}
    if(g>0){var par=LV[g-1][x.p],hi=pc?onme:sel||kid,x1=par.c,y1=tops[g-1]+LH+CH+par.sh,x2=x.c,y2=tops[g]+LH,my=y1+12,p=document.createElementNS('http://www.w3.org/2000/svg','path');
-    p.setAttribute('d','M'+x1+' '+y1+'V'+my+'H'+x2+'V'+y2);p.setAttribute('fill','none');p.setAttribute('stroke',hi?'#e08a00':'#9a948a');p.setAttribute('stroke-width',hi?3:1.2);p.setAttribute('opacity',hi?1:.45);if(hi)svg.appendChild(p);else svg.insertBefore(p,svg.firstChild)}});
+    p.setAttribute('d','M'+x1+' '+y1+'V'+my+'H'+x2+'V'+y2);p.setAttribute('fill','none');p.setAttribute('stroke',hi?'#e08a00':'#9a948a');p.setAttribute('stroke-width',hi?3:1.2);p.setAttribute('opacity',hi?1:.45);if(hi)svg.appendChild(p);else svg.insertBefore(p,svg.firstChild)}
+   if(g===1)ix.forEach(function(sx){var q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('class','irm');q.setAttribute('d','M'+sx+' '+(LH+CH)+'V'+(LH+CH+12)+'H'+x.c+'V'+(tops[1]+LH));q.setAttribute('fill','none');q.setAttribute('stroke',pc?'#9a948a':'#e08a00');q.setAttribute('stroke-width',pc?1.2:3);q.setAttribute('opacity',pc?.45:1);svg.insertBefore(q,svg.firstChild)})});
   el.appendChild(row)})(g)}
  ms.remove();
  if(pc){for(var h2=0;h2<=pc.dg;h2++){var x1=chips[h2],y1=tops[h2]+LH+CH,my=tops[h2+1]-5,ends=h2<pc.dg?[chips[h2+1]]:couple.map(function(j){return LV[pc.dg+1][j].c});
@@ -509,10 +512,13 @@ function wrender(){var host=document.getElementById('ws');host.innerHTML='';var 
  var m=[cur.b&&('n. '+cur.b),cur.d&&('f. '+cur.d),cur.p].filter(Boolean).join(' · ');if(m)bx.appendChild(E('div','note',m));
  if(cur.cur){var ul=E('ul');cur.cur.forEach(function(t){ul.appendChild(E('li',null,'💡 '+t))});bx.appendChild(ul)}
  var ob=E('button','back','Abrir na vista de perto');ob.type='button';ob.onclick=function(){var pp=[];for(var k=last;k>=0;k--){pp[k]=LV[k][wsel[k]].o}go(pp)};bx.appendChild(ob);host.appendChild(bx);
- var sx=LV[last][wsel[last]].c;
+ var sx=LV[last][wsel[last]].c;if(!last&&ix.length)sx=(sx+ix[ix.length-1])/2;
  if(!pc){outer.scrollLeft=Math.max(0,sx-outer.clientWidth/2);return}
  // encolhe um pouco para caber a ligação toda no ecrã
- var xs=chips.concat(couple.map(function(j){return LV[pc.dg+1][j].c})),lo=Math.min.apply(null,xs)-CW/2-4,hix=Math.max.apply(null,xs)+CW/2+4,vw=outer.clientWidth,z=Math.max(.55,Math.min(1,vw/(hix-lo)));
+ var xs=chips.concat(couple.map(function(j){return LV[pc.dg+1][j].c})),lo=Math.min.apply(null,xs)-CW/2-4,hix=Math.max.apply(null,xs)+CW/2+4,vw=outer.clientWidth;
+ // se couber, mostra também tu e a tua irmã
+ if(ix.length){var l2=Math.min(lo,me-CW/2-4),h2x=Math.max(hix,ix[ix.length-1]+CW/2+4);if((h2x-l2)*.55<=vw){lo=l2;hix=h2x}}
+ var z=Math.max(.55,Math.min(1,vw/(hix-lo)));
  el.style.zoom=z;outer.scrollLeft=Math.max(0,(hix-lo)*z<=vw?(lo+hix)/2*z-vw/2:pc.x*z+CW*z/2+4-vw);
  var on=el.querySelector('.wc.on'),r=on.getBoundingClientRect();if(r.top<60||r.top>innerHeight/2)scrollBy(0,r.top-110)}
 document.querySelector('[data-v=w]').addEventListener('click',function(){setTimeout(wrender,30)});
