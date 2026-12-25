@@ -243,7 +243,7 @@ b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(p.text
 <script>
 // d: documento, f: família, h: hipótese
 var P = (n,o)=>Object.assign({n:n},o||{});
-var T = P("Daniel Lopes",{root:1,irm:[{r:"Irmã",n:"Catarina Isabel Fernandes Lopes",s:"F"}],anc:[
+var T = P("Daniel Lopes",{root:1,irm:[{r:"Irmã",n:"Catarina Isabel Fernandes Lopes",s:"F",kids:[{r:"Filho",n:"Xavier Lopes de Almeida",s:"F"},{r:"Filha",n:"Tatiana Lopes de Almeida",s:"F"}]}],anc:[
  P("Ilídio Ferreira Lopes",{col:[{"r":"Irmão","n":"Carlos Lopes","s":"F","kids":[{"r":"Filha","n":"Gisela Filipa Lopes","s":"F","kids":[{"r":"Filho","n":"Luís","s":"F"},{"r":"Filha","n":"Ana","s":"F"}]},{"r":"Filha","n":"Sara Lopes","s":"F","kids":[{"r":"Filho","n":"Diniz","s":"F"}]}]},{"r":"Irmão","n":"Luís Lopes","s":"F"},{"r":"Irmã","n":"Cristina Lopes","s":"F","kids":[{"r":"Filho","n":"Romão Vaz","s":"F","kids":[{"r":"Filho","n":"Diniz","s":"F"},{"r":"Filho/a","n":"Filho/a (nome por saber)","s":"F"}]}]}],b:"1954",s:"F",anc:[
   P("Vítor Lopes Vieira",{col:[{"r":"Irmão","n":"Armando Vieira","s":"D","b":"26/12/1907","p":"Vacariça","t":"Casou 24/05/1933 com Aurora de Jesus Vieira."},{"r":"Irmã","n":"Martinha Vieira Campar","s":"F"}],cur:["Nasceu quando a mãe tinha 39 anos e os pais estavam casados há 22 anos."],b:"24/08/1928",d:"c. 2010",p:"Vacariça",s:"F",anc:[
    P("Luís Vieira das Neves",{col:[{"r":"Irmão","n":"Manuel","s":"D","b":"12/06/1873","d":"07/07/1875","x":1},{"r":"Irmã","n":"Thereza Vieira","s":"D","b":"12/08/1876","t":"Casou 04/04/1894 com Manuel Semedo."},{"r":"Irmão","n":"Serafim","s":"D","b":"26/10/1878"},{"r":"Irmã","n":"Maria","s":"D","b":"15/11/1881"},{"r":"Irmão","n":"Manuel Vieira das Neves","s":"D","b":"c. 1890","t":"Casou 11/01/1911 com Joaquina Ferreira Pinheiro."}],cur:["Casou com a Ana Lopes, que era sua parente. Foi preciso uma dispensa da Igreja. Ele tinha 21 anos."],b:"04/08/1884",d:"07/11/1964",p:"Vacariça",j:"lavrador",s:"D",anc:[
@@ -449,6 +449,9 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  lay(0,0);var W=Math.max(slot*SL,300);
  // primos na tua linha; os irmãos ficam lado a lado
  var me=LV[0][0].c,irm=sibsOn?(T.irm||[]):[],ix=irm.map(function(h,k){return me+SL*(k+1)}),nx=ix.length?ix[ix.length-1]:me,span=CW,KW=100,KS=106,KC=68,KR=0,groups=[],byP=new Map();
+ // os sobrinhos (filhos dos irmãos) também vão para a linha dos filhos, sem contar como primos
+ var sob=irm.map(function(h,k){return{x:ix[k],s:h.s,f:h.kids||[]}});
+ sob.forEach(function(p){if(!p.f.length)return;span=Math.max(CW,p.f.length*KS-(KS-KW));KR=LH+KC+20});
  cz.forEach(function(p){var par=p.chain[p.chain.length-2]||p;if(!byP.has(par)){byP.set(par,[]);groups.push(byP.get(par))}byP.get(par).push(p)});
  // quem tem filhos ocupa a largura deles
  groups.forEach(function(gr){gr.forEach(function(p){p.f=(p.e.kids||[]).filter(function(k){return!k.u&&!k.x});var w=Math.max(CW,p.f.length*KS-(KS-KW));if(p.f.length)KR=LH+KC+20;nx+=Math.max(SL,(span+w)/2+8);span=w;p.x=nx;p.grp=gr})});
@@ -486,14 +489,15 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  function place(d,x,g){d.style.left=(x-CW/2)+'px';d.style.top=LH+'px';d.style.height=CH+'px'}
  // linha dos filhos, por cima da tua
  if(KR){var fr=E('div','wrow'),fl=E('div','gl');fr.style.top='0';fr.style.height=KR+'px';fl.appendChild(E('b',null,'Filhos'));fr.appendChild(fl);
-  cz.forEach(function(p){if(!p.f.length)return;var on=p===pc,n=p.f.length,xs=p.f.map(function(k,i){return p.x+(i-(n-1)/2)*KS}),kb=LH+KC,by=kb+10;
-   p.f.forEach(function(k,i){var s=worst(p.s,k.s||'D'),d=E('div','wk '+s+(pc?on?' on':' gr':''));d.dataset.k=p.k;d.style.left=(xs[i]-KW/2)+'px';d.style.top=LH+'px';d.style.width=KW+'px';d.style.height=KC+'px';
+  var pais=sob.concat(cz).filter(function(p){return p.f.length});
+  pais.forEach(function(p){var on=p===pc,n=p.f.length,xs=p.f.map(function(k,i){return p.x+(i-(n-1)/2)*KS}),kb=LH+KC,by=kb+10;
+   p.f.forEach(function(k,i){var s=worst(p.s,k.s||'D'),d=E('div','wk '+s+(pc?on?' on':' gr':''));if(p.k!=null)d.dataset.k=p.k;d.style.left=(xs[i]-KW/2)+'px';d.style.top=LH+'px';d.style.width=KW+'px';d.style.height=KC+'px';
     d.appendChild(E('div','n',k.n));var t=E('div','m',k.r);t.appendChild(cmark(s));d.appendChild(t);fr.appendChild(d)});
    var q=path(xs.map(function(x){return'M'+x+' '+kb+'V'+by}).join('')+'M'+xs[0]+' '+by+'H'+xs[n-1]+'M'+p.x+' '+by+'V'+(KR+LH),'filhos',on?'#e08a00':'#9a948a',on?3:1.5,pc&&!on?.4:1);if(on)hot.push(q);else under(q)});
   el.appendChild(fr)}
  for(var g=0;g<=top;g++){(function(g){var row=E('div','wrow');row.style.top=tops[g]+'px';row.style.height=(RH+maxSH[g])+'px';var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª'));if(!g)gl.appendChild(E('span',null,yrs(g+1)+' · '+((irm.length||cz.length)?['tu'].concat(irm.map(function(h){return h.r.toLowerCase()}),cz.length?[plural(cz.length,'primo','primos')]:[]).join(', ').replace(/, ([^,]*)$/,' e $1'):plural(LV[g].length,'pessoa','pessoas'))));row.appendChild(gl);
   // o título da tua linha não passa por cima das ligações aos filhos
-  if(!g&&KR){var lim=E('div','glim');lim.style.width=(cz.filter(function(p){return p.f.length})[0].x-8)+'px';row.replaceChild(lim,gl);lim.appendChild(gl)}
+  if(!g&&KR){var lim=E('div','glim');lim.style.width=(sob.concat(cz).filter(function(p){return p.f.length})[0].x-8)+'px';row.replaceChild(lim,gl);lim.appendChild(gl)}
   if(g===0){irm.forEach(function(h,k){var d=E('div','wc irm '+h.s+(pc?' gr':''));place(d,ix[k]);d.appendChild(E('div','n',h.n));var t=E('div','m',h.r);t.appendChild(cmark(h.s));d.appendChild(t);row.appendChild(d)});
    cz.forEach(function(p){var on=p===pc,b=E('button','wc cz '+p.s+(on?' on':''));b.type='button';place(b,p.x);b.dataset.k=p.k;b.setAttribute('aria-pressed',on);b.appendChild(E('div','n',p.e.n));var t=E('div','m','Primo/a '+p.dg+'.º grau');t.appendChild(cmark(p.s));b.appendChild(t);
     b.onclick=function(){psel=on?null:p.k;var y=scrollY;wrender(outer.scrollLeft);scrollTo(scrollX,y)};row.appendChild(b)});
