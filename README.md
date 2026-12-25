@@ -134,6 +134,7 @@ COMEÇA por dizer que freguesias e livros vais ver, e por que ordem. Depois avan
 - Os dados estão em `var T`. Lê a tabela de campos acima e mantém o mesmo formato.
 - Cada facto novo leva a certeza em `s`: `"D"`, `"F"` ou `"H"`. Não inventes nada.
 - Uma terra nova precisa de coordenadas em `var COORD`, para aparecer no mapa.
+- Onde vive um primo: campo `onde` na pessoa (só terra ou região, nunca moradas). Uma terra nova também vai para `var LUGARES`.
 - Não publiques dados novos de pessoas vivas sem autorização. Não apagues pessoas nem factos sem pedirem.
 - Antes de publicar, abre a página num ecrã de telemóvel (375px) e confirma que não há erros na consola.
 - Escreve em português simples.
