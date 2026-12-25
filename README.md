@@ -56,6 +56,7 @@ Não precisa de instalar nada. Para testar, abre o `index.html` no browser.
 | `j` | profissão |
 | `s` | certeza: `"D"`, `"F"` (família) ou `"H"` |
 | `sibs` | irmãos e outros familiares (lista de texto) |
+| `col` | irmãos da pessoa e os descendentes deles: `{r:"Irmão", n:"Nome", b:"data", d:"data", p:"terra", t:"nota", s:"D", kids:[filhos]}`. O grau de primo é calculado pela geração. `x:1` = morreu em criança; `u:1` = não se sabe qual dos irmãos é. De pessoas vivas, só nome e parentesco. |
 | `cur` | curiosidades (lista de texto) |
 | `anc` | os pais (lista com duas pessoas) |
 | `unk: 1` | por descobrir |
