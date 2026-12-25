@@ -22,8 +22,6 @@ h1{font-size:24px;margin:0 0 4px}
 .sw.d{background:var(--dir-bg);border-color:var(--dir-bd)}
 .sw.c{background:var(--col-bg);border-color:var(--col-bd);border-style:dashed}
 .sw.u{background:var(--card);border-color:var(--unk-bd);border-style:dotted}
-.tg{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer;color:var(--fg);font-weight:600}
-.tg input{width:22px;height:22px;margin:0}
 .tabs{display:flex;gap:6px;padding:0 14px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
 .tabs button{flex:1;min-height:46px;padding:0 4px;font:inherit;font-size:15px;font-weight:700;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
 .tabs button.on{background:var(--dir-bd);color:var(--bg)}
@@ -33,7 +31,6 @@ h1{font-size:24px;margin:0 0 4px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
 .box h3{margin:0 0 6px;font-size:15px}.box li{margin:0 0 8px;font-size:15px}.box ul{margin:0;padding-left:22px}
 .sb{background:var(--col-bg);border:1px dashed var(--col-bd);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:14px}
-.hide-sibs .sibsbox{display:none}
 .back{margin-top:12px;width:100%;min-height:46px;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
 .fan{width:100%;height:auto;display:block}.fan path{stroke:var(--bg);stroke-width:.4;cursor:pointer}
 .note{font-size:13.5px;color:var(--muted);margin:8px 0}
@@ -124,7 +121,6 @@ h1{font-size:24px;margin:0 0 4px}
 <span>D = visto em documento · Fam = dito pela família · H = hipótese</span>
 </div>
 </details>
-<label class="tg"><input type="checkbox" id="tgs" checked> Mostrar irmãos e familiares</label>
 </div>
 <div id="dgm"></div>
 <nav class="tabs"><button type="button" class="on" data-v="w">Árvore</button><button type="button" data-v="pr">Primos</button><button type="button" data-v="l">Leque</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button></nav>
@@ -342,7 +338,7 @@ function cousins(){var out=[],seen={},byG={};
  for(var dg=1;dg<=maxDeg;dg++)(byG[dg+1]||[]).forEach(function(o){cprimos(o,dg).forEach(function(p){var k=p.e.n+'|'+(p.e.b||'');if(!seen[k]){seen[k]=1;p.anc=o;p.dg=dg;p.k=k;out.push(p)}})});
  return out}
 var psel=null; // primo escolhido na Vista ampla
-function verPrimo(k){var t=document.getElementById('tgs');t.checked=true;document.body.classList.remove('hide-sibs');psel=k;wsel=[0];show('w');wrender()}
+function verPrimo(k){psel=k;wsel=[0];show('w');wrender()}
 function curto(n){var w=n.replace(/\(.*?\)|,.*$|"/g,'').trim().split(/\s+/);return w.length>3?w[0]+' '+w[w.length-1]:w.join(' ')}
 function cmark(s){return E('span','cm '+s,MARK[s])}
 function cnode(e,d,dg){var w=E('div','ce'),h=E('div',d===dg&&!e.u&&!e.x?'me':null);
@@ -363,7 +359,6 @@ function primos(){var el=document.getElementById('plistp'),cz=cousins();el.inner
 function go(p){var i=0;for(var k=1;k<p.length;k++){var pi=i;i=LV[k].findIndex(function(n){return n.p===pi&&n.o===p[k]})}
  psel=null;wsel=wchain(p.length-1,i);show('w');wrender();
  var c=[].slice.call(document.querySelectorAll('#ws .wc.sel')).pop();if(c)scrollTo(0,c.getBoundingClientRect().top+scrollY-innerHeight/3)}
-document.getElementById('tgs').onchange=function(){document.body.classList.toggle('hide-sibs',!this.checked);if(document.getElementById('w').classList.contains('on'))wrender()};
 // leque
 var NS='http://www.w3.org/2000/svg',R0=30,RW=25;
 function col(o){return o.unk?'#d6d0c4':o.s=='H'?'#e0bd4a':o.s=='F'?'#7fb7ad':'#0f7b6c'}
@@ -439,7 +434,7 @@ function info(o,g){var bx=E('div','box winfo'),h=E('h3',null,o.n);if(o.s)h.appen
   (o.col||[]).forEach(function(c){var d=E('div','sb');d.appendChild(cnode(c,0,g));f.appendChild(d)});bx.appendChild(f)}
  return bx}
 function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';var outer=E('div','wouter'),el=E('div','wcv');outer.appendChild(el);host.appendChild(outer);
- var sibsOn=!document.body.classList.contains('hide-sibs'),cz=sibsOn?cousins():[],pc=cz.filter(function(p){return p.k===psel})[0];if(!pc)psel=null;
+ var cz=cousins(),pc=cz.filter(function(p){return p.k===psel})[0];if(!pc)psel=null;
  var last=wsel.length-1,top0=Math.min(last+1,LV.length-1),top=Math.min(Math.max(top0,pc?pc.dg+1:0),LV.length-1),CW=150,SL=158,LH=24,CH=128,RH=192,PW=SL+CW;
  LV.forEach(function(l){l.forEach(function(x){x.c=null})});
  // largura em casas e posição de cada pessoa (centrada sobre os pais); a escolha de um primo não muda estas posições
@@ -448,7 +443,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   kids.forEach(function(j){lay(g+1,j)});x.c=(LV[g+1][kids[0]].c+LV[g+1][kids[kids.length-1]].c)/2}
  lay(0,0);var W=Math.max(slot*SL,300);
  // primos na tua linha; os irmãos ficam lado a lado
- var me=LV[0][0].c,irm=sibsOn?(T.irm||[]):[],ix=irm.map(function(h,k){return me+SL*(k+1)}),nx=ix.length?ix[ix.length-1]:me,span=CW,KW=100,KS=106,KC=68,KR=0,groups=[],byP=new Map();
+ var me=LV[0][0].c,irm=T.irm||[],ix=irm.map(function(h,k){return me+SL*(k+1)}),nx=ix.length?ix[ix.length-1]:me,span=CW,KW=100,KS=106,KC=68,KR=0,groups=[],byP=new Map();
  // os sobrinhos (filhos dos irmãos) também vão para a linha dos filhos, sem contar como primos
  var sob=irm.map(function(h,k){return{x:ix[k],s:h.s,f:h.kids||[]}});
  sob.forEach(function(p){if(!p.f.length)return;span=Math.max(CW,p.f.length*KS-(KS-KW));KR=LH+KC+20});
@@ -476,7 +471,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  var ms=E('div','wmeasure'),maxSH=[],tops=[KR];
  function mkSib(o){if(!o.sibs)return null;var d=E('div','wsib');d.appendChild(E('h4',null,'Irmãos e familiares'));o.sibs.forEach(function(t){d.appendChild(E('div',null,t))});return d}
  host.appendChild(ms);
- for(var g0=0;g0<=top;g0++){maxSH[g0]=0;LV[g0].forEach(function(x){x.sh=0;x.sp=null;if(x.c==null||!sibsOn)return;x.sp=mkSib(x.o);if(!x.sp)return;ms.appendChild(x.sp);x.sh=x.sp.offsetHeight+8;if(x.sh>maxSH[g0])maxSH[g0]=x.sh})}
+ for(var g0=0;g0<=top;g0++){maxSH[g0]=0;LV[g0].forEach(function(x){x.sh=0;x.sp=null;if(x.c==null)return;x.sp=mkSib(x.o);if(!x.sp)return;ms.appendChild(x.sp);x.sh=x.sp.offsetHeight+8;if(x.sh>maxSH[g0])maxSH[g0]=x.sh})}
  for(var g1=0;g1<=top;g1++)tops[g1+1]=tops[g1]+RH+maxSH[g1];
  var TH=tops[top+1];
  el.style.width=W+'px';el.style.height=TH+'px';
