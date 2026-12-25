@@ -6,7 +6,7 @@ Uma árvore genealógica portuguesa numa só página, até à 11.ª geração. F
 
 ## O que tem
 
-- **Árvore:** toca numa pessoa e sobe para os pais.
+- **Árvore:** toca numa pessoa e sobe para os pais. Os dados dela (datas, terra, profissão, curiosidades, irmãos e familiares) aparecem por baixo.
 - **Leque:** um anel por geração.
 - **Mapa:** as terras da família.
 - **Terras, Profissões, Curiosidades e Gerações.**
