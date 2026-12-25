@@ -131,9 +131,8 @@ h1{font-size:24px;margin:0 0 4px}
 </details>
 </div>
 <div id="dgm"></div>
-<nav class="tabs"><button type="button" class="on" data-v="w">Árvore</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="pr">Primos</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button><button type="button" data-v="l">Leque</button></nav>
+<nav class="tabs"><button type="button" class="on" data-v="w">Árvore</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button><button type="button" data-v="l">Leque</button></nav>
 <section class="v wide on" id="w"><p class="note">Toca numa pessoa: aparece a geração acima (na linha de baixo). Os pais da pessoa escolhida ficam em destaque. Desliza para os lados. Na tua linha, ao teu lado, estão todos os primos da tua geração; os irmãos aparecem ligados entre si. Toca num primo: a tua árvore fica cinzenta e aparece a dele, por baixo, até aos antepassados que têm em comum. Toca outra vez para voltar. Toca num antepassado com irmãos: aparecem ao lado dele, com os filhos deles na linha de cima (ou ligados aos teus primos). Por baixo da árvore estão os dados da pessoa escolhida.</p><p class="note">Só estão aqui os ramos que já encontrámos. Os primos vivos vêm quase todos da família.</p><div id="ws0"></div><div id="ws"></div></section>
-<section class="v" id="pr"><p class="note">Os primos da tua geração, por grau. A lista não está completa: se falta alguém, diz.</p><p class="note">D = visto em documento · Fam = dito pela família · H = hipótese.</p><div id="plistp" class="pg"></div></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><div class="seg" id="mseg"><button type="button" class="on" data-m="asc" aria-pressed="true">Ascendência</button><button type="button" data-m="primos" aria-pressed="false">Primos</button></div><div id="mascbox"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></div><div id="pmapbox" hidden><p class="note">Onde vivem os primos hoje, só por terra ou região. Cada pin tem o número de pessoas: toca nele para ver quem são. Os botões aproximam o mapa.</p><div class="seg" id="pzoom"></div><div id="pmap"></div><div id="pmlist" class="pg"></div><div id="pmunk" class="pg"></div></div></section>
@@ -368,16 +367,6 @@ function cnode(e,d,dg){var w=E('div','ce'),h=E('div',d===dg&&!e.u&&!e.x?'me':nul
  if(d===dg&&!e.u&&!e.x)h.appendChild(E('small',null,'Primo/a em '+dg+'.º grau'));
  w.appendChild(h);if(e.kids){var k=E('div','ck');e.kids.forEach(function(c){k.appendChild(cnode(c,d+1,dg))});w.appendChild(k)}return w}
 function plural(n,a,b){return n+' '+(n===1?a:b)}
-function primos(){var el=document.getElementById('plistp'),cz=cousins();el.innerHTML='';
- for(var dg=1;dg<=maxDeg;dg++){var ppl=cz.filter(function(p){return p.dg===dg});if(!ppl.length)continue;
-  el.appendChild(E('h3',null,dg+'.º grau'+(dg===1?' (primos direitos)':'')+' · '+plural(ppl.length,'primo','primos')));
-  var ul=E('div','plist');ppl.forEach(function(p){var d=E('div','sb'),f=(p.e.kids||[]).filter(function(k){return !k.u&&!k.x});d.appendChild(document.createTextNode(p.e.n));d.appendChild(cmark(p.s));
-   if(p.e.onde)d.appendChild(E('small',null,'📍 '+p.e.onde));
-   if(f.length)d.appendChild(E('small',null,'Filhos: '+f.map(function(k){return k.n+(k.onde?' (📍 '+k.onde+')':'')}).join(', ')));
-   var vb=E('button','ver','Ver na árvore');vb.type='button';vb.onclick=function(){verPrimo(p.k)};d.appendChild(vb);ul.appendChild(d)});el.appendChild(ul)}
- var pp=cpais();if(!pp.length)return;el.appendChild(E('h3',null,'Primos dos teus pais'));
- var ul=E('div','plist');pp.forEach(function(p){var d=E('div','sb');d.appendChild(document.createTextNode(p.e.n));d.appendChild(cmark(p.s));d.appendChild(E('small',null,p.e.pp));if(p.e.onde)d.appendChild(E('small',null,'📍 '+p.e.onde));
-  var vb=E('button','ver','Ver na árvore');vb.type='button';vb.onclick=function(){verPrimo(p.k)};d.appendChild(vb);ul.appendChild(d)});el.appendChild(ul)}
 // abre a pessoa na árvore (p = caminho desde ti), destaca-a e desliza até ela
 function go(p){var i=0;for(var k=1;k<p.length;k++){var pi=i;i=LV[k].findIndex(function(n){return n.p===pi&&n.o===p[k]})}
  psel=null;wsel=wchain(p.length-1,i);show('w');wrender();
@@ -629,7 +618,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  outer.scrollLeft=sl}
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='w')wrender();if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
-primos();wrender();
+wrender();
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
