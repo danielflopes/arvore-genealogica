@@ -2500,20 +2500,30 @@
 2 GIVN Palmyra
 2 SURN de Jesus
 1 SEX F
-1 DEAT Y
+1 BIRT
+2 DATE ABT 1897
+1 DEAT
+2 DATE 5 MAY 1980
 1 NOTE repositório arvore-genealogica
-2 CONT Certeza: hipótese.
-2 CONT Árvore online do FamilySearch, por confirmar.
+2 CONT Certeza: visto em documento.
+2 CONT Nomeada como mãe nas imagens de casamento dos filhos. Falecimento só pelo índice.
+1 FAMC @F94@
 1 FAMS @F90@
 0 @I219@ INDI
 1 NAME Deolinda /de Freitas/
 2 GIVN Deolinda
 2 SURN de Freitas
 1 SEX F
-1 DEAT Y
+1 BIRT
+2 DATE ABT 1909
+2 PLAC Araraquara, Brasil
+1 DEAT
+2 DATE 7 MAY 1945
+2 PLAC Monte Verde Paulista, Brasil
 1 NOTE repositório arvore-genealogica
-2 CONT Certeza: hipótese.
-2 CONT Árvore online do FamilySearch, por confirmar.
+2 CONT Certeza: visto em documento.
+2 CONT Imagem do óbito lida; João foi o declarante.
+1 FAMC @F95@
 1 FAMS @F91@
 0 @I220@ INDI
 1 NAME Remédio /Géa Martinez/
@@ -2530,12 +2540,12 @@
 2 GIVN Ludovina
 1 SEX F
 1 BIRT
-2 DATE 1915
+2 DATE 6 AUG 1915
 1 DEAT
 2 DATE 1990
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6DGV-4YV9
 1 FAMC @F90@
 0 @I222@ INDI
@@ -2543,12 +2553,13 @@
 2 GIVN Maurício
 1 SEX M
 1 BIRT
-2 DATE 1917
+2 DATE 2 APR 1917
+2 PLAC Cajobi, Brasil
 1 DEAT
 2 DATE 1987
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Imagem lida (casamento, Campinas, 1940). Dia de nascimento provável.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:WMJ3-6MZM
 1 FAMC @F90@
 0 @I223@ INDI
@@ -2556,12 +2567,13 @@
 2 GIVN Maria da Ascenção
 1 SEX F
 1 BIRT
-2 DATE 1919
+2 DATE 4 AUG 1919
+2 PLAC Cajobi, Brasil
 1 DEAT
 2 DATE 1990
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Imagem lida (casamento, 1949). Ano de nascimento mal legível.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6X8H-FW58
 1 FAMC @F90@
 0 @I224@ INDI
@@ -2574,7 +2586,7 @@
 2 DATE 2000
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6X83-5TW6
 1 FAMC @F90@
 0 @I225@ INDI
@@ -2587,7 +2599,7 @@
 2 DATE 1994
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:65VK-3GLC
 1 FAMC @F90@
 0 @I226@ INDI
@@ -2595,12 +2607,13 @@
 2 GIVN Emília
 1 SEX F
 1 BIRT
-2 DATE 1927
+2 DATE 1 JAN 1927
+2 PLAC Cajobi, Brasil
 1 DEAT
 2 DATE 2013
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Imagem lida (casamento, 1947). Dia de nascimento provável.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6X8Q-VL8V
 1 FAMC @F90@
 0 @I227@ INDI
@@ -2608,12 +2621,12 @@
 2 GIVN Álvaro
 1 SEX M
 1 BIRT
-2 DATE 1929
+2 DATE 8 OCT 1929
 1 DEAT
 2 DATE 2001
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6XCG-MH6B
 1 FAMC @F90@
 0 @I228@ INDI
@@ -2621,12 +2634,12 @@
 2 GIVN Armando
 1 SEX M
 1 BIRT
-2 DATE 1929
+2 DATE 14 SEP 1929
 1 DEAT
 2 DATE 2018
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6XCL-187S
 1 FAMC @F91@
 0 @I229@ INDI
@@ -2639,7 +2652,7 @@
 2 DATE 2020
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6X8W-KTZH
 1 FAMC @F91@
 0 @I230@ INDI
@@ -2647,12 +2660,12 @@
 2 GIVN António
 1 SEX M
 1 BIRT
-2 DATE 1932
+2 DATE 3 MAR 1932
 1 DEAT
 2 DATE 2013
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6XC1-XSFK
 1 FAMC @F91@
 0 @I231@ INDI
@@ -2660,12 +2673,12 @@
 2 GIVN Emília
 1 SEX F
 1 BIRT
-2 DATE 1933
+2 DATE 21 MAY 1933
 1 DEAT
 2 DATE 2014
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:WX1R-2RN2
 1 FAMC @F91@
 0 @I232@ INDI
@@ -2678,7 +2691,7 @@
 2 DATE 2020
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:7PT7-RF2M
 1 FAMC @F91@
 0 @I233@ INDI
@@ -2686,12 +2699,13 @@
 2 GIVN Mauro
 1 SEX M
 1 BIRT
-2 DATE 1936
+2 DATE ABT FEB 1936
 1 DEAT
-2 DATE 1936
+2 DATE 20 DEC 1936
+2 PLAC Monte Verde Paulista, Brasil
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Imagem lida (óbito): morreu em casa com 10 meses, "toxicose".
 2 CONT https://www.familysearch.org/ark:/61903/1:1:6XZY-KWR5
 1 FAMC @F91@
 0 @I234@ INDI
@@ -2699,12 +2713,12 @@
 2 GIVN Ivone
 1 SEX F
 1 BIRT
-2 DATE 1942
+2 DATE 11 JUL 1942
 1 DEAT
 2 DATE 2024
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
-2 CONT Índice do FamilySearch, imagens não lidas; datas da árvore online.
+2 CONT Só índice do FamilySearch (imagem fechada); falecimento pela árvore online.
 2 CONT https://www.familysearch.org/ark:/61903/1:1:4YMT-PRT2
 1 FAMC @F91@
 0 @I235@ INDI
@@ -2722,6 +2736,46 @@
 2 CONT Certeza: hipótese.
 2 CONT Filha do João, por confirmar.
 1 FAMC @F93@
+0 @I237@ INDI
+1 NAME José /Marques/
+2 GIVN José
+2 SURN Marques
+1 SEX M
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Pais de Palmyra pelo índice do FamilySearch.
+1 FAMS @F94@
+0 @I238@ INDI
+1 NAME Ludovina /de Jesus/
+2 GIVN Ludovina
+2 SURN de Jesus
+1 SEX F
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Pais de Palmyra pelo índice do FamilySearch.
+1 FAMS @F94@
+0 @I239@ INDI
+1 NAME Manoel /de Freitas Mendonça/
+2 GIVN Manoel
+2 SURN de Freitas Mendonça
+1 SEX M
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Pais de Deolinda pela imagem do óbito dela.
+1 FAMS @F95@
+0 @I240@ INDI
+1 NAME Ana Joaquina /da Encarnação/
+2 GIVN Ana Joaquina
+2 SURN da Encarnação
+1 SEX F
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Pais de Deolinda pela imagem do óbito dela.
+1 FAMS @F95@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -3200,4 +3254,12 @@
 0 @F93@ FAM
 1 HUSB @I200@
 1 CHIL @I236@
+0 @F94@ FAM
+1 HUSB @I237@
+1 WIFE @I238@
+1 CHIL @I218@
+0 @F95@ FAM
+1 HUSB @I239@
+1 WIFE @I240@
+1 CHIL @I219@
 0 TRLR
