@@ -69,6 +69,9 @@ h1{font-size:24px;margin:0 0 4px}
 .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--badge);color:#fff;font:700 13px system-ui;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs button{font-size:14px;white-space:nowrap;flex:1 0 auto;padding:0 12px}
 .v.wide{max-width:none}
+.aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:10px 0 4px}
+.aviso p{margin:0;text-align:center;font-size:15px;font-weight:600}
+.aviso button{min-height:44px;padding:0 16px;font:inherit;font-weight:700;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
 .wrow{margin:0 0 4px}
 .wrow .gl{margin:10px 0 4px}
 .wouter{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}.wcv{position:relative}.wcv svg{position:absolute;left:0;top:0;pointer-events:none}.wrow{position:absolute;left:0;right:0;height:192px;margin:0}.wrow .gl{position:sticky;left:0;margin:0;height:24px;width:max-content;z-index:3;background:var(--bg);padding-right:8px;border-radius:12px}
@@ -82,10 +85,7 @@ h1{font-size:24px;margin:0 0 4px}
 .wc .m{font-size:12px;color:var(--muted);margin-top:2px}
 .glim{position:absolute;left:0;top:0}.wrow .glim .gl{margin:0}.wmeasure{position:absolute;visibility:hidden;left:0;top:0;width:150px}
 .wsib{box-sizing:border-box;background:var(--col-bg);border:1.5px solid var(--col-bd);border-radius:8px;padding:5px 7px;font-size:11.5px;line-height:1.3}
-.ce{margin-top:6px;overflow-wrap:anywhere}.ce .ck{margin-left:4px;padding-left:6px;border-left:2px solid var(--col-bd)}
-.ce i{font-style:normal;color:var(--muted)}.ce small{display:block;color:var(--muted);font-size:.9em}
 .cm{font-size:10px;font-weight:700;border:1px solid var(--col-bd);border-radius:6px;padding:0 3px;margin-left:3px;white-space:nowrap}
-.ce>.me{background:var(--dir-bg);border:1.5px solid var(--dir-bd);border-radius:6px;padding:2px 5px}
 .pg h3{margin:18px 0 4px;font-size:17px}
 .wc.cz,.wc.irm,.wc.sibo{background:var(--col-bg);border-color:var(--col-bd)}
 .wc.sibo{cursor:default}button.wc.sibo{cursor:pointer}
@@ -128,14 +128,13 @@ h1{font-size:24px;margin:0 0 4px}
 <span><i class="ln o"></i>Ao tocar numa pessoa: o caminho até ela</span>
 <span><i class="ln s"></i>Ao tocar numa pessoa: os irmãos que ligam esse caminho</span>
 <span>🇧🇷 🇫🇷 🇺🇸 = emigrou ou nasceu nesse país (bandeira antes do nome)</span>
-<span>💡 = curiosidades dessa pessoa</span>
 <span>D = visto em documento · Fam = dito pela família · H = hipótese</span>
 </div>
 </details>
 </div>
 <div id="dgm"></div>
 <nav class="tabs"><button type="button" class="on" data-v="w">Árvore</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button><button type="button" data-v="l">Leque</button></nav>
-<section class="v wide on" id="w"><div id="ws0"></div><div id="ws"></div></section>
+<section class="v wide on" id="w"><div id="ws0"></div><div class="aviso"><p>Toca no nome de uma pessoa para realçar as ligações.</p><button type="button" id="bconj" aria-pressed="false">Mostrar cônjuges</button></div><div id="ws"></div></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><div class="seg" id="mseg"><button type="button" class="on" data-m="asc" aria-pressed="true">Ascendência</button><button type="button" data-m="primos" aria-pressed="false">Primos</button></div><div id="mascbox"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></div><div id="pmapbox" hidden><p class="note">Onde vivem os primos hoje, só por terra ou região. Cada pin tem o número de pessoas: toca nele para ver quem são. Os botões aproximam o mapa.</p><div class="seg" id="pzoom"></div><div id="pmap"></div><div id="pmlist" class="pg"></div><div id="pmunk" class="pg"></div></div></section>
@@ -363,13 +362,6 @@ function proprio(n,ref){var r=ref.replace(/\(.*?\)|,.*$|"/g,'').trim().split(/\s
 // cônjuge conhecido de um irmão ou de um parente: campo cj ou "Casou/Casado(a) com …"
 function conjuge(o){return o.cj||((o.t||'').match(/[Cc]asa(?:do|da|u)\b.*?\bcom (?:a |o )?([A-ZÁÉÍÓÚ][^.,]*)/)||['',''])[1].replace(/ e$/,'')}
 function cmark(s){return E('span','cm '+s,MARK[s])}
-function cnode(e,d,dg){var w=E('div','ce'),h=E('div',d===dg&&!e.u&&!e.x?'me':null);
- h.appendChild(E('i',null,e.r+' '));h.appendChild(document.createTextNode(e.n));h.appendChild(cmark(e.s));
- var m=[e.b&&('n. '+e.b),e.d&&('f. '+e.d),e.p].filter(Boolean).join(' · ');if(m)h.appendChild(E('small',null,m));
- if(e.x)h.appendChild(E('small',null,'Morreu em criança.'));
- if(e.t)h.appendChild(E('small',null,e.t));
- if(d===dg&&!e.u&&!e.x)h.appendChild(E('small',null,'Primo/a em '+dg+'.º grau'));
- w.appendChild(h);if(e.kids){var k=E('div','ck');e.kids.forEach(function(c){k.appendChild(cnode(c,d+1,dg))});w.appendChild(k)}return w}
 function plural(n,a,b){return n+' '+(n===1?a:b)}
 // abre a pessoa na árvore (p = caminho desde ti), destaca-a e desliza até ela
 function go(p){var i=0;for(var k=1;k<p.length;k++){var pi=i;i=LV[k].findIndex(function(n){return n.p===pi&&n.o===p[k]})}
@@ -423,7 +415,7 @@ var CUR=[
 ['🚶','Constantino Vieira','Veio de longe: era do distrito de Braga.'],
 ['🧵','João d\'Oliveira','Era alfaiate no Reconco. Em 1883 vivia em Grada, onde nasceu o primeiro filho.']
 ];
-(function(){var el=document.getElementById('c');el.appendChild(E('p','note','As curiosidades que mais gostámos de encontrar. Toca numa para ver a pessoa. As outras aparecem por baixo da árvore, ao tocar em cada pessoa.'));
+(function(){var el=document.getElementById('c');el.appendChild(E('p','note','As curiosidades que mais gostámos de encontrar. Toca numa para ver a pessoa.'));
  var pl=E('div','plist');CUR.forEach(function(c){var x=all.filter(function(a){return a.o.n===c[1]})[0];if(!x)return;var b=E('button',null,c[0]+' '+c[2]);b.type='button';b.appendChild(E('small',null,x.o.n+' · '+x.path.length+'ª geração · '+yrs(x.path.length)));b.onclick=function(){go(x.path)};pl.appendChild(b)});el.appendChild(pl)})();
 
 function mkSearch(id,pick){var box=document.getElementById(id);var q=E('input','sq');q.type='search';q.placeholder='Pesquisar pessoa por nome…';q.setAttribute('aria-label','Pesquisar pessoa por nome');var res=E('div','plist');box.appendChild(q);box.appendChild(res);
@@ -440,21 +432,11 @@ mkSearch('ws0',function(x){if(x.k)verPrimo(x.k);else go(x.path)});
 var LV=[];(function(){var cur=[{o:T,p:-1}];while(cur.length){LV.push(cur);var nx=[];cur.forEach(function(x,i){var a=x.o.anc||[];if(x.o===T)a=a.slice().reverse();a.forEach(function(c){nx.push({o:c,p:i})})});cur=nx}})();
 var wsel=[0];
 var velhas=false; // gerações antes dos avós abertas pelo botão
+var verConj=false; // cônjuges de quem não é da tua linha direta (tios, primos…); os casais de antepassados aparecem sempre
 var eux=0; // onde estavas no último desenho, para o deslocamento lateral se manter
 // lado da família de um antepassado da geração g: -1 = mãe (esquerda), 1 = pai (direita)
 function lado(o,g){var i=LV[g].findIndex(function(n){return n.o===o});return wchain(g,i)[1]===0?-1:1}
 function wchain(g,i){var r=[];for(var k=g;k>=0;k--){r[k]=i;i=LV[k][i].p}return r}
-// dados da pessoa escolhida (g = geração, 0 = tu)
-function info(o,g){var bx=E('div','box winfo'),h=E('h3',null,o.n);if(o.s)h.appendChild(cmark(o.s));bx.appendChild(h);
- bx.appendChild(E('div','note',(g+1)+'ª geração · '+yrs(g+1)));
- var m=[o.b&&('n. '+o.b),o.d&&('f. '+o.d)].filter(Boolean).join(' · ');if(m)bx.appendChild(E('div',null,m));
- if(o.p)bx.appendChild(E('div',null,'📍 '+o.p));if(o.j)bx.appendChild(E('div',null,'Profissão: '+o.j));
- if(o.cur){var cx=E('div');cx.appendChild(E('h3','note','💡 Curiosidades'));var ul=E('ul');o.cur.forEach(function(t){ul.appendChild(E('li',null,t))});cx.appendChild(ul);bx.appendChild(cx)}
- if(o.irm||o.sibs||o.col){var f=E('div','sibsbox');f.appendChild(E('h3','note','Irmãos e familiares'));
-  (o.irm||[]).forEach(function(r){var d=E('div','sb');d.appendChild(E('i',null,r.r+' '));d.appendChild(document.createTextNode(r.n));d.appendChild(cmark(r.s));f.appendChild(d)});
-  (o.sibs||[]).forEach(function(t){f.appendChild(E('div','sb',t))});
-  (o.col||[]).forEach(function(c){var d=E('div','sb');d.appendChild(cnode(c,0,g));f.appendChild(d)});bx.appendChild(f)}
- return bx}
 // há nomes com aspas: comparar o valor em vez de o meter num seletor
 function cartaoDe(k){return[].filter.call(document.querySelectorAll('#ws [data-c]'),function(c){return c.dataset.c===k})[0]}
 // depois de redesenhar: põe o cartão key à altura top do ecrã; se a página ficar curta, acrescenta espaço no fim
@@ -488,7 +470,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   if(row===0&&!p)return null;
   n.kids=porRank(n.kids);n.kids.forEach(function(m){n.rank=Math.min(n.rank,m.rank)});
   if(so&&n.rank===1e9)return null;
-  n.cj=row>0?conjuge(e):'';n.k=p?p.k:e.pp?chave(e):chave(e)+'|'+row; // há nomes repetidos entre pai e filho
+  n.cj=row>0&&verConj?conjuge(e):'';n.k=p?p.k:e.pp?chave(e):chave(e)+'|'+row; // há nomes repetidos entre pai e filho
   rel[n.k]={k:n.k,e:e,A:A,a:a,chain:ch,s:n.s,row:row,side:side};
   return n}
  // o que se sabe de cada lado, a partir do centro
@@ -548,7 +530,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
    if(sr)sr.chain.forEach(function(e,j){if(sr.a-j!==r)return;var d=XD.has(sr.chain[j+1])?XD.get(sr.chain[j+1]):XD.get(sr.A);un.push({key:d-1,d:d,chain:j,cards:[{o:e,dx:0}]})});
    // irmãos do antepassado escolhido, ao lado dele, com os cônjuges; os filhos deles na linha de baixo
    if(!sr&&r===last&&sibsSel.length){var cu=un.filter(function(u){return u.cards.some(function(c){return c.o===sel})})[0],dir=cu&&cu.cards[0].o===sel&&cu.cards.length>1?-1:1,acc=cu?cu.d+dir*(cu.cards.length>1?CS/2:0):0;
-    sibsSel.forEach(function(o,k){var c=conjuge(o),cards=[{o:o,dx:0,sib:1}];if(c)cards.push({o:{n:c},dx:dir*CS,conj:o});acc+=dir*SL;var d=acc;if(c)acc+=dir*CS;
+    sibsSel.forEach(function(o,k){var c=verConj?conjuge(o):'',cards=[{o:o,dx:0,sib:1}];if(c)cards.push({o:{n:c},dx:dir*CS,conj:o});acc+=dir*SL;var d=acc;if(c)acc+=dir*CS;
      un.push({key:(cu?cu.key:0)+dir*.001*(k+1),d:d,cards:cards,dir:dir})})}
    if(!sr&&r===last-1&&r>=3)sibsSel.forEach(function(o,i){ordem(o.kids||[]).forEach(function(k,j,a){var px=prevSib[i];if(px==null)return;var d=px+(j-(a.length-1)/2)*SL;un.push({key:d,d:d,cards:[{o:k,dx:0,sobr:o}]})})});
    // arrumar sem sobreposições, mantendo a ordem
@@ -706,15 +688,12 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   tocar(bv,outer.scrollLeft)};
  el.appendChild(bv);ms.remove();
  var vw=host.clientWidth,s0=typeof keep==='number'?keep+me-eux:me-vw/2;eux=me;
- function inicio(){var no2=E('button','back','Mostrar de início');no2.type='button';no2.onclick=function(){psel=null;ksel=null;wsel=[0];velhas=false;wrender();scrollTo(0,0)};return no2}
- if(algo)host.appendChild(inicio());
- if(sr&&!sr.irm){var pb=E('div','box'),nm=LV[sr.a+1]?LV[sr.a+1].filter(function(n){return n.p===mine[sr.a]}).map(function(n){return n.o.n}):[];pb.appendChild(E('h3',null,(ksel||sr.e).n));var pm=E('div','note',ksel?ksel.r+' de '+sr.e.n:rotulo(sr));pm.appendChild(cmark(ksel?worst(sr.s,ksel.s||'D'):sr.s));pb.appendChild(pm);
-  if(!ksel&&sr.e.t)pb.appendChild(E('div','note',sr.e.t));
-  pb.appendChild(E('div','note','Antepassados em comum: '+(nm.join(' e ')||'por saber')+'.'));pb.appendChild(inicio());host.appendChild(pb)}
- else host.appendChild(info(LV[last][wsel[last]].o,last));
+ if(algo){var no2=E('button','back','Mostrar de início');no2.type='button';no2.onclick=function(){psel=null;ksel=null;wsel=[0];velhas=false;wrender();scrollTo(0,0)};host.appendChild(no2)}
  outer.scrollLeft=Math.max(0,Math.min(s0,W-vw))}
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='w')wrender();if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
+document.getElementById('bconj').onclick=function(){verConj=!verConj;this.textContent=verConj?'Ocultar cônjuges':'Mostrar cônjuges';this.setAttribute('aria-pressed',verConj);
+ var y=scrollY;wrender(document.querySelector('#ws .wouter').scrollLeft);scrollTo(scrollX,y)};
 wrender();
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
