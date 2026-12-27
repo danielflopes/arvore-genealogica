@@ -123,8 +123,11 @@ h1{font-size:24px;margin:0 0 4px}
 .velhas small{display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:var(--muted)}
 .lado{position:absolute;top:2px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:19px}
 .lado.e{transform:translateX(calc(-100% - 17px))}.lado.d{margin-left:17px}.lado.c{transform:translateX(-50%);background:var(--badge);color:#fff;border-radius:10px;padding:0 7px}
-.wsib h4{margin:0 0 3px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.wsib div{margin-top:4px;overflow-wrap:anywhere}
+.wsib div{overflow-wrap:anywhere}.wsib div+div{margin-top:4px}
+/* irmãos e familiares dentro do cartão: fechados por defeito; o botão é irmão do cartão, como o 💡, e fica por cima do espaço .tph */
+.tph{height:44px;margin-top:2px}.wc.nt.cs:not(.ab){padding-bottom:6px}
+.ts{position:absolute;box-sizing:border-box;height:44px;display:flex;align-items:center;gap:4px;padding:0 5px;text-align:left;font:inherit;font-size:11.5px;font-weight:700;line-height:1.2;border-radius:8px;border:1.5px solid var(--col-bd);background:var(--col-bg);color:var(--fg);cursor:pointer;touch-action:manipulation}
+.ts.gr{opacity:.6}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -462,6 +465,7 @@ mkSearch('ws0',function(x){if(x.k)verPrimo(x.k);else go(x.path)});
 var LV=[];(function(){var cur=[{o:T,p:-1}];while(cur.length){LV.push(cur);var nx=[];cur.forEach(function(x,i){var a=x.o.anc||[];if(x.o===T)a=a.slice().reverse();a.forEach(function(c){nx.push({o:c,p:i})})});cur=nx}})();
 var wsel=[0];
 var velhas=false; // gerações antes dos avós abertas pelo botão
+var abertos=new Set(); // cartões com os irmãos e familiares abertos
 var verConj=false; // cônjuges de quem não é da tua linha direta (tios, primos…); os casais de antepassados aparecem sempre
 var eux=0; // onde estavas no último desenho, para o deslocamento lateral se manter
 // lado da família de um antepassado da geração g: -1 = mãe (esquerda), 1 = pai (direita)
@@ -600,10 +604,18 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  function escolher(k,d){psel=psel===k&&!ksel?null:k;ksel=null;wsel=[0];tocar(d,outer.scrollLeft)}
  function direto(o,r,x){var i=idx(o,r),b=E('button','wc'+(r?'':' r1')+(o.unk?' u':'')+estado(o));b.type='button';b.dataset.c=r+':'+i;b.appendChild(E('div','n',o.n));
   var m=[o.b&&('n. '+o.b),o.d&&('f. '+o.d)].filter(Boolean).join(' · ');if(m)b.appendChild(E('div','m',m));if(o.p)b.appendChild(E('div','m','📍 '+o.p));
-  if(o.sibs){var s=E('div','wsib');s.appendChild(E('h4',null,'Irmãos e familiares'));o.sibs.forEach(function(t){s.appendChild(E('div',null,t))});b.appendChild(s)}
-  botaoNotas(b,o,o.n);
+  botaoNotas(b,o,o.n);if(o.sibs)familiares(b,o,r+':'+i);
   if(!o.unk)b.onclick=function(){var again=!sr&&last===r&&wsel[r]===i;psel=null;ksel=null;wsel=again?[0]:wchain(r,i);tocar(b,outer.scrollLeft)};
   return add(b,x,r)}
+ // abrir ou fechar não mexe na escolha: redesenha e o cartão fica no mesmo sítio
+ function familiares(d,o,key){var ab=abertos.has(o),t=E('button','ts'+(d.classList.contains('gr')?' gr':'')),id='fam'+key.replace(':','-');
+  d.classList.add('cs');d.appendChild(d.ph=E('div','tph'));
+  if(ab){d.classList.add('ab');var s=E('div','wsib');s.id=id;o.sibs.forEach(function(x){s.appendChild(E('div',null,x))});d.appendChild(s);t.setAttribute('aria-controls',id)}
+  t.type='button';t.dataset.t=key;t.setAttribute('aria-expanded',ab);t.setAttribute('aria-label','Irmãos e familiares de '+o.n+' ('+o.sibs.length+')');
+  var seta=E('span',null,ab?'▾':'▸');seta.setAttribute('aria-hidden','true');t.appendChild(seta);t.appendChild(E('span',null,'Irmãos e familiares ('+o.sibs.length+')'));
+  t.onclick=function(){if(!abertos.delete(o))abertos.add(o);tocar(d,outer.scrollLeft);
+   var n=[].filter.call(document.querySelectorAll('#ws .ts'),function(q){return q.dataset.t===key})[0];if(n)n.focus({preventScroll:true})};
+  d.ts=t}
  var naCadeia=function(e){return sr?sr.chain.indexOf(e):-1};
  function parente(q,x,r){var e=q.e,j=naCadeia(e),cls=!algo?'':j<0?(!sr&&(sel.col||[]).indexOf(e)>-1?' sibl':' gr'):j===sr.chain.length-1?(j?' on':' on sibl'):j?' lin':' sibl';
   var b=E('button',(r?'wc sibo':q.irm?'wc irm':'wc cz')+cls);b.type='button';b.dataset.k=q.k;b.dataset.c='k'+q.k;b.setAttribute('aria-pressed',psel===q.k);
@@ -710,8 +722,11 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   // o título da tua linha não passa por cima das ligações aos filhos
   if(!g&&KR){var lim=E('div','glim');lim.style.width=Math.max(0,Math.min.apply(null,[me-CW/2-SL].concat(comFilhos.map(function(p){return X(p.x)-(p.larg||CW)/2-8}))))+'px';lim.appendChild(gl);row.appendChild(lim)}else row.insertBefore(gl,row.firstChild);
   cards.forEach(function(c){if(c.r!==g)return;c.d.style.left=(c.x-CW/2)+'px';c.d.style.top=LH+'px';c.d.style.height=(CH+hr[g])+'px';row.appendChild(c.d);
+   var t=c.d.ts;if(t){row.appendChild(t);c.t=t;c.row=row}
    var b=c.d.bn;if(b){b.style.left=(c.x+CW/2-46)+'px';b.style.top=(LH+CH+hr[g]-46)+'px';row.appendChild(b)}});
-  el.appendChild(row)}
+  el.appendChild(row);
+  // o botão dos familiares vai para cima do espaço que o cartão lhe reservou (só se mede já na página)
+  cards.forEach(function(c){if(c.r!==g||!c.t)return;c.t.style.left=(c.x-CW/2+6)+'px';c.t.style.width=(c.d.bn?96:138)+'px';c.t.style.top=(c.d.ph.getBoundingClientRect().top-row.getBoundingClientRect().top)+'px'})}
  // botão das gerações antigas, por baixo dos avós e centrado em ti
  var bv=E('button','velhas',velhas?'▲ Fechar gerações antigas':'▼ Ver gerações mais antigas');bv.type='button';bv.dataset.c='velhas';bv.setAttribute('aria-expanded',velhas);
  if(!velhas)bv.appendChild(E('small',null,'ou toca numa pessoa'));
