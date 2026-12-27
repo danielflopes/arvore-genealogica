@@ -71,7 +71,14 @@ h1{font-size:24px;margin:0 0 4px}
 .v.wide{max-width:none}
 .aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:10px 0 4px}
 .aviso p{margin:0;text-align:center;font-size:15px;font-weight:600}
-.aviso button{min-height:44px;padding:0 16px;font:inherit;font-weight:700;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
+.tgl{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tgl input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:51px;height:31px;margin:0;border-radius:16px;background:var(--col-bd);cursor:pointer;transition:background .2s}
+.tgl input::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.tgl input:checked{background:var(--dir-bd)}
+.tgl input:checked::before{transform:translateX(20px)}
+.tgl input:focus-visible{outline:3px solid var(--foc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tgl input,.tgl input::before{transition:none}}
+@media (forced-colors:active){.tgl input{appearance:auto;-webkit-appearance:auto;width:24px;height:24px}.tgl input::before{content:none}}
 .wrow{margin:0 0 4px}
 .wrow .gl{margin:10px 0 4px}
 .wouter{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}.wcv{position:relative}.wcv svg{position:absolute;left:0;top:0;pointer-events:none}.wrow{position:absolute;left:0;right:0;height:192px;margin:0}.wrow .gl{position:sticky;left:0;margin:0;height:24px;width:max-content;z-index:3;background:var(--bg);padding-right:8px;border-radius:12px}
@@ -144,7 +151,7 @@ h1{font-size:24px;margin:0 0 4px}
 </div>
 <div id="dgm"></div>
 <nav class="tabs"><button type="button" class="on" data-v="w">Árvore</button><button type="button" data-v="m">Mapa</button><button type="button" data-v="r" data-k="p">Terras</button><button type="button" data-v="r" data-k="j">Profissões</button><button type="button" data-v="c">Curiosidades</button><button type="button" data-v="g">Gerações</button><button type="button" data-v="l">Leque</button></nav>
-<section class="v wide on" id="w"><div id="ws0"></div><div class="aviso"><p>Toca no nome de uma pessoa para realçar as ligações.</p><button type="button" id="bconj" aria-pressed="false">Mostrar cônjuges</button></div><div id="ws"></div></section>
+<section class="v wide on" id="w"><div id="ws0"></div><div class="aviso"><p>Toca no nome de uma pessoa para realçar as ligações.</p><label class="tgl"><input type="checkbox" role="switch" id="bconj" autocomplete="off">Mostrar cônjuges</label></div><div id="ws"></div></section>
 <section class="v" id="l"><p class="note">Tu no centro, um anel por geração. Toca numa fatia para ver essa pessoa.</p><svg id="fan"></svg>
 <p class="note"><span class="sw" style="background:#0f7b6c"></span>Documento <span class="sw" style="background:#7fb7ad"></span>Família <span class="sw" style="background:#e0bd4a"></span>Hipótese <span class="sw" style="background:#d6d0c4"></span>Por descobrir</p></section>
 <section class="v" id="m"><div class="seg" id="mseg"><button type="button" class="on" data-m="asc" aria-pressed="true">Ascendência</button><button type="button" data-m="primos" aria-pressed="false">Primos</button></div><div id="mascbox"><p class="note" id="mnote"></p><div id="map" class="mapbox"></div><div id="mlist"></div></div><div id="pmapbox" hidden><p class="note">Onde vivem os primos hoje, só por terra ou região. Cada pin tem o número de pessoas: toca nele para ver quem são. Os botões aproximam o mapa.</p><div class="seg" id="pzoom"></div><div id="pmap"></div><div id="pmlist" class="pg"></div><div id="pmunk" class="pg"></div></div></section>
@@ -718,7 +725,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  outer.scrollLeft=Math.max(0,Math.min(s0,W-vw))}
 function show(v){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==v)});document.querySelectorAll('.v').forEach(function(x){x.classList.toggle('on',x.id==v)})}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v=='r'){kind=b.dataset.k;sel=null}show(b.dataset.v);if(b.dataset.v=='w')wrender();if(b.dataset.v=='r'){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});resumo()}}});
-document.getElementById('bconj').onclick=function(){verConj=!verConj;this.textContent=verConj?'Ocultar cônjuges':'Mostrar cônjuges';this.setAttribute('aria-pressed',verConj);
+document.getElementById('bconj').onchange=function(){verConj=this.checked;
  var y=scrollY;wrender(document.querySelector('#ws .wouter').scrollLeft);scrollTo(scrollX,y)};
 wrender();
 </script>
