@@ -119,8 +119,7 @@ h1{font-size:24px;margin:0 0 4px}
 @media(min-width:700px){#pmap{height:460px}}
 .plugar{display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;width:100%;height:100%;padding:0 6px;border-radius:22px;background:var(--badge);color:#fff;font:700 12.5px system-ui;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap}
 .plugar b{background:#fff;color:#222;border-radius:10px;padding:1px 6px}
-.velhas{position:absolute;z-index:4;box-sizing:border-box;width:150px;height:76px;padding:4px 6px;font:inherit;font-size:14px;font-weight:700;line-height:1.25;border-radius:12px;border:2px solid var(--dir-bd);background:var(--card);color:var(--fg);cursor:pointer}
-.velhas small{display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:var(--muted)}
+.velhas small{display:block;line-height:1.3;margin-top:3px;font-size:11.5px;font-weight:400;color:var(--muted)}
 .lado{position:absolute;top:2px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:19px}
 .lado.e{transform:translateX(calc(-100% - 17px))}.lado.d{margin-left:17px}.lado.c{transform:translateX(-50%);background:var(--badge);color:#fff;border-radius:10px;padding:0 7px}
 .wsib div{overflow-wrap:anywhere}.wsib div+div{margin-top:4px}
@@ -486,7 +485,7 @@ function fixar(key,top,meio){var host=document.getElementById('ws'),c=cartaoDe(k
 function tocar(d,keep){var key=d.dataset.c,r=d.getBoundingClientRect(),y=scrollY;wrender(keep);var c=cartaoDe(key);
  if(!c){scrollTo(scrollX,y);return}fixar(key,r.top);var o=document.querySelector('#ws .wouter');o.scrollLeft+=c.getBoundingClientRect().left-r.left}
 function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';var outer=E('div','wouter'),el=E('div','wcv');outer.appendChild(el);host.appendChild(outer);
- var CW=150,SL=158,LH=24,CH=128,RH=192,CS=CW+30,KW=100,KS=106,KC=96,BH=88,KR=0,NR=0;
+ var CW=150,SL=158,LH=24,CH=128,RH=192,CS=CW+30,KW=100,KS=106,KC=96,KR=0,NR=0;
  var cz=cousins(),irm=T.irm||[];
  LV.forEach(function(l){l.forEach(function(x){x.c=null})});
  // ---- bloco fixo: Netos, Filhos e as três primeiras linhas (tu, pais, avós), igual seja qual for a escolha
@@ -633,7 +632,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   else if(c.sib)outro(o,c.x,c.r,o.r,o.s||'H',' sibl');
   else if(c.sobr)outro(o,c.x,c.r,o.r==='Filha'?'Sobrinha':o.r==='Filho'?'Sobrinho':'Sobrinho/a',worst(c.sobr.s||'H',o.s||'D'),algo?' gr':'');
   else outro(o,c.x,c.r,o.r,o.s||'H',c.chain?' lin':' sibl')});
- for(var g1=0;g1<=top;g1++)tops[g1+1]=tops[g1]+RH+hr[g1]+(g1===2?BH:0); // BH: faixa do botão, por baixo dos avós
+ for(var g1=0;g1<=top;g1++)tops[g1+1]=tops[g1]+RH+hr[g1];
  var TH=tops[top+1];el.style.width=W+'px';el.style.height=TH+'px';
  // ---- linhas
  var NSV='http://www.w3.org/2000/svg',svg=document.createElementNS(NSV,'svg');svg.setAttribute('width',W);svg.setAttribute('height',TH);el.appendChild(svg);
@@ -716,7 +715,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
    colchete(xs,kb,px,fim,false);
    if(on&&ksel){var x=xs[p.f.indexOf(ksel)];svg.appendChild(path('M'+x+' '+kb+'V'+(kb+10)+'H'+px+'V'+fim,'filhos','var(--foc)',3))}})}
  var nprimos=cz.length;
- for(var g=0;g<=top;g++){var row=E('div','wrow');row.style.top=tops[g]+'px';row.style.height=(RH+hr[g])+'px';var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª'));
+ for(var g=0;g<=top;g++){var row=E('div','wrow');row.dataset.g=g;row.style.top=tops[g]+'px';row.style.height=(RH+hr[g])+'px';var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª'));
   if(!g){gl.appendChild(E('span',null,yrs(1)+' · '+['tu'].concat(irm.map(function(h){return h.r.toLowerCase()}),nprimos?[plural(nprimos,'primo','primos')]:[]).join(', ').replace(/, ([^,]*)$/,' e $1')));
    [['e','← Lado Fernandes (mãe)'],['c','1ª'],['d','Lado Lopes (pai) →']].forEach(function(l){var t=E('span','lado '+l[0],l[1]);t.style.left=me+'px';row.appendChild(t)})}
   // o título da tua linha não passa por cima das ligações aos filhos
@@ -727,14 +726,18 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
   el.appendChild(row);
   // o botão dos familiares vai para cima do espaço que o cartão lhe reservou (só se mede já na página)
   cards.forEach(function(c){if(c.r!==g||!c.t)return;c.t.style.left=(c.x-CW/2+6)+'px';c.t.style.width=(c.d.bn?96:138)+'px';c.t.style.top=(c.d.ph.getBoundingClientRect().top-row.getBoundingClientRect().top)+'px'})}
- // botão das gerações antigas, por baixo dos avós e centrado em ti
- var bv=E('button','velhas',velhas?'▲ Fechar gerações antigas':'▼ Ver gerações mais antigas');bv.type='button';bv.dataset.c='velhas';bv.setAttribute('aria-expanded',velhas);
+ ms.remove();
+ // botão das gerações antigas: por baixo da árvore, fora do deslocamento lateral, à largura do ecrã
+ var bv=E('button','back velhas',velhas?'▲ Fechar gerações antigas':'▼ Ver gerações mais antigas');bv.type='button';bv.dataset.c='velhas';bv.setAttribute('aria-expanded',velhas);
  if(!velhas)bv.appendChild(E('small',null,'ou toca numa pessoa'));
- bv.style.left=(me-CW/2)+'px';bv.style.top=(tops[3]-BH+4)+'px';
  bv.onclick=function(){velhas=!velhas;
-  if(!velhas&&nivel>=2){psel=null;ksel=null;wsel=[0]} // senão o destaque voltava a abri-las
-  tocar(bv,outer.scrollLeft)};
- el.appendChild(bv);ms.remove();
+  if(!velhas){if(nivel>=2){psel=null;ksel=null;wsel=[0]} // senão o destaque voltava a abri-las
+   tocar(bv,outer.scrollLeft);return} // ao fechar, o botão fica debaixo do dedo
+  // ao abrir, o que já estava à vista não mexe; só desce o preciso para se ver a 4ª geração
+  var y=scrollY;wrender(outer.scrollLeft);scrollTo(scrollX,y);
+  var q=document.querySelector('#ws .wrow[data-g="3"]');if(!q)return;var a=q.getBoundingClientRect();
+  if(a.bottom>innerHeight)scrollBy(0,Math.min(a.bottom-innerHeight,a.top-60));else if(a.top<60)scrollBy(0,a.top-60)};
+ host.appendChild(bv);
  var vw=host.clientWidth,s0=typeof keep==='number'?keep+me-eux:me-vw/2;eux=me;
  if(algo){var no2=E('button','back','Mostrar de início');no2.type='button';no2.onclick=function(){psel=null;ksel=null;wsel=[0];velhas=false;wrender();scrollTo(0,0)};host.appendChild(no2)}
  outer.scrollLeft=Math.max(0,Math.min(s0,W-vw))}
