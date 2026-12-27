@@ -691,9 +691,8 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  base.forEach(function(q){svg.appendChild(q)});hot.forEach(function(q){svg.appendChild(q)});
  // casais: traço duplo entre os dois cartões
  var cjs=casais.map(function(c){return[X(c[0]),X(c[1]),c[2]]});
- cards.forEach(function(c){var de=c.d.de;if(!de)return;var v=cards.filter(function(q){var n=q!==c&&q.r===c.r&&Math.abs(Math.abs(q.x-c.x)-CS)<1&&q.d.querySelector('.n');return n&&n.textContent===de.n})[0];if(v)cjs.push([Math.min(v.x,c.x),Math.max(v.x,c.x),c.r,de.ex])});
- // ex-cônjuge: um só traço, a tracejado
- cjs.forEach(function(c){var y=ym(c[2]),a=c[0]+CW/2,b=c[1]-CW/2,q=path(c[3]?'M'+a+' '+y+'H'+b:'M'+a+' '+(y-3)+'H'+b+'M'+a+' '+(y+3)+'H'+b,'casal','#9a948a',1.5);if(c[3])q.setAttribute('stroke-dasharray','5 4');svg.appendChild(q)});
+ cards.forEach(function(c){var de=c.d.de;if(!de)return;var v=cards.filter(function(q){var n=q!==c&&q.r===c.r&&Math.abs(Math.abs(q.x-c.x)-CS)<1&&q.d.querySelector('.n');return n&&n.textContent===de.n})[0];if(v)cjs.push([Math.min(v.x,c.x),Math.max(v.x,c.x),c.r])});
+ cjs.forEach(function(c){var y=ym(c[2]),a=c[0]+CW/2,b=c[1]-CW/2;svg.appendChild(path('M'+a+' '+(y-3)+'H'+b+'M'+a+' '+(y+3)+'H'+b,'casal','#9a948a',1.5))});
  // ---- linhas dos filhos, por cima da tua, e a dos netos por cima dessa
  var comFilhos=sob.concat(cz).filter(function(p){return p.f.length});
  function under(q){svg.insertBefore(q,svg.firstChild)}
