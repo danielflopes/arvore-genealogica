@@ -87,7 +87,7 @@ h1{font-size:24px;margin:0 0 4px}
 .wc.r1{border-width:4px}
 .wk{position:absolute;box-sizing:border-box;overflow:hidden;padding:4px 6px;border-radius:8px;background:var(--col-bg);border:1.5px solid var(--col-bd)}
 .wk .n{font-weight:700;font-size:12px;line-height:1.2;overflow-wrap:anywhere}.wk .m{font-size:11px;color:var(--muted)}
-.wk.on{border:3px solid var(--foc)}.wk.gr{opacity:.55;filter:grayscale(1)}
+.wk{cursor:pointer;touch-action:manipulation}.wk.on{border:3px solid var(--foc)}.wk.sel{outline:2px solid var(--foc);outline-offset:1px}.wk.gr{opacity:.55;filter:grayscale(1)}
 .wc .n{font-weight:700;font-size:13.5px;line-height:1.2;overflow-wrap:anywhere}
 .wc .m{font-size:12px;color:var(--muted);margin-top:2px}
 .glim{position:absolute;left:0;top:0}.wrow .glim .gl{margin:0}.wmeasure{position:absolute;visibility:hidden;left:0;top:0;width:150px}
@@ -368,7 +368,7 @@ function cousins(){var out=[],seen={},byG={};
 // primos dos teus pais (marcados com pp nos dados): filhos de um irmão de um avô; não contam nos primos da tua geração
 function cpais(){var out=[];(T.anc||[]).forEach(function(pai){(pai.anc||[]).forEach(function(av){(av.col||[]).forEach(function(c){(c.kids||[]).forEach(function(e){if(e.pp)out.push({e:e,s:worst(c.s,e.s),chain:[c,e],anc:av,dg:2,k:e.n+'|'+(e.b||''),pai:pai})})})})});return out}
 var psel=null; // primo escolhido na Vista ampla
-var ksel=null; // filho desse primo em que se tocou (campo ver)
+var ksel=null; // filho ou neto em que se tocou (linhas Filhos e Netos); psel é o primo ou irmã de quem descende
 function verPrimo(k,f){psel=k;ksel=f||null;wsel=[0];show('w');wrender();fixar('k'+k,null,true)}
 function curto(n){var w=n.replace(/\(.*?\)|,.*$|"/g,'').trim().split(/\s+/);return w.length>3&&!/^Filh/.test(w[0])?w[0]+' '+w[w.length-1]:w.join(' ')}
 // ordem fixa dos irmãos: por nascimento entre os que têm data, os outros ficam no lugar dos dados; os por identificar vão para o fim
@@ -494,7 +494,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  ord.forEach(function(p,i){rank[p.k]=i});
  var porE=new Map();cz.forEach(function(p){porE.set(p.e,p);p.lado=lado(p.anc,p.dg);p.f=(p.e.kids||[]).filter(function(k){return!k.u&&!k.x});
   p.w=p.f.map(function(k){var n=(k.kids||[]).length;if(n)NR=LH+KC+20;return Math.max(1,n)*KS});p.larg=Math.max(CW,p.w.reduce(function(a,b){return a+b},0)-(KS-KW));if(p.f.length)KR=LH+KC+20});
- var sob=irm.map(function(h){var f=h.kids||[];if(f.length)KR=LH+KC+20;return{s:h.s,f:f,larg:Math.max(CW,f.length*KS-(KS-KW))}});
+ var sob=irm.map(function(h){var f=h.kids||[];if(f.length)KR=LH+KC+20;return{k:'irm:'+h.n,irm:1,s:h.s,f:f,larg:Math.max(CW,f.length*KS-(KS-KW))}});
  var porRank=function(l){return l.map(function(n,i){return[n,i]}).sort(function(a,b){return(a[0].rank-b[0].rank)||a[1]-b[1]}).map(function(a){return a[0]})};
  var chave=function(e){return e.n+'|'+(e.b||'')};
  // A = antepassado direto (linha a) cujo irmão começa o ramo; chain = do irmão até à pessoa
@@ -543,7 +543,7 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
  irm.forEach(function(h,k){var key='irm:'+h.n;rel[key]={k:key,e:h,A:T,a:0,chain:[h],s:h.s,row:0,side:1,irm:1}});
  // ---- escolha
  var sr=psel&&rel[psel]||null;if(!sr)psel=null;
- if(!sr||(sr.e.kids||[]).indexOf(ksel)<0)ksel=null;
+ if(!sr||!(sr.e.kids||[]).some(function(k){return k===ksel||(k.kids||[]).indexOf(ksel)>-1}))ksel=null;
  var last=sr?0:wsel.length-1,cp=sr&&porE.get(sr.e);
  var mine=[];if(sr){var ai=LV[sr.a].findIndex(function(n){return n.o===sr.A});mine=wchain(sr.a,ai)}else mine=wsel.slice();
  var nivel=sr?sr.a:last,sel=sr?null:LV[last][wsel[last]].o,algo=!!(sr||last);
@@ -616,8 +616,8 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
    var n=[].filter.call(document.querySelectorAll('#ws .ts'),function(q){return q.dataset.t===key})[0];if(n)n.focus({preventScroll:true})};
   d.ts=t}
  var naCadeia=function(e){return sr?sr.chain.indexOf(e):-1};
- function parente(q,x,r){var e=q.e,j=naCadeia(e),cls=!algo?'':j<0?(!sr&&(sel.col||[]).indexOf(e)>-1?' sibl':' gr'):j===sr.chain.length-1?(j?' on':' on sibl'):j?' lin':' sibl';
-  var b=E('button',(r?'wc sibo':q.irm?'wc irm':'wc cz')+cls);b.type='button';b.dataset.k=q.k;b.dataset.c='k'+q.k;b.setAttribute('aria-pressed',psel===q.k);
+ function parente(q,x,r){var e=q.e,j=naCadeia(e),cls=!algo?'':j<0?(!sr&&(sel.col||[]).indexOf(e)>-1?' sibl':' gr'):j===sr.chain.length-1&&!ksel?(j?' on':' on sibl'):j?' lin':' sibl';
+  var b=E('button',(r?'wc sibo':q.irm?'wc irm':'wc cz')+cls);b.type='button';b.dataset.k=q.k;b.dataset.c='k'+q.k;b.setAttribute('aria-pressed',psel===q.k&&!ksel);
   if(r)dados(b,e,q.s,rotulo(q));else{b.appendChild(E('div','n',e.n));var t=E('div','m',rotulo(q));t.appendChild(cmark(q.s));b.appendChild(t)}
   b.onclick=function(){escolher(q.k,b)};botaoNotas(b,e,e.n);return add(b,x,r)}
  function outro(o,x,r,lab,s,cls){var d=E('div','wc sibo'+cls);var v=o.u?Object.assign({},o,{n:o.r+' '+o.n}):o;dados(d,v,s,lab);botaoNotas(d,o,v.n||'Nome por saber');return add(d,x,r)}
@@ -698,22 +698,26 @@ function wrender(keep){var host=document.getElementById('ws');host.innerHTML='';
    cartao=function(k,x,s,cls,fr){var d=E('div','wk '+s+cls);d.style.left=(x-KW/2)+'px';d.style.top=LH+'px';d.style.width=KW+'px';d.style.height=KC+'px';
     d.appendChild(E('div','n',k.n));var t=E('div','m',k.r);t.appendChild(cmark(s));d.appendChild(t);fr.appendChild(d);
     botaoNotas(d,k,k.n);if(d.bn){d.bn.style.left=(x+KW/2-43)+'px';d.bn.style.top=(LH+KC-43)+'px';fr.appendChild(d.bn)}return d},
+   // cartão de Filhos ou Netos que se toca: psel = o primo (ou a irmã), ksel = este descendente; tocar outra vez volta ao início
+   toca=function(d,pk,k,key){var on=psel===pk&&ksel===k;d.dataset.k=pk;d.dataset.c=key;d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-pressed',on);
+    d.onclick=function(){psel=on?null:pk;ksel=on?null:k;wsel=[0];tocar(d,outer.scrollLeft)};
+    d.onkeydown=function(e){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(e.repeat)return;d.onclick();var c=cartaoDe(key);if(c)c.focus({preventScroll:true})}},
    // colchete dos filhos (em xs, com o fundo em y) até ao cartão do pai ou mãe (x, com o topo em fim)
    colchete=function(xs,y,x,fim,on){var by=y+10,q=path(xs.map(function(v){return'M'+v+' '+y+'V'+by}).join('')+'M'+Math.min(x,xs[0])+' '+by+'H'+Math.max(x,xs[xs.length-1])+'M'+x+' '+by+'V'+fim,'filhos',on?'var(--foc)':'#9a948a',on?3:1.5);if(on)svg.appendChild(q);else under(q)};
   var fn=NR?faixa('Netos',0,NR):null,fr=faixa('Filhos',NR,KR);
-  comFilhos.forEach(function(p){var on=p.k!=null&&p.k===psel,cls=algo&&!on&&!(sr&&sr.irm&&p.k==null)?' gr':'',w=p.w||p.f.map(function(){return KS}),px=X(p.x),a=px-w.reduce(function(a,b){return a+b},0)/2,
-    xs=w.map(function(v){a+=v;return a-v/2}),kb=NR+LH+KC,fim=NR+KR+LH;
-   p.f.forEach(function(k,i){var s=worst(p.s,k.s||'D'),sl2=on&&k===ksel,d=cartao(k,xs[i],s,sl2?' on':cls,fr);
-    if(p.k!=null){d.dataset.k=p.k;
-     if(k.ver){d.dataset.c='f'+p.k+i;d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-pressed',sl2);d.style.cursor='pointer';
-      d.onclick=function(){psel=sl2?null:p.k;ksel=sl2?null:k;wsel=[0];tocar(d,outer.scrollLeft)};
-      d.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();d.onclick()}}}}
+  comFilhos.forEach(function(p){var on=p.k===psel&&!(p.irm&&!ksel),cls=algo&&!on&&!(sr&&sr.irm&&p.irm)?' gr':'',w=p.w||p.f.map(function(){return KS}),px=X(p.x),a=px-w.reduce(function(a,b){return a+b},0)/2,
+    xs=w.map(function(v){a+=v;return a-v/2}),kb=NR+LH+KC,fim=NR+KR+LH,
+    // o filho por onde passa o caminho (o tocado, ou o pai ou mãe do neto tocado)
+    via=on&&ksel?p.f.filter(function(k){return k===ksel||(k.kids||[]).indexOf(ksel)>-1})[0]:null,
+    marca=function(k){return!on||!ksel?cls:k===ksel?' on sel':k===via?' on':' gr'};
+   p.f.forEach(function(k,i){var s=worst(p.s,k.s||'D'),d=cartao(k,xs[i],s,marca(k),fr);toca(d,p.k,k,'f'+p.k+i);
     var ks=k.kids||[];if(!ks.length)return;
     var gx=ks.map(function(n,j){return xs[i]+(j-(ks.length-1)/2)*KS});
-    ks.forEach(function(n,j){cartao(n,gx[j],worst(s,n.s||'D'),sl2?' on':cls,fn)});
-    colchete(gx,LH+KC,xs[i],NR+LH,false)});
-   colchete(xs,kb,px,fim,false);
-   if(on&&ksel){var x=xs[p.f.indexOf(ksel)];svg.appendChild(path('M'+x+' '+kb+'V'+(kb+10)+'H'+px+'V'+fim,'filhos','var(--foc)',3))}})}
+    ks.forEach(function(n,j){var nd=cartao(n,gx[j],worst(s,n.s||'D'),k===ksel&&via?'':marca(n),fn);toca(nd,p.k,n,'n'+p.k+i+'.'+j)});
+    colchete(gx,LH+KC,xs[i],NR+LH,false);
+    var t=ks.indexOf(ksel);if(k===via&&t>-1)svg.appendChild(path('M'+gx[t]+' '+(LH+KC)+'V'+(LH+KC+10)+'H'+xs[i]+'V'+(NR+LH),'filhos caminho','var(--foc)',3))});
+   colchete(xs,kb,px,fim,on&&!ksel);
+   if(via){var x=xs[p.f.indexOf(via)];svg.appendChild(path('M'+x+' '+kb+'V'+(kb+10)+'H'+px+'V'+fim,'filhos caminho','var(--foc)',3))}})}
  var nprimos=cz.length;
  for(var g=0;g<=top;g++){var row=E('div','wrow');row.dataset.g=g;row.style.top=tops[g]+'px';row.style.height=(RH+hr[g])+'px';var gl=E('div','gl');gl.appendChild(E('b',null,(g+1)+'ª'));
   if(!g){gl.appendChild(E('span',null,yrs(1)+' · '+['tu'].concat(irm.map(function(h){return h.r.toLowerCase()}),nprimos?[plural(nprimos,'primo','primos')]:[]).join(', ').replace(/, ([^,]*)$/,' e $1')));
