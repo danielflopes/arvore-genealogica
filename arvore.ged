@@ -2776,6 +2776,17 @@
 2 CONT Certeza: visto em documento.
 2 CONT Pais de Deolinda pela imagem do óbito dela.
 1 FAMS @F95@
+0 @I241@ INDI
+1 NAME João /Fernandes/
+2 GIVN João
+2 SURN Fernandes
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Póvoa da Mealhada
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F5@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -2794,6 +2805,7 @@
 1 WIFE @I9@
 1 CHIL @I10@
 0 @F5@ FAM
+1 HUSB @I241@
 1 WIFE @I11@
 1 CHIL @I12@
 0 @F6@ FAM
