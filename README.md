@@ -139,6 +139,10 @@ COMEÇA por dizer que freguesias e livros vais ver, e por que ordem. Depois avan
 - Antes de publicar, abre a página num ecrã de telemóvel (375px) e confirma que não há erros na consola.
 - Escreve em português simples.
 
+## Skill de pesquisa
+
+O método completo está em [`skills/pesquisa-genealogica`](skills/pesquisa-genealogica/SKILL.md): como procurar, ler e provar cada registo. Para o usar no Claude, descarrega a pasta e junta-a aos teus skills. Noutra IA, cola o texto do `SKILL.md`.
+
 ## Privacidade
 
 O site é público. Não ponhas dados de pessoas vivas sem a autorização delas.
