@@ -1277,6 +1277,8 @@
 2 GIVN Manuel
 2 SURN Fernandes
 1 SEX M
+1 BIRT
+2 DATE 24 APR 1826
 1 DEAT Y
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
@@ -1287,6 +1289,8 @@
 2 GIVN Joaquina
 2 SURN da Silva
 1 SEX F
+1 BIRT
+2 DATE 16 NOV 1826
 1 DEAT Y
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
@@ -2801,6 +2805,7 @@
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
 1 FAMS @F96@
+1 FAMC @F98@
 0 @I243@ INDI
 1 NAME Maria Cecília /da Piedade/
 2 GIVN Maria Cecília
@@ -2812,6 +2817,7 @@
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
 1 FAMS @F96@
+1 FAMC @F99@
 0 @I244@ INDI
 1 NAME João /da Silva/
 2 GIVN João
@@ -2823,6 +2829,7 @@
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
 1 FAMS @F97@
+1 FAMC @F100@
 0 @I245@ INDI
 1 NAME Izabel /dos Santos/
 2 GIVN Izabel
@@ -2834,6 +2841,93 @@
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
 1 FAMS @F97@
+1 FAMC @F101@
+0 @I246@ INDI
+1 NAME Manoel /Fernandes/
+2 GIVN Manoel
+2 SURN Fernandes
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Carregal Cimeiro
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F98@
+0 @I247@ INDI
+1 NAME Joaquina Maria
+2 GIVN Joaquina Maria
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Carregal Cimeiro
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F98@
+0 @I248@ INDI
+1 NAME Manoel Simões /Morgado/
+2 GIVN Manoel Simões
+2 SURN Morgado
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Campelo
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F99@
+0 @I249@ INDI
+1 NAME Cecília Maria
+2 GIVN Cecília Maria
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Campelo
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F99@
+0 @I250@ INDI
+1 NAME Félix /Vaz/
+2 GIVN Félix
+2 SURN Vaz
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Carregal Cimeiro
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F100@
+0 @I251@ INDI
+1 NAME Maria /da Silva/
+2 GIVN Maria
+2 SURN da Silva
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Carregal Cimeiro
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F100@
+0 @I252@ INDI
+1 NAME Manoel /Simões/
+2 GIVN Manoel
+2 SURN Simões
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Campelinho (Campelo)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F101@
+0 @I253@ INDI
+1 NAME Maria /dos Santos/
+2 GIVN Maria
+2 SURN dos Santos
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Campelinho (Campelo)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F101@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -3329,4 +3423,20 @@
 1 HUSB @I244@
 1 WIFE @I245@
 1 CHIL @I112@
+0 @F98@ FAM
+1 HUSB @I246@
+1 WIFE @I247@
+1 CHIL @I242@
+0 @F99@ FAM
+1 HUSB @I248@
+1 WIFE @I249@
+1 CHIL @I243@
+0 @F100@ FAM
+1 HUSB @I250@
+1 WIFE @I251@
+1 CHIL @I244@
+0 @F101@ FAM
+1 HUSB @I252@
+1 WIFE @I253@
+1 CHIL @I245@
 0 TRLR
