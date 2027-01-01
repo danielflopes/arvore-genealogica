@@ -1661,8 +1661,11 @@
 1 DEAT
 2 DATE ABT 1973
 2 PLAC Mealhada
+1 OCCU alfaiate
+2 DATE 1938
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
+2 CONT Em 02/06/1938, com 47 anos, alfaiate, pediu passaporte para São Paulo, no Brasil (índice de passaportes de Aveiro). Não sabemos se foi.
 1 FAMC @F70@
 1 FAMS @F77@
 0 @I142@ INDI
@@ -3303,6 +3306,19 @@
 2 CONT Certeza: visto em documento.
 2 CONT Não confundir com a Maria Duarte da Lameira de São Pedro.
 1 FAMS @F115@
+0 @I282@ INDI
+1 NAME Adelino /Cerveira/
+2 GIVN Adelino
+2 SURN Cerveira
+1 SEX M
+1 BIRT
+2 DATE ABT 1868
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Pediu passaporte para Santos (Brasil) a 23/12/1907.
+2 CONT Índice de passaportes de Aveiro, livro 0019, registo 2322.
+1 FAMC @F73@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -3675,6 +3691,7 @@
 2 DATE 3 OCT 1866
 2 PLAC Vacariça
 1 CHIL @I148@
+1 CHIL @I282@
 0 @F74@ FAM
 1 HUSB @I149@
 1 WIFE @I150@
