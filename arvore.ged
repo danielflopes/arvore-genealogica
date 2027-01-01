@@ -1281,6 +1281,7 @@
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
 1 FAMS @F56@
+1 FAMC @F96@
 0 @I112@ INDI
 1 NAME Joaquina /da Silva/
 2 GIVN Joaquina
@@ -1290,6 +1291,7 @@
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
 1 FAMS @F56@
+1 FAMC @F97@
 0 @I113@ INDI
 1 NAME Augusto /Fernandes/ Júnior
 2 GIVN Augusto
@@ -1297,6 +1299,7 @@
 2 NSFX Júnior
 1 SEX M
 1 BIRT
+2 DATE 3 NOV 1862
 2 PLAC Carregal Cimeiro (Castanheira de Pêra)
 1 DEAT Y
 1 OCCU negociante
@@ -2787,6 +2790,50 @@
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
 1 FAMS @F5@
+0 @I242@ INDI
+1 NAME José /Fernandes/
+2 GIVN José
+2 SURN Fernandes
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Carregal Cimeiro
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F96@
+0 @I243@ INDI
+1 NAME Maria Cecília /da Piedade/
+2 GIVN Maria Cecília
+2 SURN da Piedade
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Campelinho (Campelo)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F96@
+0 @I244@ INDI
+1 NAME João /da Silva/
+2 GIVN João
+2 SURN da Silva
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Carregal Cimeiro
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F97@
+0 @I245@ INDI
+1 NAME Izabel /dos Santos/
+2 GIVN Izabel
+2 SURN dos Santos
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Carregal Cimeiro
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F97@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -3274,4 +3321,12 @@
 1 HUSB @I239@
 1 WIFE @I240@
 1 CHIL @I219@
+0 @F96@ FAM
+1 HUSB @I242@
+1 WIFE @I243@
+1 CHIL @I111@
+0 @F97@ FAM
+1 HUSB @I244@
+1 WIFE @I245@
+1 CHIL @I112@
 0 TRLR
