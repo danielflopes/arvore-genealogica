@@ -1661,8 +1661,11 @@
 1 DEAT
 2 DATE ABT 1973
 2 PLAC Mealhada
+1 OCCU alfaiate
+2 DATE 1938
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
+2 CONT Em 02/06/1938, com 47 anos, alfaiate, pediu passaporte para São Paulo, no Brasil (índice de passaportes de Aveiro). Não sabemos se foi.
 1 FAMC @F70@
 1 FAMS @F77@
 0 @I142@ INDI
@@ -1755,33 +1758,59 @@
 2 GIVN José
 2 SURN da Costa
 1 SEX M
+1 BIRT
+2 DATE 31 DEC 1830
+2 PLAC Lameira de Santa Eufémia (Luso)
+1 CHR
+2 DATE 9 JAN 1831
+2 PLAC Luso
 1 DEAT Y
+1 OCCU lavrador
 1 RESI
 2 PLAC Eira Pedrinha (Luso)
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
+2 CONT Batismo: Luso, livro de batismos 1827-1854, imagem 25.
+2 CONT José usava o apelido do avô materno (Costa) e não o do pai (Cruz).
 1 FAMS @F74@
+1 FAMC @F110@
 0 @I150@ INDI
 1 NAME Thereza Maria
 2 GIVN Thereza Maria
 1 SEX F
+1 BIRT
+2 DATE 28 FEB 1835
+2 PLAC Eira Pedrinha (Luso)
+1 CHR
+2 DATE 8 MAR 1835
+2 PLAC Luso
 1 DEAT Y
+1 OCCU tecedeira
 1 RESI
 2 PLAC Eira Pedrinha (Luso)
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
+2 CONT Batismo: Luso, livro de batismos 1827-1854, imagem 43.
 1 FAMS @F74@
+1 FAMC @F111@
 0 @I151@ INDI
 1 NAME Rosalina Maria
 2 GIVN Rosalina Maria
 1 SEX F
 1 BIRT
-2 DATE ABT 1876
+2 DATE 9 APR 1875
 2 PLAC Lameira de Santa Eufémia (Luso)
+1 CHR
+2 DATE 18 APR 1875
+2 PLAC Luso
 1 DEAT Y
+2 DATE 3 DEC 1952
+2 PLAC Mealhada
 1 OCCU costureira
 1 NOTE repositório arvore-genealogica
 2 CONT Certeza: visto em documento.
+2 CONT Batismo: Luso, livro de batismos 1854-1875, imagens 286-287, n.º 8 de 1875.
+2 CONT Óbito (averbamento no batismo): Mealhada, n.º 167, 03/12/1952.
 1 FAMC @F74@
 1 FAMS @F75@
 0 @I152@ INDI
@@ -3142,6 +3171,154 @@
 2 CONT Certeza: visto em documento.
 2 CONT Nomeado no casamento de 07/10/1838 (Cucujães, livro 2/16, imagem 138).
 1 FAMS @F109@
+0 @I270@ INDI
+1 NAME Manoel Antonio /da Cruz/
+2 GIVN Manoel Antonio
+2 SURN da Cruz
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Lameira de Santa Eufémia (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F110@
+1 FAMC @F112@
+0 @I271@ INDI
+1 NAME Bernarda Joaquina
+2 GIVN Bernarda Joaquina
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Louredo (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT No casamento de 1826 aparece como Bernarda Maria Joaquina.
+1 FAMS @F110@
+1 FAMC @F113@
+0 @I272@ INDI
+1 NAME João /da Silva/
+2 GIVN João
+2 SURN da Silva
+1 SEX M
+1 DEAT Y
+1 OCCU jornaleiro
+1 RESI
+2 PLAC Lameira de São Pedro (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F111@
+1 FAMC @F114@
+0 @I273@ INDI
+1 NAME Joanna Maria
+2 GIVN Joanna Maria
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Eira Pedrinha (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F111@
+1 FAMC @F115@
+0 @I274@ INDI
+1 NAME Manoel Antonio
+2 GIVN Manoel Antonio
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Lameira de Santa Eufémia (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F112@
+0 @I275@ INDI
+1 NAME Maria Francisca
+2 GIVN Maria Francisca
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Lameira de Santa Eufémia (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F112@
+0 @I276@ INDI
+1 NAME José /da Costa/
+2 GIVN José
+2 SURN da Costa
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Louredo (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F113@
+0 @I277@ INDI
+1 NAME Antonia Joaquina
+2 GIVN Antonia Joaquina
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Louredo (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F113@
+0 @I278@ INDI
+1 NAME Francisco José /da Silva/
+2 GIVN Francisco José
+2 SURN da Silva
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Lameira de São Pedro (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F114@
+0 @I279@ INDI
+1 NAME Maria /Duarte/
+2 GIVN Maria
+2 SURN Duarte
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Lameira de São Pedro (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Não confundir com a Maria Duarte da Eira Pedrinha.
+1 FAMS @F114@
+0 @I280@ INDI
+1 NAME Francisco José /dos Santos/
+2 GIVN Francisco José
+2 SURN dos Santos
+1 SEX M
+1 DEAT Y
+1 RESI
+2 PLAC Eira Pedrinha (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+1 FAMS @F115@
+0 @I281@ INDI
+1 NAME Maria /Duarte/
+2 GIVN Maria
+2 SURN Duarte
+1 SEX F
+1 DEAT Y
+1 RESI
+2 PLAC Eira Pedrinha (Luso)
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Não confundir com a Maria Duarte da Lameira de São Pedro.
+1 FAMS @F115@
+0 @I282@ INDI
+1 NAME Adelino /Cerveira/
+2 GIVN Adelino
+2 SURN Cerveira
+1 SEX M
+1 BIRT
+2 DATE ABT 1868
+1 DEAT Y
+1 NOTE repositório arvore-genealogica
+2 CONT Certeza: visto em documento.
+2 CONT Pediu passaporte para Santos (Brasil) a 23/12/1907.
+2 CONT Índice de passaportes de Aveiro, livro 0019, registo 2322.
+1 FAMC @F73@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -3514,9 +3691,14 @@
 2 DATE 3 OCT 1866
 2 PLAC Vacariça
 1 CHIL @I148@
+1 CHIL @I282@
 0 @F74@ FAM
 1 HUSB @I149@
 1 WIFE @I150@
+1 MARR
+2 DATE 16 JUL 1860
+2 PLAC Luso
+1 NOTE Casamento: Luso, livro de casamentos 1830-1871, imagens 96-97, n.º 7.
 1 CHIL @I151@
 0 @F75@ FAM
 1 HUSB @I148@
@@ -3693,4 +3875,36 @@
 1 HUSB @I268@
 1 WIFE @I269@
 1 CHIL @I261@
+0 @F110@ FAM
+1 HUSB @I270@
+1 WIFE @I271@
+1 MARR
+2 DATE 29 MAY 1826
+2 PLAC Luso
+1 NOTE Casamento: Luso, livro de casamentos 1806-1831, imagem 59.
+1 CHIL @I149@
+0 @F111@ FAM
+1 HUSB @I272@
+1 WIFE @I273@
+1 MARR
+2 DATE 20 MAY 1833
+2 PLAC Luso
+1 NOTE Casamento: Luso, livro de casamentos 1830-1871, imagens 8-9.
+1 CHIL @I150@
+0 @F112@ FAM
+1 HUSB @I274@
+1 WIFE @I275@
+1 CHIL @I270@
+0 @F113@ FAM
+1 HUSB @I276@
+1 WIFE @I277@
+1 CHIL @I271@
+0 @F114@ FAM
+1 HUSB @I278@
+1 WIFE @I279@
+1 CHIL @I272@
+0 @F115@ FAM
+1 HUSB @I280@
+1 WIFE @I281@
+1 CHIL @I273@
 0 TRLR
